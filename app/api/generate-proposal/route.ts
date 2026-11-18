@@ -2,6 +2,7 @@ import { requireAuth } from "@/lib/api-auth";
 import { streamWithFallback } from "@/lib/ai-client";
 import { NextRequest } from "next/server";
 import type { ProposalFormData } from "@/lib/types";
+import { PLATFORM_PROFILES, isPlatformId } from "@/lib/job-fit";
 
 export async function POST(req: NextRequest) {
   const { user, error } = await requireAuth(req);
@@ -18,9 +19,15 @@ export async function POST(req: NextRequest) {
     bold:         "confident, direct, and results-focused. Make bold statements about value delivered.",
   }[data.tone];
 
+  // Optional: where the job was posted. Only a known platform id is used, so
+  // nothing the client sends is placed into the prompt verbatim.
+  const platformStyle = isPlatformId(data.sourcePlatform)
+    ? `\nPlatform: ${PLATFORM_PROFILES[data.sourcePlatform].label}. ${PLATFORM_PROFILES[data.sourcePlatform].proposalStyle}`
+    : "";
+
   const systemPrompt = `You are an expert freelance proposal writer. Your proposals consistently win clients.
 Write compelling, specific, and persuasive proposals.
-Tone: ${toneGuide}
+Tone: ${toneGuide}${platformStyle}
 Always structure with clear sections using markdown formatting.
 Make the proposal feel personalised to this specific client and project — never generic.`;
 

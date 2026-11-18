@@ -1,3 +1,5 @@
+import type { PlatformId } from "./job-fit";
+
 export interface ProposalFormData {
   // Freelancer info
   freelancerName: string;
@@ -21,6 +23,10 @@ export interface ProposalFormData {
 
   // Tone
   tone: "professional" | "friendly" | "bold";
+
+  // Where the job was posted (set when drafting from a scored opportunity).
+  // Tailors the proposal wording to that platform.
+  sourcePlatform?: PlatformId;
 }
 
 export interface ProposalResult {

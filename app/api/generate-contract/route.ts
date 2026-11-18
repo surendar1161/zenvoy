@@ -2,13 +2,20 @@ import { streamWithFallback } from "@/lib/ai-client";
 import { NextRequest, NextResponse } from "next/server";
 import { getContractType } from "@/lib/contract-types";
 import { createClient } from "@/lib/supabase/server";
+import { PLATFORM_PROFILES, isPlatformId } from "@/lib/job-fit";
 
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
 
-  const { contractTypeId, state, partyA, partyB, fields } = await req.json();
+  const { contractTypeId, state, partyA, partyB, fields, sourcePlatform } = await req.json();
+
+  // Optional: the platform the work was found on. Only a known id is used, and
+  // the clause text comes from our own list, never from the request.
+  const platformNote = isPlatformId(sourcePlatform)
+    ? `\n\nPLATFORM NOTE: This work was found via ${PLATFORM_PROFILES[sourcePlatform].label}. Include this clause, adapted to fit the document's numbering: "${PLATFORM_PROFILES[sourcePlatform].contractClause}"`
+    : "";
 
   const contractType = getContractType(contractTypeId);
   if (!contractType) return new Response("Invalid contract type", { status: 400 });
@@ -42,7 +49,7 @@ LEGAL CONTEXT TO APPLY:
 ${legalContext}
 
 CONTRACT FEATURES TO INCLUDE:
-${contractType.features.join("\n")}
+${contractType.features.join("\n")}${platformNote}
 
 Draft the complete, full contract with all necessary clauses, definitions, and provisions.
 Use proper legal numbering (1.0, 1.1, 2.0, 2.1, etc.).

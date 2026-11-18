@@ -16,6 +16,8 @@ export interface PlanConfig {
     teamMembers: number | "unlimited";
     /** Custom fields a user can define for projects, and again for tasks. */
     customFieldsPerType: number | "unlimited";
+    /** Job postings a user can score against their skills each month. */
+    jobFitsPerMonth: number | "unlimited";
   };
   features: string[];
   notIncluded?: string[];
@@ -30,7 +32,7 @@ export const PLANS: PlanConfig[] = [
     yearlyPrice: 0,
     yearlyTotal: 0,
     color: "#64748b",
-    limits: { proposals: 5, contracts: 2, teamMembers: 1, customFieldsPerType: 3 },
+    limits: { proposals: 5, contracts: 2, teamMembers: 1, customFieldsPerType: 3, jobFitsPerMonth: 5 },
     features: [
       "5 proposals / month",
       "2 contracts / month",
@@ -43,6 +45,7 @@ export const PLANS: PlanConfig[] = [
       "Brand kit (logo, colours, font)",
       "Cover page & web view",
       "3 custom fields on projects and 3 on tasks",
+      "5 job-fit scores / month (is this job right for your skills?)",
     ],
     notIncluded: [
       "Digital e-signatures",
@@ -62,7 +65,7 @@ export const PLANS: PlanConfig[] = [
     yearlyTotal: 108,
     color: "#0ea5e9",
     popular: true,
-    limits: { proposals: "unlimited", contracts: "unlimited", teamMembers: 1, customFieldsPerType: "unlimited" },
+    limits: { proposals: "unlimited", contracts: "unlimited", teamMembers: 1, customFieldsPerType: "unlimited", jobFitsPerMonth: "unlimited" },
     features: [
       "Unlimited proposals",
       "Unlimited contracts",
@@ -76,6 +79,7 @@ export const PLANS: PlanConfig[] = [
       "Document expiry dates",
       "Content Library (save & reuse sections)",
       "Unlimited custom fields on projects and tasks",
+      "Unlimited job-fit scoring and platform-aware proposals",
       "Analytics dashboard",
       "Section-level AI regeneration",
       "Good / Better / Best pricing tiers",
@@ -92,7 +96,7 @@ export const PLANS: PlanConfig[] = [
     yearlyPrice: 22,    // $22/mo billed as $264/yr
     yearlyTotal: 264,
     color: "#7c3aed",
-    limits: { proposals: "unlimited", contracts: "unlimited", teamMembers: 5, customFieldsPerType: "unlimited" },
+    limits: { proposals: "unlimited", contracts: "unlimited", teamMembers: 5, customFieldsPerType: "unlimited", jobFitsPerMonth: "unlimited" },
     features: [
       "Everything in Pro",
       "Up to 5 team members",
