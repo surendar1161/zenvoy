@@ -5,12 +5,16 @@ import { Button, Card, Space, Typography, Segmented } from "antd";
 import GenerateClient from "@/components/GenerateClient";
 import { Page, PageHeader } from "@/components/app/ui";
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 
 const ProposalFormSimple = dynamic(() => import("@/components/ProposalFormSimple"), { ssr: false });
 const { Title, Text } = Typography;
 
 function GeneratePageClient() {
-  const [mode, setMode] = useState<"simple" | "wizard" | "advanced">("simple");
+  // Drafting from a scored job (?fit=<id>) must open the full form: the prefill and
+  // the link back to the Opportunities row live there, not in Quick Start.
+  const fromScoredJob = Boolean(useSearchParams().get("fit"));
+  const [mode, setMode] = useState<"simple" | "wizard" | "advanced">(fromScoredJob ? "advanced" : "simple");
   const [proposal, setProposal] = useState("");
   const [loading, setLoading] = useState(false);
   const [proposalId, setProposalId] = useState<string | null>(null);
@@ -236,5 +240,9 @@ function GeneratePageClient() {
 }
 
 export default function GeneratePage() {
-  return <GeneratePageClient />;
+  return (
+    <Suspense fallback={null}>
+      <GeneratePageClient />
+    </Suspense>
+  );
 }

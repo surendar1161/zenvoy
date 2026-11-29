@@ -35,6 +35,7 @@ import ClientSelect from "@/components/ClientSelect";
 import type { ClientOption } from "@/components/ClientSelect";
 import { clearHandoff, loadHandoff } from "@/lib/preview-handoff";
 import { trackEvent } from "@/lib/analytics";
+import { isPlatformId } from "@/lib/job-fit";
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -95,6 +96,8 @@ export default function GenerateClient() {
   const [activeTemplate, setActiveTemplate] = useState<string | null>(null);
   const [jobPost, setJobPost] = useState("");
   const fromPreview = useRef(false);
+  // Id of the scored job (Opportunities page) this proposal is being drafted from.
+  const fitIdRef = useRef<string | null>(null);
   const [parsingJob, setParsingJob] = useState(false);
 
   const depositAmount = Math.round(form.totalBudget * form.depositPercent / 100);
@@ -124,9 +127,13 @@ export default function GenerateClient() {
     if (wizard === "1") setShowWizard(true);
     if (client) setForm(f => ({ ...f, clientName: client, clientCompany: company ?? "" }));
 
+    // Drafting from a scored job on the Opportunities page.
+    const fit = searchParams.get("fit");
+    if (fit) loadOpportunity(fit);
+
     // Brief typed into the public generator preview before sign-up. Only used
-    // when nothing else (template, wizard, client, extension) pre-filled the form.
-    if (!tplId && !ftype && !wizard && !client && !searchParams.get("ext_data")) {
+    // when nothing else (template, wizard, client, extension, scored job) pre-filled the form.
+    if (!tplId && !ftype && !wizard && !client && !fit && !searchParams.get("ext_data")) {
       const handoff = loadHandoff();
       if (handoff) {
         setForm(f => ({
@@ -162,6 +169,29 @@ export default function GenerateClient() {
 
   function set(field: keyof ProposalFormData, value: string | number) {
     setForm(f => ({ ...f, [field]: value }));
+  }
+
+  /** Prefill the form from a job scored on the Opportunities page (owner-only via RLS). */
+  async function loadOpportunity(id: string) {
+    const supabase = createClient();
+    const { data: row } = await supabase.from("job_opportunities")
+      .select("id, platform, title, parsed").eq("id", id).maybeSingle();
+    if (!row) { msgApi.warning("Could not find that scored job. Fill the form in manually."); return; }
+    const p = (row.parsed ?? {}) as {
+      projectType?: string; clientCompany?: string; summary?: string; deliverables?: string; timeline?: string; budget?: number | null;
+    };
+    fitIdRef.current = row.id;
+    setForm(f => ({
+      ...f,
+      projectType: p.projectType || f.projectType,
+      clientCompany: p.clientCompany || f.clientCompany,
+      projectDescription: p.summary || f.projectDescription,
+      deliverables: p.deliverables || f.deliverables,
+      timeline: p.timeline || f.timeline,
+      totalBudget: p.budget && p.budget > 0 ? p.budget : f.totalBudget,
+      sourcePlatform: isPlatformId(row.platform) ? row.platform : f.sourcePlatform,
+    }));
+    msgApi.info(`Filled in from "${row.title || "your scored job"}". Check it, add the client name, then generate.`);
   }
 
   function applyTemplate(template: Template) {
@@ -262,6 +292,13 @@ export default function GenerateClient() {
           msgApi.warning("Proposal generated but not saved: " + saveErr.message);
         } else {
           pid = saved!.id;
+          // Link the proposal to the scored job it came from, and mark the job as bid on.
+          if (fitIdRef.current) {
+            const jobId = fitIdRef.current;
+            const { error: linkErr } = await supabase.from("job_opportunities").update({ proposal_id: pid }).eq("id", jobId);
+            if (linkErr) console.warn("Could not link proposal to opportunity:", linkErr.message);
+            await supabase.from("job_opportunities").update({ status: "bid" }).eq("id", jobId).eq("status", "new");
+          }
           trackEvent("proposal_generated", { from_preview: fromPreview.current, from_template: !!activeTemplate });
           console.log("✅ Proposal saved:", pid);
         }

@@ -49,6 +49,11 @@ const BASE_NAV: MenuProps["items"] = [
     icon: <RocketOutlined />, 
     label: <Link href="/website-analyzer">Website Analyzer <span className="ml-1.5 rounded-full bg-emerald-50 px-1.5 py-px text-[10px] font-bold text-emerald-600">NEW</span></Link> 
   },
+  {
+    key: "/opportunities",
+    icon: <FundOutlined />,
+    label: <Link href="/opportunities">Opportunities <span className="ml-1.5 rounded-full bg-emerald-50 px-1.5 py-px text-[10px] font-bold text-emerald-600">NEW</span></Link>
+  },
   { type: "divider" },
   {
     key: "grp-clients",
@@ -101,6 +106,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/portals": "Client portals", "/invoices": "Invoices", "/expenses": "Expenses", "/time-tracking": "Time tracking",
   "/automations": "Automations", "/bookings": "Bookings", "/templates": "Templates", "/content-library": "Content library",
   "/analytics": "Analytics", "/subscription": "Subscription", "/settings": "Settings", "/capacity": "Capacity",
+  "/opportunities": "Opportunities",
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
