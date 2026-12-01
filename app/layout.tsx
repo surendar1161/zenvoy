@@ -7,6 +7,8 @@ import { organizationJsonLd, softwareApplicationJsonLd } from "@/lib/json-ld";
 import { SAME_AS } from "@/lib/directory-listings";
 import { GoogleTagManagerNoscript, GoogleTagManagerScript } from "@/components/seo/GoogleTagManager";
 import SignupConversion from "@/components/analytics/SignupConversion";
+import RefCapture from "@/components/analytics/RefCapture";
+import { Suspense } from "react";
 
 // Brand type system: Plus Jakarta Sans for display, Inter for UI/body.
 const fontDisplay = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-display", weight: ["500", "600", "700", "800"], display: "swap" });
@@ -84,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AntdRegistry>{children}</AntdRegistry>
         <GoogleTagManagerScript />
         <SignupConversion />
+        <Suspense fallback={null}><RefCapture /></Suspense>
         <Analytics />
       </body>
     </html>

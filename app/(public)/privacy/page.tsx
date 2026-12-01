@@ -16,6 +16,7 @@ export default function PrivacyPage() {
         <ul>
           <li><strong>Account data:</strong> your name, email address, sign-in details (stored hashed by our authentication provider) and profile and brand settings.</li>
           <li><strong>Content you create:</strong> proposals, contracts, invoices, projects, time entries, expenses, files, and the names and contact details of your clients that you enter.</li>
+          <li><strong>Referral cookie:</strong> if you arrive through a referral link, we store the referrer’s short code in a cookie for 60 days so we can credit them if you sign up. If you sign up, the code is also saved on your account. It contains no personal data about you.</li>
           <li><strong>Signing records:</strong> when a document is signed or accepted we record the signer’s name, signature, timestamp, IP address and approximate location, so the signature can be evidenced.</li>
           <li><strong>Usage and device data:</strong> pages viewed, feature use, browser and device type, and document view tracking for documents you send.</li>
           <li><strong>Payment data:</strong> subscriptions are processed by Chargebee and client payments by Stripe. We do not store full card numbers; we keep plan, status and transaction references.</li>

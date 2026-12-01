@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
+import { markReferralConverted } from "@/lib/referrals";
 
 // Lazy — created per-request so env vars are available at runtime
 function getAdmin() {
@@ -128,6 +129,11 @@ export async function POST(req: NextRequest) {
   }
 
   await upsert(userId, customerId, subscriptionId, plan, billing, status, periodEnd);
+
+  // A referral converts on the first paid subscription. A trial does not count.
+  if (status === "active" && plan !== "free") {
+    await markReferralConverted(getAdmin(), userId);
+  }
 
   // Notify user of payment failure
   if (eventType === "payment_failed") {

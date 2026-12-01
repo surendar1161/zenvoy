@@ -15,6 +15,7 @@ export async function GET() {
 - Privacy Policy: ${APP_URL}/privacy
 - Terms of Service: ${APP_URL}/terms
 - Delete your account: ${APP_URL}/delete-account
+- Partner and referral program: ${APP_URL}/partners
 
 ## Key pages
 

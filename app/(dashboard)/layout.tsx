@@ -10,7 +10,7 @@ import {
   BookOutlined, BarChartOutlined, CreditCardOutlined, TeamOutlined,
   GlobalOutlined, FolderOpenOutlined, MenuFoldOutlined, MenuUnfoldOutlined,
   FundOutlined, ThunderboltOutlined, DollarOutlined, RocketOutlined, CloseOutlined,
-  HeatMapOutlined, ClockCircleOutlined, CalendarOutlined, WalletOutlined,
+  HeatMapOutlined, ClockCircleOutlined, CalendarOutlined, WalletOutlined, GiftOutlined,
 } from "@ant-design/icons";
 import RunningTimerIndicator from "@/components/RunningTimerIndicator";
 import UsageMeter from "@/components/UsageMeter";
@@ -91,6 +91,7 @@ const BASE_NAV: MenuProps["items"] = [
     ],
   },
   { type: "divider" },
+  { key: "/referrals",    icon: <GiftOutlined />,       label: <Link href="/referrals">Referrals</Link> },
   { key: "/subscription", icon: <CreditCardOutlined />, label: <Link href="/subscription">Subscription</Link> },
   { key: "/settings",     icon: <SettingOutlined />,     label: <Link href="/settings">Settings</Link> },
 ];
@@ -100,7 +101,7 @@ const PAGE_TITLES: Record<string, string> = {
   "/website-analyzer": "Website analyzer", "/proposals": "Proposals", "/clients": "Clients", "/projects": "Projects",
   "/portals": "Client portals", "/invoices": "Invoices", "/expenses": "Expenses", "/time-tracking": "Time tracking",
   "/automations": "Automations", "/bookings": "Bookings", "/templates": "Templates", "/content-library": "Content library",
-  "/analytics": "Analytics", "/subscription": "Subscription", "/settings": "Settings", "/capacity": "Capacity",
+  "/analytics": "Analytics", "/referrals": "Referrals", "/subscription": "Subscription", "/settings": "Settings", "/capacity": "Capacity",
 };
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
