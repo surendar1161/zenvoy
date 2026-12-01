@@ -276,3 +276,24 @@ export async function sendTestNotificationEmail(
     return { ok: false, error: "Failed to send test email." };
   }
 }
+
+const OWNER_NOTIFY_EMAIL = "surendar@dealpilot.co.in";
+
+function escapeHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/**
+ * Tells the owner a user asked for account deletion. Best effort: never throws, and the
+ * request is already stored on the auth user, so a missing email provider loses nothing.
+ */
+export async function sendAccountDeletionRequestEmail(userId: string, userEmail: string): Promise<void> {
+  if (!isEmailDeliveryConfigured()) return;
+  try {
+    const html = `<p>A DealPilot user asked to delete their account.</p><p>User id: ${escapeHtml(userId)}<br/>Email: ${escapeHtml(userEmail)}</p><p>The request is stored in the user's metadata as <code>deletion_requested_at</code>. Cancel any paid subscription first, then delete the user.</p>`;
+    const result = await sendViaResend(OWNER_NOTIFY_EMAIL, `DealPilot <${getEmailFromAddress()}>`, "Account deletion request", html);
+    if (!result.ok) console.error("[email] deletion request notice failed:", result.error);
+  } catch (err) {
+    console.error("[email] deletion request notice failed:", err);
+  }
+}

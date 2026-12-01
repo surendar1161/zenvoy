@@ -31,6 +31,7 @@ export default function Footer() {
           <span className="flex gap-4">
             <Link href="/privacy" className="transition hover:text-brand-600">Privacy</Link>
             <Link href="/terms" className="transition hover:text-brand-600">Terms</Link>
+            <Link href="/delete-account" className="transition hover:text-brand-600">Delete account</Link>
           </span>
           <a href="https://www.producthunt.com/products/zenvoy" target="_blank" rel="noopener noreferrer" className="transition hover:text-brand-600">
             DealPilot on Product Hunt

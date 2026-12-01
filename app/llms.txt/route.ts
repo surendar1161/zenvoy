@@ -14,6 +14,7 @@ export async function GET() {
 - Sign up (free): ${APP_URL}/sign-up
 - Privacy Policy: ${APP_URL}/privacy
 - Terms of Service: ${APP_URL}/terms
+- Delete your account: ${APP_URL}/delete-account
 
 ## Key pages
 

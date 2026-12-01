@@ -267,6 +267,29 @@ function SettingsPage() {
     });
   }
 
+  function handleDeleteAccount() {
+    Modal.confirm({
+      title: "Delete your account?",
+      content: "We will delete your account and the data linked to it, and cancel any paid plan. Some payment and signed-contract records may be kept where the law requires. This takes up to 30 days and cannot be undone.",
+      okText: "Request deletion",
+      okButtonProps: { danger: true },
+      cancelText: "Keep my account",
+      async onOk() {
+        try {
+          const res = await fetch("/api/account/delete-request", { method: "POST" });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            msgApi.error(body.error ?? "Could not send your request. Please email surendar@dealpilot.co.in.");
+            return;
+          }
+          msgApi.success(body.alreadyRequested ? "Your deletion request is already recorded." : "Deletion request recorded. We will confirm by email once it is complete.");
+        } catch {
+          msgApi.error("Could not send your request. Please try again.");
+        }
+      },
+    });
+  }
+
   async function handleSignOut() {
     const supabase = createClient();
     await supabase.auth.signOut();
@@ -417,6 +440,13 @@ function SettingsPage() {
               <Title level={5} style={{ margin: "0 0 8px", color: "#dc2626" }}><Space><LogoutOutlined />Sign Out</Space></Title>
               <Text type="secondary" style={{ fontSize: 13, display: "block", marginBottom: 14 }}>You will be redirected to the sign-in page.</Text>
               <Button danger block onClick={handleSignOut} icon={<LogoutOutlined />} style={{ borderRadius: 10, fontWeight: 600 }}>Sign Out</Button>
+            </Card>
+            <Card style={{ borderRadius: 16, border: "1px solid #fee2e2", marginTop: 16 }} styles={{ body: { padding: 20 } }}>
+              <Title level={5} style={{ margin: "0 0 8px", color: "#dc2626" }}><Space><DeleteOutlined />Delete account</Space></Title>
+              <Text type="secondary" style={{ fontSize: 13, display: "block", marginBottom: 14 }}>
+                Ask us to delete your account and data. <Link href="/delete-account">How deletion works</Link>
+              </Text>
+              <Button danger block onClick={handleDeleteAccount} icon={<DeleteOutlined />} style={{ borderRadius: 10, fontWeight: 600 }}>Delete my account</Button>
             </Card>
           </Col>
         </Row>

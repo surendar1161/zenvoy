@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Retention and deletion</h2>
-        <p>We keep your data while your account is active. You can delete content in the app, and you can ask us to delete your account and associated data by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We will act on verified requests within a reasonable time, except where we must keep records for legal, tax or fraud-prevention reasons, such as signed contracts and payment records.</p>
+        <p>We keep your data while your account is active. You can delete content in the app, and you can ask us to delete your account and associated data from Settings in the app or on the website, on our <a href="/delete-account">account deletion page</a>, or by emailing <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We will act on verified requests within a reasonable time, except where we must keep records for legal, tax or fraud-prevention reasons, such as signed contracts and payment records.</p>
       </section>
       <section>
         <h2>Your rights</h2>
