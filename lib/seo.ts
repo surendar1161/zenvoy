@@ -26,6 +26,8 @@ export const SEO_PAGES: SeoPage[] = [
   // Core
   { path: "/", title: "AI Proposal Software for Freelancers & Agencies", description: "Turn a client brief into a proposal, contract and payment link with AI. Send for e-signature and get paid. Free plan, no credit card needed.", keywords: ["freelance proposal software", "AI proposal generator"], changeFrequency: "weekly", priority: 1.0 },
   { path: "/pricing", title: "Pricing: Free, Pro $12/mo & Business $29/mo", description: "Start free with 5 proposals a month. Pro is $12/mo ($9/mo billed yearly) and Business is $29/mo for up to 5 team members. No per-user fees.", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/privacy", title: "Privacy Policy", description: "How DealPilot collects, uses and protects your data, including AI processing, payments and e-signature records.", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", title: "Terms of Service", description: "The terms that govern your use of DealPilot, including plans, billing, AI-generated content and e-signatures.", changeFrequency: "yearly", priority: 0.3 },
   { path: "/sign-up", title: "Sign Up Free", description: "Create your free DealPilot account. Generate AI proposals, contracts, and payment links in minutes. No credit card required.", changeFrequency: "monthly", priority: 0.7 },
   { path: "/sign-in", title: "Sign In", description: "Sign in to your DealPilot account to manage proposals, contracts, clients, and invoices.", changeFrequency: "monthly", priority: 0.4 },
 

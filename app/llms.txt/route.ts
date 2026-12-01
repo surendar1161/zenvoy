@@ -12,6 +12,8 @@ export async function GET() {
 - Website: ${APP_URL}
 - Pricing: ${APP_URL}/pricing
 - Sign up (free): ${APP_URL}/sign-up
+- Privacy Policy: ${APP_URL}/privacy
+- Terms of Service: ${APP_URL}/terms
 
 ## Key pages
 
