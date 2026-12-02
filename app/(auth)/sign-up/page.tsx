@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Alert, Button, Divider, Form, Input, message } from "antd";
 import { MailOutlined, LockOutlined, UserOutlined, GoogleOutlined, CheckCircleFilled } from "@ant-design/icons";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/analytics";
+import { describePlanSelection, parsePlanSelection, subscriptionPathFor, type PlanSelection } from "@/lib/plan-selection";
 import AuthShell, { AuthCard, AuthHeading } from "@/components/auth/AuthShell";
 
 function readSignupSource() {
@@ -26,6 +27,10 @@ export default function SignUpPage() {
   const [done, setDone] = useState(false);
   const [signedUpEmail, setSignedUpEmail] = useState("");
   const [msgApi, ctx] = message.useMessage();
+  // The plan picked on the pricing page, e.g. /sign-up?plan=business&period=yearly. Read in an effect so the
+  // server-rendered page and the first client render match.
+  const [selection, setSelection] = useState<PlanSelection | null>(null);
+  useEffect(() => { setSelection(parsePlanSelection(window.location.search)); }, []);
 
   async function onFinish({ fullName, email, password }: { fullName: string; email: string; password: string }) {
     if (!hasSupabase) {
@@ -41,7 +46,8 @@ export default function SignUpPage() {
       password,
       options: {
         data: { full_name: fullName, ...(source ? { signup_source: source } : {}) },
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        // A chosen paid plan sends the new account to the Subscription page after confirmation.
+        emailRedirectTo: `${window.location.origin}/auth/callback${selection ? `?next=${encodeURIComponent(subscriptionPathFor(selection))}` : ""}`,
       },
     });
     if (error) {
@@ -64,6 +70,7 @@ export default function SignUpPage() {
     const supabase = createClient();
     const callback = new URL("/auth/callback", window.location.origin);
     if (source) callback.searchParams.set("source", source);
+    if (selection) callback.searchParams.set("next", subscriptionPathFor(selection));
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: callback.toString() },
@@ -97,6 +104,16 @@ export default function SignUpPage() {
           <Alert type="warning" showIcon className="mb-5" message="Demo mode"
             description={<span>Add <code>NEXT_PUBLIC_SUPABASE_URL</code> and <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to <code>.env.local</code>.</span>} />
         )}
+
+        {selection && (() => {
+          const d = describePlanSelection(selection);
+          return (
+            <div className="mb-5 rounded-2xl border border-brand-200 bg-brand-50 px-4 py-3 text-[14px] text-ink-600" role="status">
+              <div className="font-semibold text-ink">You picked {d.name}: {d.price}, {d.billed}</div>
+              <div className="mt-0.5 text-[13px]">Create your account first. You will land on the Subscription page to finish upgrading, and you can change plan there.</div>
+            </div>
+          );
+        })()}
 
         <Button block size="large" icon={<GoogleOutlined />} loading={googleLoading} onClick={signInWithGoogle}>
           Continue with Google
@@ -134,7 +151,9 @@ export default function SignUpPage() {
             <Input.Password prefix={<LockOutlined className="text-ink-300" />} placeholder="Repeat your password" autoComplete="new-password" />
           </Form.Item>
 
-          <p className="mb-4 text-[12.5px] leading-relaxed text-ink-400">By creating an account, you agree to our Terms of Service and Privacy Policy.</p>
+          <p className="mb-4 text-[12.5px] leading-relaxed text-ink-400">By creating an account, you agree to our{" "}
+            <Link href="/terms" target="_blank" className="font-medium text-brand-600 underline hover:text-brand-700">Terms of Service</Link> and{" "}
+            <Link href="/privacy" target="_blank" className="font-medium text-brand-600 underline hover:text-brand-700">Privacy Policy</Link>.</p>
 
           <Button type="primary" htmlType="submit" block size="large" loading={loading}>Create free account</Button>
         </Form>

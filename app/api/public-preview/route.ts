@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { completeWithFallback } from "@/lib/ai-client";
 import { getProposalTool } from "@/lib/proposal-catalog";
 import { cleanBrief, clientIp, createLimiter } from "@/lib/public-preview";
+import { removePlaceholders } from "@/lib/preview-text";
 
 export const maxDuration = 30;
 
@@ -17,8 +18,10 @@ Write exactly three parts, each with a short heading line in capitals:
 SUMMARY (2-3 sentences that name the client's actual need),
 WHAT I UNDERSTAND (3 short bullet lines starting with "- "),
 PROPOSED APPROACH (2-3 sentences).
-Total under 170 words. Do not invent prices, dates, names or past clients; write
-[fee] or [timeline] where a number would go.`;
+Total under 170 words. If the brief states a budget, deadline or timeline, use those
+exact figures in your text. Do not invent prices, dates, names or past clients. Never
+write square-bracket placeholders such as [fee] or [timeline]; if the brief gives no
+figure, say "the agreed budget" or "the agreed timeline" in plain words instead.`;
 
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}));
@@ -50,7 +53,8 @@ ${checked.brief}
 """`;
 
   try {
-    const preview = (await completeWithFallback(SYSTEM, user, 400)).trim();
+    // Safety net: the model sometimes still writes "[fee]" or "[timeline]". Never show those to a visitor.
+    const preview = removePlaceholders((await completeWithFallback(SYSTEM, user, 400)).trim());
     if (!preview) throw new Error("empty preview");
     return NextResponse.json({ preview });
   } catch (err) {

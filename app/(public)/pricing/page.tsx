@@ -57,7 +57,7 @@ export default function PricingPage() {
                   {yearly && !isFree ? `Billed $${plan.yearlyTotal}/year` : !yearly && !isFree ? `Switch to yearly and save $${(plan.monthlyPrice - plan.yearlyPrice) * 12}/yr` : "Free forever"}
                 </div>
                 <Link href={isFree ? "/sign-up" : `/sign-up?plan=${plan.id}&period=${yearly ? "yearly" : "monthly"}`}
-                  className={`mt-6 block rounded-2xl py-3.5 text-center text-[15px] font-semibold ${pop ? "dp-btn-primary text-white" : "border border-line bg-canvas text-ink hover:border-brand-300"}`}>
+                  className={`mt-6 block shrink-0 rounded-2xl py-3.5 text-center text-[15px] font-semibold ${pop ? "dp-btn-primary text-white" : "border border-line bg-canvas text-ink hover:border-brand-300"}`}>
                   {isFree ? "Start free — no card" : pop ? "Start with Pro" : "Get Business"}
                 </Link>
                 <ul className="mt-7 space-y-3">

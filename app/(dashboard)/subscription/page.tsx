@@ -54,6 +54,8 @@ function SubscriptionContent() {
   useEffect(() => {
     load();
     const plan = searchParams.get("plan");
+    // Arriving from the pricing page via sign-up: show yearly prices if that is what they picked.
+    if (searchParams.get("period") === "yearly") setYearly(true);
     if (searchParams.get("success")) msgApi.success(`🎉 ${plan ? `Welcome to ${plan.charAt(0).toUpperCase() + plan.slice(1)}!` : "Subscription activated!"}`);
     if (searchParams.get("canceled")) msgApi.info("Checkout canceled — no charges made.");
   // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -62,7 +62,7 @@ export default function Pricing() {
                   <div className={`mt-1 h-5 text-[12.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>{yearly && price > 0 ? `Billed $${price * 12} per year` : price === 0 ? "Free forever" : "Billed monthly"}</div>
 
                   <Link href={`/sign-up?plan=${p.name.toLowerCase()}&period=${yearly ? "yearly" : "monthly"}`}
-                    className={`mt-6 block rounded-2xl py-3.5 text-center text-[15px] font-semibold transition-all ${
+                    className={`mt-6 block shrink-0 rounded-2xl py-3.5 text-center text-[15px] font-semibold transition-all ${
                       pop ? "dp-btn-primary text-white" : "border border-line bg-canvas text-ink hover:border-brand-300 hover:bg-white hover:shadow-soft"
                     }`}>
                     {p.name === "Free" ? "Start free" : `Get ${p.name}`}
