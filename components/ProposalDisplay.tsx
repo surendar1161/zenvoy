@@ -9,6 +9,7 @@ import type { BrandKit } from "@/lib/brand";
 import { PricingTiersView } from "@/components/PricingTiersEditor";
 import { AddOnsView } from "@/components/AddOnsPanel";
 import { MilestonesView } from "@/components/MilestoneBuilder";
+import { ProposalPlanView } from "@/components/ProposalPlanView";
 import DocumentEditor from "@/components/DocumentEditor";
 
 interface Props {
@@ -512,6 +513,7 @@ export default function ProposalDisplay({
       {/* F09 — Milestone payment schedule */}
       {showSections && milestones.length > 0 && totalBudget > 0 && (
         <div className="card mt-6">
+          <ProposalPlanView milestones={milestones} totalBudget={totalBudget} currency={currency} />
           <MilestonesView milestones={milestones} totalBudget={totalBudget} currency={currency} />
         </div>
       )}

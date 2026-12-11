@@ -10,6 +10,7 @@ import ProposalCover from "@/components/ProposalCover";
 import { PricingTiersView } from "@/components/PricingTiersEditor";
 import { AddOnsView } from "@/components/AddOnsPanel";
 import { MilestonesView } from "@/components/MilestoneBuilder";
+import { ProposalPlanView } from "@/components/ProposalPlanView";
 import SignatureBlock from "@/components/SignatureBlock";
 import SchedulingEmbed from "@/components/SchedulingEmbed";
 
@@ -253,6 +254,7 @@ export default function BrandedProposalView({ data, showBadge = false }: Props) 
       {/* F09 Milestones */}
       {data.milestones.length > 0 && data.totalBudget > 0 && (
         <div className="max-w-4xl mx-auto px-6 sm:px-10 py-12 border-t border-gray-100">
+          <ProposalPlanView milestones={data.milestones} totalBudget={data.totalBudget} currency={data.currency} />
           <MilestonesView milestones={data.milestones} totalBudget={data.totalBudget} currency={data.currency} />
         </div>
       )}

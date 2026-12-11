@@ -16,6 +16,11 @@ if (isProductionBuild && (!configured || /vercel\.app/i.test(configured))) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  // The plan route loads Archify at runtime (dynamic import + a child Node process), which
+  // file tracing cannot see, so ship the vendored copy with that route explicitly.
+  experimental: {
+    outputFileTracingIncludes: { "/api/proposal-plan": ["./vendor/archify/**/*"] },
+  },
   ...(appUrl ? { env: { NEXT_PUBLIC_APP_URL: appUrl } } : {}),
 };
 export default nextConfig;

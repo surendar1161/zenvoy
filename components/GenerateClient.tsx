@@ -31,6 +31,7 @@ import SectionLibraryEditor from "@/components/SectionLibraryEditor";
 import PricingTiersEditor from "@/components/PricingTiersEditor";
 import { AddOnsEditor } from "@/components/AddOnsPanel";
 import { MilestoneEditor } from "@/components/MilestoneBuilder";
+import { ProposalPlanView } from "@/components/ProposalPlanView";
 import ClientSelect from "@/components/ClientSelect";
 import type { ClientOption } from "@/components/ClientSelect";
 import { clearHandoff, loadHandoff } from "@/lib/preview-handoff";
@@ -567,6 +568,10 @@ export default function GenerateClient() {
         <Card title={<Space><CalendarOutlined style={{ color: "#0ea5e9" }} />Milestone Payment Schedule</Space>}
           style={{ borderRadius: 14, border: "1px solid #e2e8f0" }} styles={{ body: { padding: 24 } }}>
           <MilestoneEditor milestones={milestones} totalBudget={form.totalBudget} currency={form.currency} onChange={setMilestones} />
+          <div className="mt-6">
+            <ProposalPlanView milestones={milestones} totalBudget={form.totalBudget} currency={form.currency}
+              debounceMs={700} heading="Plan preview (what your client will see)" />
+          </div>
         </Card>
       ),
     },
