@@ -14,6 +14,7 @@ import {
 } from "@ant-design/icons";
 import RunningTimerIndicator from "@/components/RunningTimerIndicator";
 import UsageMeter from "@/components/UsageMeter";
+import WelcomeTour from "@/components/onboarding/WelcomeTour";
 import { Modal } from "antd";
 import { getTrialInfo } from "@/lib/trial";
 import { isFeatureEnabled } from "@/lib/feature-flags";
@@ -406,6 +407,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </Header>
           <Content style={{ minHeight: "calc(100vh - 64px)", background: "transparent" }}>
             {children}
+            <WelcomeTour />
           </Content>
         </Layout>
       </Layout>

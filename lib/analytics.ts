@@ -9,7 +9,10 @@ type AnalyticsEvent =
   | "preview_generated"
   | "preview_cta_click"
   | "proposal_generated"
-  | "proposal_link_copied";
+  | "proposal_link_copied"
+  | "tour_shown"
+  | "tour_dismissed"
+  | "tour_cta_click";
 
 export function trackEvent(event: AnalyticsEvent, properties?: Record<string, string | number | boolean>) {
   try {

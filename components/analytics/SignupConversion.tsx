@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { SIGNUP_FLAG_PARAM, parseSignupFlag } from "@/lib/signup-conversion";
+import { TOUR_PENDING_EVENT, TOUR_PENDING_KEY } from "@/lib/product-tour";
 
 const SESSION_KEY = "dealpilot_signup_tracked";
 
@@ -19,6 +20,14 @@ export default function SignupConversion() {
 
       url.searchParams.delete(SIGNUP_FLAG_PARAM);
       window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+
+      // Hand off to <WelcomeTour />: the flag is gone from the URL now, so leave a marker.
+      try {
+        window.sessionStorage.setItem(TOUR_PENDING_KEY, "1");
+      } catch {
+        // sessionStorage blocked: the event below still reaches a mounted tour
+      }
+      window.dispatchEvent(new Event(TOUR_PENDING_EVENT));
 
       let alreadyTracked = false;
       try {
