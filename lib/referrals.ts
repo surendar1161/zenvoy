@@ -7,7 +7,8 @@ const randomBytes = (n: number): Uint8Array => globalThis.crypto.getRandomValues
  * Referral program (tracking only; payouts are manual). Rules:
  * - a referral code is 8 characters from an alphabet without look-alike characters;
  * - the cookie only stores the code and is never trusted: it is checked against profiles;
- * - first touch wins: one referrer per referred user (unique referred_id);
+ * - the cookie is last click wins (RefCapture); once an account is created it keeps one referrer
+ *   for life (unique referred_id);
  * - a person cannot refer themselves, and only newly confirmed accounts can be attributed;
  * - a referral converts on the first paid (active) subscription, not on a trial.
  */

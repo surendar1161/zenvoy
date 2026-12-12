@@ -7,16 +7,27 @@ import dayjs from "dayjs";
 import { Page, PageHeader, Card } from "@/components/app/ui";
 import { buildWhatsAppUrl } from "@/lib/share";
 import { referralLink, type ReferralRow } from "@/lib/referrals";
+import type { CurrencyTotals } from "@/lib/affiliates";
+import { AffiliateSection, type AffiliateInfo, type CommissionItem } from "@/components/referrals/AffiliateSection";
 
 const { Text } = Typography;
 
-type ApiData = { code: string | null; counts: { total: number; signedUp: number; converted: number }; referrals: ReferralRow[] };
+type ApiData = {
+  code: string | null;
+  counts: { total: number; signedUp: number; converted: number };
+  referrals: ReferralRow[];
+  affiliateReady?: boolean;
+  affiliate?: AffiliateInfo;
+  totals?: CurrencyTotals[];
+  commissions?: CommissionItem[];
+};
 
 export default function ReferralsPage() {
   const [data, setData] = useState<ApiData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [msgApi, ctx] = message.useMessage();
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -40,7 +51,7 @@ export default function ReferralsPage() {
       }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [reload]);
 
   const link = data?.code ? referralLink(window.location.origin, data.code) : "";
 
@@ -57,7 +68,7 @@ export default function ReferralsPage() {
   return (
     <Page>
       {ctx}
-      <PageHeader title="Referrals" sub="Share DealPilot with other freelancers and see who signs up." />
+      <PageHeader title="Referrals" sub="Share DealPilot with other freelancers, see who signs up, and earn as an affiliate." />
 
       {error && <Card><Text type="secondary">{error}</Text></Card>}
 
@@ -73,10 +84,18 @@ export default function ReferralsPage() {
               <Button icon={<WhatsAppOutlined />} onClick={whatsapp}>Share on WhatsApp</Button>
             </div>
             <Text type="secondary" style={{ display: "block", marginTop: 12, fontSize: 12.5 }}>
-              We record people who sign up through your link and who later start a paid plan. Rewards for referrals are not
-              set up yet, so nothing is paid automatically. <a href="/partners">About the program</a>
+              We record people who sign up through your link and who later start a paid plan. Approved affiliates earn
+              commission on their payments; see below. <a href="/partners">About the program</a>
             </Text>
           </Card>
+
+          <AffiliateSection
+            ready={data.affiliateReady === true}
+            affiliate={data.affiliate ?? null}
+            totals={data.totals ?? []}
+            commissions={data.commissions ?? []}
+            onApplied={() => { msgApi.success("Application sent"); setReload(n => n + 1); }}
+          />
 
           <div className="mb-4 grid grid-cols-3 gap-3">
             {[

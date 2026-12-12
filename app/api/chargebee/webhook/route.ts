@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { markReferralConverted } from "@/lib/referrals";
+import { parseMoneyEvent, recordAffiliateCommission } from "@/lib/affiliates";
 
 // Lazy — created per-request so env vars are available at runtime
 function getAdmin() {
@@ -51,6 +52,18 @@ async function upsert(
   }, { onConflict: "user_id" });
 }
 
+/** DealPilot user for a Chargebee customer: customer metadata first, then the saved subscription row. */
+async function resolveUserForCustomer(content: Record<string, unknown>, customerId: string | null): Promise<string | null> {
+  const customer = content.customer as Record<string, unknown> | undefined;
+  const sub = content.subscription as Record<string, unknown> | undefined;
+  const fromMeta = (customer?.meta_data as Record<string, string> | undefined)?.supabase_user_id
+    ?? (sub?.meta_data as Record<string, string> | undefined)?.supabase_user_id;
+  if (fromMeta) return fromMeta;
+  if (!customerId) return null;
+  const { data } = await getAdmin().from("subscriptions").select("user_id").eq("chargebee_customer_id", customerId).maybeSingle();
+  return (data?.user_id as string | undefined) ?? null;
+}
+
 export async function POST(req: NextRequest) {
   // Verify webhook authenticity (Chargebee sends a basic-auth style header or custom header)
   const webhookPassword = process.env.CHARGEBEE_WEBHOOK_PASSWORD;
@@ -73,6 +86,17 @@ export async function POST(req: NextRequest) {
 
   const eventType = body.event_type as string;
   const content = body.content as Record<string, unknown>;
+
+  // Affiliate commission for a referred customer's payment or refund. Best effort: it never
+  // blocks the subscription update below. Idempotent on the Chargebee transaction id.
+  const moneyEvent = parseMoneyEvent(eventType, content);
+  if (moneyEvent) {
+    const commissionUser = await resolveUserForCustomer(content, moneyEvent.customerId);
+    const result = await recordAffiliateCommission(getAdmin(), moneyEvent, commissionUser);
+    if (result.recorded === false && result.reason === "error") {
+      console.error("Chargebee webhook: affiliate commission failed for transaction", moneyEvent.transactionId);
+    }
+  }
 
   const SUBSCRIPTION_EVENTS = [
     "subscription_created",

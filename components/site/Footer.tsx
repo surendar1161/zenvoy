@@ -29,6 +29,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-[12.5px] text-ink-300 sm:px-6">
           <span>© {new Date().getFullYear()} DealPilot. All rights reserved.</span>
           <span className="flex gap-4">
+            <Link href="/partners" className="transition hover:text-brand-600">Affiliates</Link>
             <Link href="/privacy" className="transition hover:text-brand-600">Privacy</Link>
             <Link href="/terms" className="transition hover:text-brand-600">Terms</Link>
             <Link href="/delete-account" className="transition hover:text-brand-600">Delete account</Link>

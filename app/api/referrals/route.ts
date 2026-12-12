@@ -3,9 +3,11 @@ import { createClient as createAdmin } from "@supabase/supabase-js";
 import { requireAuth } from "@/lib/api-auth";
 import { createClient } from "@/lib/supabase/server";
 import { getOrCreateReferralCode, summarizeReferrals, type ReferralRow } from "@/lib/referrals";
+import { summarizeCommissions, type CommissionRow } from "@/lib/affiliates";
 
 /**
- * GET  /api/referrals  the signed-in user's code (if they have one) and their referrals.
+ * GET  /api/referrals  the signed-in user's code (if they have one), their referrals, and their
+ *                      affiliate application and commission totals (null if update-33 is not applied).
  * POST /api/referrals  creates the user's code the first time and returns it.
  *
  * Reads go through the user's own session so row-level security applies. Creating the code uses the
@@ -30,10 +32,31 @@ export async function GET(req: NextRequest) {
     .limit(200);
   const rows = (data ?? []) as ReferralRow[];
 
+  // Affiliate program (update-33). Missing tables mean the program is not switched on yet.
+  type AffiliateApp = { status: string; applied_at: string; decision_note: string | null };
+  const app = await db.from("affiliates").select("status, applied_at, decision_note").eq("user_id", user.id).maybeSingle();
+  const affiliateReady = !app.error;
+  const affiliate = affiliateReady ? ((app.data as AffiliateApp | null) ?? null) : null;
+
+  type Commission = CommissionRow & { id: string; kind: string; occurred_at: string };
+  let commissions: Commission[] = [];
+  if (affiliateReady && affiliate?.status === "approved") {
+    const c = await db.from("affiliate_commissions")
+      .select("id, kind, currency, commission_minor, occurred_at, payable_at, payout_id")
+      .eq("affiliate_user_id", user.id)
+      .order("occurred_at", { ascending: false })
+      .limit(500);
+    commissions = (c.data ?? []) as Commission[];
+  }
+
   return NextResponse.json({
     code: (profile.data?.referral_code as string | null) ?? null,
     counts: summarizeReferrals(rows),
     referrals: rows,
+    affiliateReady,
+    affiliate,
+    totals: summarizeCommissions(commissions),
+    commissions: commissions.slice(0, 100),
   });
 }
 
