@@ -10,6 +10,7 @@ import {
   CreditCardOutlined, SettingOutlined, ArrowRightOutlined,
 } from "@ant-design/icons";
 import { PLANS, getPlan } from "@/lib/plans";
+import { useRegionalPricing } from "@/lib/use-regional-pricing";
 import { getTrialInfo, trialBadgeText, trialUrgency } from "@/lib/trial";
 import type { Plan, BillingPeriod } from "@/lib/plans";
 import { createClient } from "@/lib/supabase/client";
@@ -46,6 +47,7 @@ function SubscriptionContent() {
   const [upgrading, setUpgrading] = useState<string | null>(null);
   const [portalLoading, setPortalLoading] = useState(false);
   const [yearly, setYearly] = useState(false);
+  const rp = useRegionalPricing();
   const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null);
   const [usage, setUsage] = useState<UsageSummary | null>(null);
   const [msgApi, ctx] = message.useMessage();
@@ -257,7 +259,8 @@ function SubscriptionContent() {
       <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3">
         {PLANS.map(plan => {
           const isCurrent = sub?.plan === plan.id;
-          const price = yearly ? plan.yearlyPrice : plan.monthlyPrice;
+          const pr = rp.price(plan.id);
+          const price = yearly ? pr.yearly : pr.monthly;
           const pop = !!plan.popular;
 
           return (
@@ -285,11 +288,11 @@ function SubscriptionContent() {
               </div>
 
               <div className="mt-6 flex items-end gap-1">
-                <span className="font-display text-[44px] font-extrabold leading-none tabular-nums">${price}</span>
+                <span className="font-display text-[44px] font-extrabold leading-none tabular-nums">{rp.money(price)}</span>
                 <span className={`pb-1.5 text-[14px] ${pop ? "text-ink-300" : "text-ink-400"}`}>/mo</span>
               </div>
               <div className={`mt-1 min-h-5 text-[12.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>
-                {yearly && plan.yearlyTotal > 0 ? `Billed $${plan.yearlyTotal}/yr` : ""}
+                {yearly && pr.yearlyTotal > 0 ? `Billed ${rp.money(pr.yearlyTotal)}/yr` : ""}
               </div>
 
               <div className="mt-5">

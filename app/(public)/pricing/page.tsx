@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
 import { PLANS } from "@/lib/plans";
+import { useRegionalPricing } from "@/lib/use-regional-pricing";
 import { ButtonLink } from "@/components/site/ui";
 
 const FAQ = [
@@ -17,6 +18,7 @@ const FAQ = [
 
 export default function PricingPage() {
   const [yearly, setYearly] = useState(true);
+  const rp = useRegionalPricing();
 
   return (
     <main>
@@ -41,7 +43,8 @@ export default function PricingPage() {
       <section className="px-5 py-10 sm:px-6">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-5 lg:grid-cols-3">
           {PLANS.map(plan => {
-            const price = yearly ? plan.yearlyPrice : plan.monthlyPrice;
+            const pr = rp.price(plan.id);
+            const price = yearly ? pr.yearly : pr.monthly;
             const isFree = plan.id === "free";
             const pop = !!plan.popular;
             return (
@@ -50,11 +53,11 @@ export default function PricingPage() {
                 <div className="font-display text-[20px] font-bold">{plan.name}</div>
                 <div className={`text-[13.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>{plan.tagline}</div>
                 <div className="mt-6 flex items-end gap-1">
-                  <span className="font-display text-[52px] font-extrabold leading-none tabular-nums">${price}</span>
+                  <span className="font-display text-[52px] font-extrabold leading-none tabular-nums">{rp.money(price)}</span>
                   <span className={`pb-2 text-[14px] ${pop ? "text-ink-300" : "text-ink-400"}`}>/mo</span>
                 </div>
                 <div className={`mt-1 h-5 text-[12.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>
-                  {yearly && !isFree ? `Billed $${plan.yearlyTotal}/year` : !yearly && !isFree ? `Switch to yearly and save $${(plan.monthlyPrice - plan.yearlyPrice) * 12}/yr` : "Free forever"}
+                  {yearly && !isFree ? `Billed ${rp.money(pr.yearlyTotal)}/year` : !yearly && !isFree ? `Switch to yearly and save ${rp.money((pr.monthly - pr.yearly) * 12)}/yr` : "Free forever"}
                 </div>
                 <Link href={isFree ? "/sign-up" : `/sign-up?plan=${plan.id}&period=${yearly ? "yearly" : "monthly"}`}
                   className={`mt-6 block rounded-2xl py-3.5 text-center text-[15px] font-semibold ${pop ? "dp-btn-primary text-white" : "border border-line bg-canvas text-ink hover:border-brand-300"}`}>

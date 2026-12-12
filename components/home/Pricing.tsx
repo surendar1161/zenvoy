@@ -4,24 +4,26 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckOutlined } from "@ant-design/icons";
 import { Reveal, useAnimatedNumber } from "@/components/site/motion";
-import { getPlan } from "@/lib/plans";
+import type { Plan } from "@/lib/plans";
+import { useRegionalPricing } from "@/lib/use-regional-pricing";
 
 const PLANS = [
-  { name: "Free", tag: "For trying it out", monthly: getPlan("free").monthlyPrice, yearly: getPlan("free").yearlyPrice,
+  { name: "Free", tag: "For trying it out",
     features: ["5 proposals / month", "2 contracts / month", "All 15 contract types", "19+ templates", "Brand kit & Stripe links"] },
-  { name: "Pro", tag: "For solo freelancers", monthly: getPlan("pro").monthlyPrice, yearly: getPlan("pro").yearlyPrice, popular: true,
+  { name: "Pro", tag: "For solo freelancers", popular: true,
     features: ["Unlimited proposals & contracts", "Digital e-signatures", "Proposal analytics", "Client portals", "White-label, no DealPilot branding", "Priority support"] },
-  { name: "Business", tag: "For small studios", monthly: getPlan("business").monthlyPrice, yearly: getPlan("business").yearlyPrice,
+  { name: "Business", tag: "For small studios",
     features: ["Everything in Pro", "5 team members", "Manager approvals", "Custom domain & API access", "Dedicated onboarding call"] },
 ];
 
-function Price({ value }: { value: number }) {
+function Price({ value, format }: { value: number; format: (amount: number) => string }) {
   const v = useAnimatedNumber(value, 400);
-  return <>{Math.round(v)}</>;
+  return <>{format(Math.round(v))}</>;
 }
 
 export default function Pricing() {
   const [yearly, setYearly] = useState(true);
+  const rp = useRegionalPricing();
 
   return (
     <section id="pricing" className="scroll-mt-20 py-16 sm:py-24" aria-label="Pricing">
@@ -44,7 +46,8 @@ export default function Pricing() {
 
         <div className="mt-12 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3">
           {PLANS.map((p, i) => {
-            const price = yearly ? p.yearly : p.monthly;
+            const pr = rp.price(p.name.toLowerCase() as Plan);
+            const price = yearly ? pr.yearly : pr.monthly;
             const pop = !!p.popular;
             return (
               <Reveal key={p.name} delay={i * 90} className={pop ? "lg:-my-4" : ""}>
@@ -56,10 +59,10 @@ export default function Pricing() {
                   <div className={`text-[13.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>{p.tag}</div>
 
                   <div className="mt-6 flex items-end gap-1.5">
-                    <span className="font-display text-[56px] font-extrabold leading-none tabular-nums">$<Price value={price} /></span>
+                    <span className="font-display text-[56px] font-extrabold leading-none tabular-nums"><Price value={price} format={rp.money} /></span>
                     <span className={`pb-2 text-[14px] ${pop ? "text-ink-300" : "text-ink-400"}`}>/ month</span>
                   </div>
-                  <div className={`mt-1 h-5 text-[12.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>{yearly && price > 0 ? `Billed $${price * 12} per year` : price === 0 ? "Free forever" : "Billed monthly"}</div>
+                  <div className={`mt-1 h-5 text-[12.5px] ${pop ? "text-ink-300" : "text-ink-400"}`}>{yearly && price > 0 ? `Billed ${rp.money(pr.yearlyTotal)} per year` : price === 0 ? "Free forever" : "Billed monthly"}</div>
 
                   <Link href={`/sign-up?plan=${p.name.toLowerCase()}&period=${yearly ? "yearly" : "monthly"}`}
                     className={`mt-6 block rounded-2xl py-3.5 text-center text-[15px] font-semibold transition-all ${
