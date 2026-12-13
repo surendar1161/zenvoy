@@ -1,10 +1,9 @@
 import Script from "next/script";
 
-/** Google Ads account tag for dealpilot.co.in (gtag.js). */
-export const GOOGLE_ADS_ID = "AW-18567228638";
+import { GOOGLE_ADS_ID } from "@/lib/google-ads";
 
 /**
- * Loads the Google Ads tag on every page so Google Ads can measure visits and conversions.
+ * Loads the Google Ads tag (gtag.js) on every page so Google Ads can measure visits and conversions.
  * It shares window.dataLayer with Google Tag Manager. Renders nothing in development.
  */
 export function GoogleAdsTag() {
