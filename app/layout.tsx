@@ -6,6 +6,7 @@ import "./globals.css";
 import { organizationJsonLd, softwareApplicationJsonLd } from "@/lib/json-ld";
 import { SAME_AS } from "@/lib/directory-listings";
 import { GoogleTagManagerNoscript, GoogleTagManagerScript } from "@/components/seo/GoogleTagManager";
+import { GoogleAdsTag } from "@/components/seo/GoogleAdsTag";
 import SignupConversion from "@/components/analytics/SignupConversion";
 
 // Brand type system: Plus Jakarta Sans for display, Inter for UI/body.
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleTagManagerNoscript />
         <AntdRegistry>{children}</AntdRegistry>
         <GoogleTagManagerScript />
+        <GoogleAdsTag />
         <SignupConversion />
         <Analytics />
       </body>
