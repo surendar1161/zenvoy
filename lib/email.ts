@@ -297,3 +297,22 @@ export async function sendAccountDeletionRequestEmail(userId: string, userEmail:
     console.error("[email] deletion request notice failed:", err);
   }
 }
+
+/**
+ * Sends the free proposal pack link to someone who left their email in the lead
+ * magnet. Best effort: returns false (never throws) when email is not configured
+ * or the provider refuses, because the page already shows the pack instantly.
+ */
+export async function sendLeadMagnetEmail(to: string, name: string | null, packUrl: string): Promise<boolean> {
+  if (!isEmailDeliveryConfigured()) return false;
+  try {
+    const hello = name ? `Hi ${escapeHtml(name)},` : "Hi,";
+    const html = `<p>${hello}</p><p>Here is your client proposal pack: 5 proposal templates for agencies and service teams, a 12-point check before you send, a pricing worksheet and 5 follow-up emails.</p><p><a href="${escapeHtml(packUrl)}">Open your proposal pack</a></p><p>When you are ready to send one as a proposal your client can sign and pay, you can do it in SignToShip for free.</p><p>The SignToShip team</p>`;
+    const result = await sendViaResend(to, `SignToShip <${getEmailFromAddress()}>`, "Your client proposal pack", html);
+    if (!result.ok) console.error("[email] lead magnet email failed:", result.error);
+    return result.ok;
+  } catch (err) {
+    console.error("[email] lead magnet email failed:", err);
+    return false;
+  }
+}

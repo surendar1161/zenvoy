@@ -9,10 +9,10 @@ import { Reveal } from "@/components/site/motion";
 import { Button, ButtonLink } from "@/components/site/ui";
 
 const ITEMS = [
-  { icon: <FileTextOutlined />, title: "5 proposal templates", desc: "Web dev, design, SEO, consulting and copywriting, ready to send", tone: "bg-brand-50 text-brand-600" },
-  { icon: <CheckSquareOutlined />, title: "Proposal checklist", desc: "12 points to check before you send a proposal", tone: "bg-emerald-50 text-emerald-600" },
-  { icon: <DollarOutlined />, title: "Freelance rate guide", desc: "Market rates for 10 professions across the US, UK and AU", tone: "bg-amber-50 text-amber-600" },
-  { icon: <MailOutlined />, title: "5 follow-up scripts", desc: "What to say when they go quiet, politely and effectively", tone: "bg-violet-50 text-violet-600" },
+  { icon: <FileTextOutlined />, title: "5 proposal templates", desc: "Website build, brand identity, marketing retainer, consulting and content", tone: "bg-brand-50 text-brand-600" },
+  { icon: <CheckSquareOutlined />, title: "Pre-send checklist", desc: "12 points to check before a proposal goes to a client", tone: "bg-emerald-50 text-emerald-600" },
+  { icon: <DollarOutlined />, title: "Pricing worksheet", desc: "Five steps to price a project from your own costs and margin", tone: "bg-amber-50 text-amber-600" },
+  { icon: <MailOutlined />, title: "5 follow-up emails", desc: "What to send when a client goes quiet or says it costs too much", tone: "bg-violet-50 text-violet-600" },
 ];
 
 export default function LeadMagnet() {
@@ -20,6 +20,8 @@ export default function LeadMagnet() {
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const [packUrl, setPackUrl] = useState("/resources/proposal-pack");
+  const [emailed, setEmailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function submit(e?: React.FormEvent) {
@@ -35,6 +37,8 @@ export default function LeadMagnet() {
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || "Something went wrong. Please try again."); return; }
+      if (typeof data.packUrl === "string") setPackUrl(data.packUrl);
+      setEmailed(data.emailed === true);
       setDone(true);
     } catch {
       setError("Network error. Please try again.");
@@ -46,7 +50,7 @@ export default function LeadMagnet() {
   const field = "h-12 w-full rounded-xl border border-line bg-canvas px-4 text-[15px] text-ink outline-none transition placeholder:text-ink-300 focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-100";
 
   return (
-    <section className="px-5 py-8 sm:px-6 sm:py-12" aria-label="Free freelance proposal template pack">
+    <section className="px-5 py-8 sm:px-6 sm:py-12" aria-label="Free client proposal pack">
       <Reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-[32px] border border-line bg-gradient-to-br from-brand-50 via-white to-violet-50 p-6 shadow-soft sm:p-10 lg:p-12">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-200/50 blur-3xl" aria-hidden />
         <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14">
@@ -54,8 +58,8 @@ export default function LeadMagnet() {
             <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-brand-700 shadow-soft">
               <DownloadOutlined /> Free resource pack
             </span>
-            <h2 className="mt-5 text-[30px] font-extrabold leading-tight text-ink sm:text-[40px]">Get 5 freelance proposal templates, free.</h2>
-            <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-ink-500">Drop your email and get the full pack instantly. No spam, ever.</p>
+            <h2 className="mt-5 text-[30px] font-extrabold leading-tight text-ink sm:text-[40px]">Get 5 client proposal templates, free.</h2>
+            <p className="mt-4 max-w-lg text-[16.5px] leading-relaxed text-ink-500">For agencies and service teams. Leave your email and open the full pack straight away. No spam, ever.</p>
             <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {ITEMS.map(i => (
                 <li key={i.title} className="flex items-start gap-3">
@@ -74,8 +78,11 @@ export default function LeadMagnet() {
               <div className="animate-pop py-4 text-center" role="status">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-[28px] text-emerald-500"><CheckCircleFilled /></span>
                 <div className="mt-4 font-display text-[22px] font-bold text-ink">You&rsquo;re in!</div>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">The pack is on its way to <b className="text-ink">{email}</b>. While you wait, try SignToShip and generate your first proposal.</p>
-                <ButtonLink href="/sign-up" size="lg" className="mt-6 w-full">Try SignToShip free <ArrowRightOutlined className="text-[13px]" /></ButtonLink>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">
+                  Your pack is ready.{emailed ? <> We also sent the link to <b className="text-ink">{email}</b>.</> : null}
+                </p>
+                <ButtonLink href={packUrl} size="lg" className="mt-6 w-full">Open your proposal pack <ArrowRightOutlined className="text-[13px]" /></ButtonLink>
+                <ButtonLink href="/sign-up" variant="ghost" className="mt-3 w-full">Or try SignToShip free</ButtonLink>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>

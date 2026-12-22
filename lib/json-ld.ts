@@ -55,6 +55,10 @@ export function crumbsFromPath(pathname: string): Crumb[] {
     if (slug) items.push({ name: humanize(slug), path: pathname });
     return items;
   }
+  // There is no /resources index page, so link the pack straight from Home.
+  if (pathname === "/resources/proposal-pack") {
+    return [{ name: "Home", path: "/" }, { name: "Free proposal pack", path: pathname }];
+  }
   const parts = pathname.split("/").filter(Boolean);
   const items: Crumb[] = [{ name: "Home", path: "/" }];
   let acc = "";
