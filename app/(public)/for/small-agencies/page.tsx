@@ -45,7 +45,7 @@ const TEAM_POINTS = [
 
 const FAQS = [
   {
-    q: "What size of agency is DealPilot for?",
+    q: "What size of agency is SignToShip for?",
     a: `Freelancers and agencies of up to ${business.limits.teamMembers} people. The Business plan includes up to ${business.limits.teamMembers} team members. Beyond that, or if you need staffing by skill or revenue recognition, a professional-services platform will fit better.`,
   },
   {
@@ -109,7 +109,7 @@ export default function SmallAgenciesPage() {
         <div className="mx-auto max-w-3xl rounded-3xl border border-line bg-white p-7 shadow-soft sm:p-9">
           <h2 className="text-[24px] font-extrabold text-ink">Where it is not the right fit</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-ink-600">
-            DealPilot has no skills matrix, SAML sign-in or revenue recognition, and the Business plan stops at {business.limits.teamMembers} team
+            SignToShip has no skills matrix, SAML sign-in or revenue recognition, and the Business plan stops at {business.limits.teamMembers} team
             members. If you run larger delivery teams, read our{" "}
             <Link href="/alternative/rocketlane" className="font-semibold text-brand-700 underline">
               Rocketlane comparison
@@ -134,7 +134,7 @@ export default function SmallAgenciesPage() {
       <FAQSection faqs={FAQS} title="Small agency questions" />
 
       <CTASection
-        title="Send your next proposal from DealPilot"
+        title="Send your next proposal from SignToShip"
         subtitle="Start on the free plan with one account. Add team members on Business when you need them."
         buttonText="Create a free account"
         footnote="No credit card needed for the free plan"

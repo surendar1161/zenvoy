@@ -24,19 +24,19 @@ const REASONS = [
     num: 1,
     icon: <ThunderboltFilled style={{ fontSize: 26, color: "#0ea5e9" }} />,
     title: "AI generates proposals from scratch",
-    desc: "Proposify relies on templates you fill in manually. DealPilot asks 5 questions, then AI writes a complete, personalised proposal.",
+    desc: "Proposify relies on templates you fill in manually. SignToShip asks 5 questions, then AI writes a complete, personalised proposal.",
   },
   {
     num: 2,
     icon: <FileTextOutlined style={{ fontSize: 26, color: "#7c3aed" }} />,
     title: "No send limits — ever",
-    desc: "Proposify caps how many proposals you can send on lower tiers. DealPilot's Pro plan is unlimited proposals and contracts — no throttles, no surprises.",
+    desc: "Proposify caps how many proposals you can send on lower tiers. SignToShip's Pro plan is unlimited proposals and contracts — no throttles, no surprises.",
   },
   {
     num: 3,
     icon: <DollarOutlined style={{ fontSize: 26, color: "#10b981" }} />,
     title: "Invoicing is built in",
-    desc: "Proposify doesn't include invoicing — you need a separate tool. DealPilot lets you create invoices with Stripe payment links directly from the dashboard.",
+    desc: "Proposify doesn't include invoicing — you need a separate tool. SignToShip lets you create invoices with Stripe payment links directly from the dashboard.",
   },
   {
     num: 4,
@@ -48,33 +48,33 @@ const REASONS = [
     num: 5,
     icon: <TeamOutlined style={{ fontSize: 26, color: "#ef4444" }} />,
     title: "Freelancer-friendly pricing",
-    desc: "Proposify charges $19-49 per user per month. DealPilot starts free, and Pro is just $12/mo — built specifically for solopreneurs and small teams.",
+    desc: "Proposify charges $19-49 per user per month. SignToShip starts free, and Pro is just $12/mo — built specifically for solopreneurs and small teams.",
   },
 ];
 
 const COMPARISON_FEATURES = [
-  { name: "AI proposal generation (from scratch)", values: { Proposify: false, DealPilot: true } },
-  { name: "Paste job post → auto-fill", values: { Proposify: false, DealPilot: true } },
-  { name: "Unlimited proposals (Pro plan)", values: { Proposify: false, DealPilot: true } },
-  { name: "Built-in invoicing", values: { Proposify: false, DealPilot: true } },
-  { name: "AI contract generation (15 types)", values: { Proposify: false, DealPilot: true } },
-  { name: "Digital e-signatures", values: { Proposify: true, DealPilot: true } },
-  { name: "Branded client portal", values: { Proposify: false, DealPilot: true } },
-  { name: "Template library", values: { Proposify: true, DealPilot: true } },
-  { name: "Proposal analytics & tracking", values: { Proposify: true, DealPilot: true } },
-  { name: "Stripe payment integration", values: { Proposify: false, DealPilot: true } },
-  { name: "Free plan available", values: { Proposify: false, DealPilot: true } },
-  { name: "Starting price (paid tier)", values: { Proposify: "$19/user/mo", DealPilot: "$12/mo" } },
+  { name: "AI proposal generation (from scratch)", values: { Proposify: false, SignToShip: true } },
+  { name: "Paste job post → auto-fill", values: { Proposify: false, SignToShip: true } },
+  { name: "Unlimited proposals (Pro plan)", values: { Proposify: false, SignToShip: true } },
+  { name: "Built-in invoicing", values: { Proposify: false, SignToShip: true } },
+  { name: "AI contract generation (15 types)", values: { Proposify: false, SignToShip: true } },
+  { name: "Digital e-signatures", values: { Proposify: true, SignToShip: true } },
+  { name: "Branded client portal", values: { Proposify: false, SignToShip: true } },
+  { name: "Template library", values: { Proposify: true, SignToShip: true } },
+  { name: "Proposal analytics & tracking", values: { Proposify: true, SignToShip: true } },
+  { name: "Stripe payment integration", values: { Proposify: false, SignToShip: true } },
+  { name: "Free plan available", values: { Proposify: false, SignToShip: true } },
+  { name: "Starting price (paid tier)", values: { Proposify: "$19/user/mo", SignToShip: "$12/mo" } },
 ];
 
 const TESTIMONIALS = [
   {
-    quote: "I switched from Proposify because I was spending 40 minutes on every proposal. DealPilot's AI generates a better draft. I just tweak the tone and hit send.",
+    quote: "I switched from Proposify because I was spending 40 minutes on every proposal. SignToShip's AI generates a better draft. I just tweak the tone and hit send.",
     name: "Sarah M.",
     role: "Freelance Copywriter",
   },
   {
-    quote: "The send limits on Proposify were killing me during busy months. DealPilot Pro gives me unlimited everything for a fraction of what I was paying.",
+    quote: "The send limits on Proposify were killing me during busy months. SignToShip Pro gives me unlimited everything for a fraction of what I was paying.",
     name: "Daniel K.",
     role: "Web Developer",
   },
@@ -87,28 +87,28 @@ const TESTIMONIALS = [
 
 const FAQS = [
   {
-    q: "Can I import my Proposify templates into DealPilot?",
-    a: "DealPilot uses AI to generate proposals from scratch, so you don't need to migrate templates. Just describe your project in 5 quick fields and the AI writes a fully personalised proposal. You can also save your own reusable sections in the content library.",
+    q: "Can I import my Proposify templates into SignToShip?",
+    a: "SignToShip uses AI to generate proposals from scratch, so you don't need to migrate templates. Just describe your project in 5 quick fields and the AI writes a fully personalised proposal. You can also save your own reusable sections in the content library.",
   },
   {
-    q: "Does DealPilot have e-signatures like Proposify?",
-    a: "Yes. DealPilot includes legally binding digital e-signatures on the Pro plan — compliant with eIDAS (EU) and ESIGN Act (US). Clients can sign by typing or drawing on any device, no download required.",
+    q: "Does SignToShip have e-signatures like Proposify?",
+    a: "Yes. SignToShip includes legally binding digital e-signatures on the Pro plan — compliant with eIDAS (EU) and ESIGN Act (US). Clients can sign by typing or drawing on any device, no download required.",
   },
   {
-    q: "Is DealPilot really free?",
+    q: "Is SignToShip really free?",
     a: "Yes. The free plan includes 5 proposals and 2 contracts per month, all 15 contract types, 19+ templates, and Stripe payment links. No credit card required. Upgrade to Pro ($12/mo) for unlimited proposals, e-signatures, analytics, and client portals.",
   },
   {
     q: "What if I need CRM integrations like Proposify offers?",
-    a: "DealPilot's Business plan includes API access so you can connect to any CRM or tool via Zapier, Make, or direct integration. For most freelancers, the built-in client portal and analytics remove the need for a separate CRM entirely.",
+    a: "SignToShip's Business plan includes API access so you can connect to any CRM or tool via Zapier, Make, or direct integration. For most freelancers, the built-in client portal and analytics remove the need for a separate CRM entirely.",
   },
   {
-    q: "How long does it take to set up DealPilot?",
+    q: "How long does it take to set up SignToShip?",
     a: "Sign up, connect your Stripe account (optional), and generate your first proposal. There's no lengthy onboarding or template setup required — the AI handles it.",
   },
   {
     q: "Is Proposify better for larger teams?",
-    a: "Proposify was built for sales teams and enterprise use cases. If you're a freelancer or small agency, DealPilot is purpose-built for your workflow — simpler, faster, and far more affordable.",
+    a: "Proposify was built for sales teams and enterprise use cases. If you're a freelancer or small agency, SignToShip is purpose-built for your workflow — simpler, faster, and far more affordable.",
   },
 ];
 
@@ -124,8 +124,8 @@ export default function ProposifyAlternativePage() {
             <span style={{ color: "#bae6fd" }}>Proposify Alternative</span>?
           </>
         }
-        subtitle="DealPilot offers AI-generated proposals, built-in invoicing, and no send limits — at a fraction of the cost."
-        primaryCTA={{ text: "Try DealPilot Free", href: "/sign-up" }}
+        subtitle="SignToShip offers AI-generated proposals, built-in invoicing, and no send limits — at a fraction of the cost."
+        primaryCTA={{ text: "Try SignToShip Free", href: "/sign-up" }}
         secondaryCTA={{ text: "See How It Works", href: "/#features" }}
         footnote="Free forever plan · No credit card required"
       />
@@ -249,7 +249,7 @@ export default function ProposifyAlternativePage() {
               margin: "0 0 12px",
             }}
           >
-            Proposify vs DealPilot — Feature Comparison
+            Proposify vs SignToShip — Feature Comparison
           </h2>
           <p
             style={{
@@ -264,7 +264,7 @@ export default function ProposifyAlternativePage() {
           <ComparisonTable
             competitors={[
               { name: "Proposify" },
-              { name: "DealPilot", highlight: true },
+              { name: "SignToShip", highlight: true },
             ]}
             features={COMPARISON_FEATURES}
           />
@@ -295,7 +295,7 @@ export default function ProposifyAlternativePage() {
               marginBottom: 48,
             }}
           >
-            Proposify charges per user with send limits. DealPilot gives you
+            Proposify charges per user with send limits. SignToShip gives you
             more features for less.
           </p>
           <Row gutter={[28, 28]} justify="center">
@@ -369,7 +369,7 @@ export default function ProposifyAlternativePage() {
               </Card>
             </Col>
 
-            {/* DealPilot card */}
+            {/* SignToShip card */}
             <Col xs={24} md={11}>
               <Card
                 style={{
@@ -389,7 +389,7 @@ export default function ProposifyAlternativePage() {
                   }}
                 >
                   <Text strong style={{ fontSize: 20 }}>
-                    DealPilot
+                    SignToShip
                   </Text>
                   <Tag
                     color="blue"
@@ -468,14 +468,14 @@ export default function ProposifyAlternativePage() {
 
       {/* 5 — Social proof */}
       <SocialProof
-        title="Why freelancers choose DealPilot"
+        title="Why freelancers choose SignToShip"
         subtitle="Real feedback from freelancers who made the switch."
         testimonials={TESTIMONIALS}
       />
 
       {/* 6 — FAQ */}
       <FAQSection
-        title="Proposify vs DealPilot — FAQ"
+        title="Proposify vs SignToShip — FAQ"
         subtitle="Common questions from freelancers considering the switch."
         faqs={FAQS}
       />

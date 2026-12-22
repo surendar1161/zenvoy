@@ -285,7 +285,7 @@ Best,
         Everything I&apos;ve described so far assumes you&apos;re following up blind — you have no idea if the client even opened your proposal. That&apos;s like playing poker without looking at your cards.
       </p>
       <p style={{ fontSize: 16, color: "#334155", lineHeight: 1.8, margin: "0 0 20px" }}>
-        Modern proposal tools change this completely. With DealPilot&apos;s proposal tracking, you can see exactly <strong>when</strong> a client opens your proposal, <strong>how long</strong> they spend on each section, and <strong>how many times</strong> they&apos;ve revisited it. This transforms your follow-up strategy from guesswork to precision.
+        Modern proposal tools change this completely. With SignToShip&apos;s proposal tracking, you can see exactly <strong>when</strong> a client opens your proposal, <strong>how long</strong> they spend on each section, and <strong>how many times</strong> they&apos;ve revisited it. This transforms your follow-up strategy from guesswork to precision.
       </p>
       <p style={{ fontSize: 16, color: "#334155", lineHeight: 1.8, margin: "0 0 20px" }}>
         Here&apos;s how analytics change each touchpoint:
@@ -304,7 +304,7 @@ Best,
       </blockquote>
 
       <p style={{ fontSize: 16, color: "#334155", lineHeight: 1.8, margin: "0 0 20px" }}>
-        The psychological advantage of knowing <em>when</em> to follow up cannot be overstated. If you see someone opened your proposal at 9am on Tuesday, sending a casual follow-up at 2pm that same day feels natural and well-timed. If you&apos;re using DealPilot, this insight is baked into every proposal you send — you&apos;ll get notified the moment a client views it, so you can time your follow-up perfectly.
+        The psychological advantage of knowing <em>when</em> to follow up cannot be overstated. If you see someone opened your proposal at 9am on Tuesday, sending a casual follow-up at 2pm that same day feels natural and well-timed. If you&apos;re using SignToShip, this insight is baked into every proposal you send — you&apos;ll get notified the moment a client views it, so you can time your follow-up perfectly.
       </p>
 
       {/* ── Section 6: When to Stop Following Up ── */}
@@ -339,7 +339,7 @@ Best,
       <Card style={{ borderRadius: 14, background: "#eff6ff", border: "1px solid #bfdbfe", marginBottom: 28 }} styles={{ body: { padding: 20 } }}>
         <p style={{ fontSize: 15, color: "#1e40af", fontWeight: 700, margin: "0 0 8px" }}>Pro tip: Track your follow-up conversion rate</p>
         <p style={{ fontSize: 15, color: "#334155", lineHeight: 1.7, margin: 0 }}>
-          For every 10 proposals you send, how many require follow-up before closing? How many follow-ups does it take on average? If you&apos;re not tracking this, you can&apos;t improve it. DealPilot tracks this automatically across all your proposals, so you can see exactly where your pipeline leaks and fix it.
+          For every 10 proposals you send, how many require follow-up before closing? How many follow-ups does it take on average? If you&apos;re not tracking this, you can&apos;t improve it. SignToShip tracks this automatically across all your proposals, so you can see exactly where your pipeline leaks and fix it.
         </p>
       </Card>
 

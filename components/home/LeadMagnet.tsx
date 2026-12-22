@@ -74,8 +74,8 @@ export default function LeadMagnet() {
               <div className="animate-pop py-4 text-center" role="status">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-emerald-50 text-[28px] text-emerald-500"><CheckCircleFilled /></span>
                 <div className="mt-4 font-display text-[22px] font-bold text-ink">You&rsquo;re in!</div>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">The pack is on its way to <b className="text-ink">{email}</b>. While you wait, try DealPilot and generate your first proposal.</p>
-                <ButtonLink href="/sign-up" size="lg" className="mt-6 w-full">Try DealPilot free <ArrowRightOutlined className="text-[13px]" /></ButtonLink>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-500">The pack is on its way to <b className="text-ink">{email}</b>. While you wait, try SignToShip and generate your first proposal.</p>
+                <ButtonLink href="/sign-up" size="lg" className="mt-6 w-full">Try SignToShip free <ArrowRightOutlined className="text-[13px]" /></ButtonLink>
               </div>
             ) : (
               <form onSubmit={submit} noValidate>

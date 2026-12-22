@@ -6,7 +6,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
  * Public, read-only: tells the client proposal page whether to show the
- * "Made with DealPilot" badge. Returns only a boolean, never plan details.
+ * "Made with SignToShip" badge. Returns only a boolean, never plan details.
  * Fails closed to "no badge" so a lookup problem never defaces a proposal.
  */
 export async function GET(req: NextRequest) {

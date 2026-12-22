@@ -228,7 +228,7 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-ink-500 sm:text-[18px]">
-            DealPilot writes the proposal, drafts the contract, collects the signature and gets you paid, so you can stay in flow and keep doing the work you love.
+            SignToShip writes the proposal, drafts the contract, collects the signature and gets you paid, so you can stay in flow and keep doing the work you love.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">

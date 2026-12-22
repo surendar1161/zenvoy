@@ -53,7 +53,7 @@ const PORTAL_FEATURES = [
 /* ── Testimonials ───────────────────────────────────────────── */
 const TESTIMONIALS = [
   { quote: "My clients love the portal. They can see their proposal, download files, and pay invoices all from one link. It makes me look incredibly professional.", name: "Rachel K.", role: "Brand Strategist" },
-  { quote: "Before DealPilot, I was sending files through Google Drive, invoices through Stripe, and updates over email. Now it's all in one place.", name: "Marcus T.", role: "Web Developer" },
+  { quote: "Before SignToShip, I was sending files through Google Drive, invoices through Stripe, and updates over email. Now it's all in one place.", name: "Marcus T.", role: "Web Developer" },
   { quote: "The no-login requirement is genius. I send one link and my clients can do everything. No passwords, no friction, no support tickets.", name: "Priya M.", role: "UX Consultant" },
 ];
 
@@ -280,7 +280,7 @@ export default function ClientPortalPage() {
       {/* ── Social Proof ─────────────────────────────────── */}
       <SocialProof
         title="Freelancers Love Their Portals"
-        subtitle="See why client portals are the most loved DealPilot feature."
+        subtitle="See why client portals are the most loved SignToShip feature."
         testimonials={TESTIMONIALS}
       />
 

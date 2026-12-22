@@ -367,13 +367,13 @@ export default function FreelanceProposalExamples() {
         And if you send 4-5 proposals a month, that&apos;s potentially 20-40 hours of unpaid labour just on sales documents. Multiply that over a year and you&apos;re looking at hundreds of hours you could have spent on client work — or, frankly, on living your life.
       </p>
       <p style={{ fontSize: 16, color: "#334155", lineHeight: 1.8, margin: "0 0 20px" }}>
-        That&apos;s exactly why tools like DealPilot exist. You input the client&apos;s details — their industry, the project scope, your pricing — and the AI generates a structured, professional proposal with all the sections, pricing psychology, and persuasive framing you&apos;d normally spend hours crafting. You still review and customise it, but you&apos;re editing a polished draft rather than staring at a blank page.
+        That&apos;s exactly why tools like SignToShip exist. You input the client&apos;s details — their industry, the project scope, your pricing — and the AI generates a structured, professional proposal with all the sections, pricing psychology, and persuasive framing you&apos;d normally spend hours crafting. You still review and customise it, but you&apos;re editing a polished draft rather than staring at a blank page.
       </p>
 
       <Card style={{ borderRadius: 14, background: "#eff6ff", border: "1px solid #bfdbfe", marginBottom: 28 }} styles={{ body: { padding: 20 } }}>
         <p style={{ fontSize: 15, color: "#1e40af", fontWeight: 700, margin: "0 0 8px" }}>Pro tip: Templates vs. AI generation</p>
         <p style={{ fontSize: 15, color: "#334155", lineHeight: 1.7, margin: 0 }}>
-          Templates are better than nothing, but they&apos;re limited. Every proposal should be personalised to the client&apos;s specific situation, industry, and pain points. That&apos;s what separates the proposals in this article from the generic ones that get ignored. DealPilot&apos;s AI generates each proposal fresh — no two are the same — because it uses the context you provide about each specific client and project.
+          Templates are better than nothing, but they&apos;re limited. Every proposal should be personalised to the client&apos;s specific situation, industry, and pain points. That&apos;s what separates the proposals in this article from the generic ones that get ignored. SignToShip&apos;s AI generates each proposal fresh — no two are the same — because it uses the context you provide about each specific client and project.
         </p>
       </Card>
 
@@ -387,7 +387,7 @@ export default function FreelanceProposalExamples() {
         Study the structures. Steal the techniques. And remember — the best proposal in the world is worthless if you never send it. Speed matters. The first freelancer to send a thoughtful, structured proposal is often the one who wins the gig.
       </p>
       <p style={{ fontSize: 16, color: "#334155", lineHeight: 1.8, margin: "0 0 20px" }}>
-        These proposals took hours to write. With DealPilot, the AI generates a proposal like these — structured, personalised, and ready to send. So you can spend less time writing proposals and more time doing the work you love.
+        These proposals took hours to write. With SignToShip, the AI generates a proposal like these — structured, personalised, and ready to send. So you can spend less time writing proposals and more time doing the work you love.
       </p>
     </BlogArticle>
   );

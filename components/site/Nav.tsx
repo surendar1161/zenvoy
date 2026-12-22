@@ -8,7 +8,7 @@ import { ButtonLink } from "./ui";
 
 const LINKS = [
   { href: "/#product", label: "Product" },
-  { href: "/#why", label: "Why DealPilot" },
+  { href: "/#why", label: "Why SignToShip" },
   { href: "/pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
   { href: "/blog", label: "Blog" },
@@ -39,7 +39,7 @@ export default function Nav({ solid = false }: { solid?: boolean }) {
         }`}
         aria-label="Primary"
       >
-        <Link href="/" aria-label="DealPilot home"><Logo /></Link>
+        <Link href="/" aria-label="SignToShip home"><Logo /></Link>
 
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map(l => (

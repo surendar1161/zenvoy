@@ -88,7 +88,7 @@ export default function DesignersPage() {
             Get a brand proposal you can send tonight.
           </>
         }
-        subtitle="Your work is polished. Your proposals should be too. DealPilot generates branded design proposals with deliverable scoping, revision terms, and milestone payments."
+        subtitle="Your work is polished. Your proposals should be too. SignToShip generates branded design proposals with deliverable scoping, revision terms, and milestone payments."
         primaryCTA={{ text: "Paste a brief", href: "/sign-up?source=designers" }}
         secondaryCTA={{ text: "Start free", href: "/sign-up?source=designers" }}
         footnote="Free forever plan · No credit card required"
@@ -105,7 +105,7 @@ export default function DesignersPage() {
               Your brand on every proposal, contract, and portal
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 600, margin: "0 auto" }}>
-              You're a designer. Sending a generic-looking proposal is brand damage. DealPilot lets you white-label every touchpoint.
+              You're a designer. Sending a generic-looking proposal is brand damage. SignToShip lets you white-label every touchpoint.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export default function DesignersPage() {
             {[
               { icon: <BgColorsOutlined style={{ fontSize: 28, color: "#7c3aed" }} />, title: "Brand Kit", desc: "Upload your logo, set your colour palette, choose from 5 professional typefaces. Applied automatically to every proposal, contract, and portal." },
               { icon: <PictureOutlined style={{ fontSize: 28, color: "#0ea5e9" }} />, title: "Custom Cover Pages", desc: "Every proposal opens with a branded cover: your logo, client name, project title, and date. Set it once, it auto-applies forever." },
-              { icon: <FormatPainterOutlined style={{ fontSize: 28, color: "#10b981" }} />, title: "No DealPilot Branding", desc: "Clients never see our name. Proposals, PDFs, portals, and emails all carry your studio's identity — as if you built the system yourself." },
+              { icon: <FormatPainterOutlined style={{ fontSize: 28, color: "#10b981" }} />, title: "No SignToShip Branding", desc: "Clients never see our name. Proposals, PDFs, portals, and emails all carry your studio's identity — as if you built the system yourself." },
               { icon: <LayoutOutlined style={{ fontSize: 28, color: "#f59e0b" }} />, title: "Multiple Brand Profiles", desc: "Run two studios? Freelance under different brands? Save multiple brand kits and switch between them per proposal." },
               { icon: <StarOutlined style={{ fontSize: 28, color: "#ef4444" }} />, title: "PDF Export Quality", desc: "Export proposals as pixel-perfect PDFs with your brand applied. Typography, spacing, and colours render exactly as designed." },
               { icon: <HighlightOutlined style={{ fontSize: 28, color: "#0369a1" }} />, title: "Portfolio-Ready", desc: "Your proposals become portfolio pieces. Clients share them internally — and your brand travels with every forward." },
@@ -286,7 +286,7 @@ export default function DesignersPage() {
             a: "Yes. List every deliverable with specs: logo variations, colour palette, typography, business cards, social assets, brand guidelines. Each deliverable can have its own revision rounds and file format specifications.",
           },
           {
-            q: "Can I deliver final files through DealPilot?",
+            q: "Can I deliver final files through SignToShip?",
             a: "Yes. Upload final assets (PSD, AI, PDF, PNG, SVG, Figma links) to your branded client portal. Clients download from one place — no WeTransfer, no Google Drive links, no expired downloads.",
           },
           {

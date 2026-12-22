@@ -45,18 +45,18 @@ const AI_DIFFERENCES = [
 ];
 
 const COMPARISON_FEATURES = [
-  { name: "AI proposal generation (from scratch)", values: { HoneyBook: false, DealPilot: true } },
-  { name: "AI contract generation (15 types)", values: { HoneyBook: false, DealPilot: true } },
-  { name: "Paste job post → auto-fill", values: { HoneyBook: false, DealPilot: true } },
-  { name: "Available worldwide", values: { HoneyBook: "US & Canada only", DealPilot: true } },
-  { name: "Built-in invoicing", values: { HoneyBook: true, DealPilot: true } },
-  { name: "Digital e-signatures", values: { HoneyBook: true, DealPilot: true } },
-  { name: "Branded client portal", values: { HoneyBook: true, DealPilot: true } },
-  { name: "Proposal analytics & tracking", values: { HoneyBook: false, DealPilot: true } },
-  { name: "Stripe payment links", values: { HoneyBook: false, DealPilot: true } },
-  { name: "Milestone-based billing", values: { HoneyBook: false, DealPilot: true } },
-  { name: "Free plan available", values: { HoneyBook: false, DealPilot: true } },
-  { name: "Starting price", values: { HoneyBook: "$29/mo", DealPilot: "$0 (Free)" } },
+  { name: "AI proposal generation (from scratch)", values: { HoneyBook: false, SignToShip: true } },
+  { name: "AI contract generation (15 types)", values: { HoneyBook: false, SignToShip: true } },
+  { name: "Paste job post → auto-fill", values: { HoneyBook: false, SignToShip: true } },
+  { name: "Available worldwide", values: { HoneyBook: "US & Canada only", SignToShip: true } },
+  { name: "Built-in invoicing", values: { HoneyBook: true, SignToShip: true } },
+  { name: "Digital e-signatures", values: { HoneyBook: true, SignToShip: true } },
+  { name: "Branded client portal", values: { HoneyBook: true, SignToShip: true } },
+  { name: "Proposal analytics & tracking", values: { HoneyBook: false, SignToShip: true } },
+  { name: "Stripe payment links", values: { HoneyBook: false, SignToShip: true } },
+  { name: "Milestone-based billing", values: { HoneyBook: false, SignToShip: true } },
+  { name: "Free plan available", values: { HoneyBook: false, SignToShip: true } },
+  { name: "Starting price", values: { HoneyBook: "$29/mo", SignToShip: "$0 (Free)" } },
 ];
 
 const PRICING_TIERS = [
@@ -70,7 +70,7 @@ const PRICING_TIERS = [
     color: "#334155",
   },
   {
-    tool: "DealPilot",
+    tool: "SignToShip",
     plans: [
       { name: "Free", price: "$0/mo", note: "5 proposals + 2 contracts" },
       { name: "Pro", price: "$12/mo", note: "Unlimited everything" },
@@ -83,17 +83,17 @@ const PRICING_TIERS = [
 
 const TESTIMONIALS = [
   {
-    quote: "I loved HoneyBook's portal but I'm based in the UK. DealPilot works worldwide, and the AI proposals save me hours every week.",
+    quote: "I loved HoneyBook's portal but I'm based in the UK. SignToShip works worldwide, and the AI proposals save me hours every week.",
     name: "Olivia W.",
     role: "Freelance Photographer, London",
   },
   {
-    quote: "HoneyBook's $49 Essentials plan was the minimum I needed. DealPilot Pro gives me even more features for $12 a month. The math was easy.",
+    quote: "HoneyBook's $49 Essentials plan was the minimum I needed. SignToShip Pro gives me even more features for $12 a month. The math was easy.",
     name: "James C.",
     role: "Wedding Videographer",
   },
   {
-    quote: "The AI difference is real. HoneyBook helps you tweak templates. DealPilot writes the whole proposal. It's a completely different experience.",
+    quote: "The AI difference is real. HoneyBook helps you tweak templates. SignToShip writes the whole proposal. It's a completely different experience.",
     name: "Maria S.",
     role: "Social Media Consultant",
   },
@@ -101,28 +101,28 @@ const TESTIMONIALS = [
 
 const FAQS = [
   {
-    q: "How is DealPilot's AI different from HoneyBook's AI?",
-    a: "HoneyBook's AI assists with writing and suggests edits within existing templates. DealPilot's AI generates complete proposals from scratch — answer 5 questions (or paste a job post) and get a polished, personalised proposal. You can also regenerate any section with 3 AI alternatives.",
+    q: "How is SignToShip's AI different from HoneyBook's AI?",
+    a: "HoneyBook's AI assists with writing and suggests edits within existing templates. SignToShip's AI generates complete proposals from scratch — answer 5 questions (or paste a job post) and get a polished, personalised proposal. You can also regenerate any section with 3 AI alternatives.",
   },
   {
-    q: "Can I use DealPilot outside the US and Canada?",
-    a: "Yes. DealPilot works worldwide — no geographic restrictions. Contracts are jurisdiction-aware for 249 countries and all US states. HoneyBook is currently available only in the US and Canada.",
+    q: "Can I use SignToShip outside the US and Canada?",
+    a: "Yes. SignToShip works worldwide — no geographic restrictions. Contracts are jurisdiction-aware for 249 countries and all US states. HoneyBook is currently available only in the US and Canada.",
   },
   {
-    q: "Does DealPilot have scheduling and workflows like HoneyBook?",
-    a: "DealPilot focuses on proposals, contracts, invoicing, and client portals. If you need appointment scheduling, calendar sync, or complex automation workflows, HoneyBook may still be a good complement. Many freelancers use DealPilot alongside a simple scheduling tool like Calendly.",
+    q: "Does SignToShip have scheduling and workflows like HoneyBook?",
+    a: "SignToShip focuses on proposals, contracts, invoicing, and client portals. If you need appointment scheduling, calendar sync, or complex automation workflows, HoneyBook may still be a good complement. Many freelancers use SignToShip alongside a simple scheduling tool like Calendly.",
   },
   {
-    q: "Is DealPilot cheaper than HoneyBook?",
-    a: "Significantly. HoneyBook plans range from $29 to $109/month. DealPilot starts free and Pro is $12/month. Even the Business plan at $29/month includes team seats, API access, and a custom domain — equivalent to HoneyBook's Premium tier at $109/month.",
+    q: "Is SignToShip cheaper than HoneyBook?",
+    a: "Significantly. HoneyBook plans range from $29 to $109/month. SignToShip starts free and Pro is $12/month. Even the Business plan at $29/month includes team seats, API access, and a custom domain — equivalent to HoneyBook's Premium tier at $109/month.",
   },
   {
-    q: "Can I send invoices with DealPilot like I can with HoneyBook?",
-    a: "Yes. DealPilot includes built-in invoicing with Stripe payment links. You can also set up milestone-based billing that auto-generates payment links for each project phase — something HoneyBook doesn't offer.",
+    q: "Can I send invoices with SignToShip like I can with HoneyBook?",
+    a: "Yes. SignToShip includes built-in invoicing with Stripe payment links. You can also set up milestone-based billing that auto-generates payment links for each project phase — something HoneyBook doesn't offer.",
   },
   {
-    q: "Does DealPilot have a client portal?",
-    a: "Yes. DealPilot includes a branded client portal where clients can view files, invoices, contracts, and message you directly. No login required for clients. The portal features your logo, colours, and branding.",
+    q: "Does SignToShip have a client portal?",
+    a: "Yes. SignToShip includes a branded client portal where clients can view files, invoices, contracts, and message you directly. No login required for clients. The portal features your logo, colours, and branding.",
   },
 ];
 
@@ -138,8 +138,8 @@ export default function HoneyBookAlternativePage() {
             <span style={{ color: "#bae6fd" }}>HoneyBook Alternative</span>
           </>
         }
-        subtitle="HoneyBook assists with proposals. DealPilot generates them from scratch with AI — and works worldwide, not just the US and Canada."
-        primaryCTA={{ text: "Try DealPilot Free", href: "/sign-up" }}
+        subtitle="HoneyBook assists with proposals. SignToShip generates them from scratch with AI — and works worldwide, not just the US and Canada."
+        primaryCTA={{ text: "Try SignToShip Free", href: "/sign-up" }}
         secondaryCTA={{ text: "See Comparison", href: "#comparison" }}
         footnote="Free forever plan · No credit card required · Works worldwide"
       />
@@ -171,7 +171,7 @@ export default function HoneyBookAlternativePage() {
                 letterSpacing: "-0.5px",
               }}
             >
-              HoneyBook assists. DealPilot generates.
+              HoneyBook assists. SignToShip generates.
             </h2>
             <p
               style={{
@@ -234,7 +234,7 @@ export default function HoneyBookAlternativePage() {
                         background: "#f0f9ff",
                       }}
                     >
-                      DealPilot
+                      SignToShip
                     </th>
                   </tr>
                 </thead>
@@ -330,7 +330,7 @@ export default function HoneyBookAlternativePage() {
           >
             HoneyBook is available only in the United States and Canada. If
             you&apos;re a freelancer in Europe, Asia, Australia, Latin America,
-            Africa, or anywhere else — DealPilot is ready for you today.
+            Africa, or anywhere else — SignToShip is ready for you today.
           </p>
           <Row gutter={[20, 20]} justify="center">
             {[
@@ -395,7 +395,7 @@ export default function HoneyBookAlternativePage() {
               margin: "0 0 12px",
             }}
           >
-            HoneyBook vs DealPilot — Feature Comparison
+            HoneyBook vs SignToShip — Feature Comparison
           </h2>
           <p
             style={{
@@ -410,7 +410,7 @@ export default function HoneyBookAlternativePage() {
           <ComparisonTable
             competitors={[
               { name: "HoneyBook" },
-              { name: "DealPilot", highlight: true },
+              { name: "SignToShip", highlight: true },
             ]}
             features={COMPARISON_FEATURES}
           />
@@ -445,7 +445,7 @@ export default function HoneyBookAlternativePage() {
               marginBottom: 48,
             }}
           >
-            HoneyBook&apos;s most popular plan is $49/month. DealPilot Pro
+            HoneyBook&apos;s most popular plan is $49/month. SignToShip Pro
             gives you more proposal features for $12/month.
           </p>
           <Row gutter={[28, 28]} justify="center">
@@ -533,13 +533,13 @@ export default function HoneyBookAlternativePage() {
       {/* 6 — Social proof */}
       <SocialProof
         title="Freelancers love the switch"
-        subtitle="Hear from freelancers who moved from HoneyBook to DealPilot."
+        subtitle="Hear from freelancers who moved from HoneyBook to SignToShip."
         testimonials={TESTIMONIALS}
       />
 
       {/* 7 — FAQ */}
       <FAQSection
-        title="HoneyBook vs DealPilot — FAQ"
+        title="HoneyBook vs SignToShip — FAQ"
         subtitle="Common questions from freelancers considering the switch."
         faqs={FAQS}
       />

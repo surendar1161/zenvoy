@@ -108,7 +108,7 @@ export default function VideoProductionPage() {
             that close <span style={{ color: "#7dd3fc" }}>production deals</span>
           </>
         }
-        subtitle="Stop scoping shoot days in email threads. DealPilot generates video production proposals with pre-production timelines, equipment lists, milestone payments, and licensing terms."
+        subtitle="Stop scoping shoot days in email threads. SignToShip generates video production proposals with pre-production timelines, equipment lists, milestone payments, and licensing terms."
         primaryCTA={{ text: "Create a Production Proposal", href: "/sign-up" }}
         secondaryCTA={{ text: "See a Sample Proposal", href: "/templates" }}
         footnote="Free forever plan · No credit card required"
@@ -197,7 +197,7 @@ export default function VideoProductionPage() {
               Equipment lists and licensing — built into the proposal
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 580, margin: "0 auto" }}>
-              Clients want transparency on gear and rights. DealPilot auto-generates equipment and licensing sections.
+              Clients want transparency on gear and rights. SignToShip auto-generates equipment and licensing sections.
             </p>
           </div>
 

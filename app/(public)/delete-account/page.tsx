@@ -7,14 +7,14 @@ export const metadata: Metadata = getPageMetadata("/delete-account");
 export default function DeleteAccountPage() {
   return (
     <LegalPage
-      title="Delete your DealPilot account"
+      title="Delete your SignToShip account"
       updated="1 December 2026"
-      intro="This page explains how to ask DealPilot to delete your account and the data linked to it. It applies to the DealPilot website and the DealPilot Android and iOS apps."
+      intro="This page explains how to ask SignToShip to delete your account and the data linked to it. It applies to the SignToShip website and the SignToShip Android and iOS apps."
     >
       <section>
-        <h2>Option 1: from inside DealPilot</h2>
+        <h2>Option 1: from inside SignToShip</h2>
         <ol className="list-decimal space-y-1.5 pl-6">
-          <li>Sign in to DealPilot (website or app).</li>
+          <li>Sign in to SignToShip (website or app).</li>
           <li>Open <strong>Settings</strong> and go to the <strong>Profile</strong> tab.</li>
           <li>Choose <strong>Delete my account</strong> and confirm.</li>
         </ol>
@@ -22,7 +22,7 @@ export default function DeleteAccountPage() {
       </section>
       <section>
         <h2>Option 2: by email</h2>
-        <p>If you cannot sign in, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the email address on your account with the subject “Delete my DealPilot account”. We may ask you to confirm it is you before we proceed.</p>
+        <p>If you cannot sign in, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> from the email address on your account with the subject “Delete my SignToShip account”. We may ask you to confirm it is you before we proceed.</p>
       </section>
       <section>
         <h2>What gets deleted</h2>

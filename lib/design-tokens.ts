@@ -1,5 +1,5 @@
 /**
- * DealPilot Design System Tokens
+ * SignToShip Design System Tokens
  * 
  * Centralized design system with standardized values for:
  * - Colors

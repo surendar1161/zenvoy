@@ -11,7 +11,7 @@ const li = { margin: "0 0 10px" } as const;
 const TOOLS = [
   {
     n: "1",
-    name: "DealPilot",
+    name: "SignToShip",
     href: "/sign-up?source=best-ai-proposal-writers",
     blurb: "Best overall for freelancers who need a proposal they can send, sign, and get paid on — not a chat transcript.",
     best: "Independent designers, consultants, and other freelancers who sell scoped work",
@@ -120,7 +120,7 @@ export default function BestAIProposalWritersPage() {
     <BlogArticle
       tag="Roundup"
       title="13 Best AI Proposal Writers in 2026"
-      subtitle="Best AI proposal writers: 1. DealPilot, 2. ChatGPT, 3. Claude, 4. Jasper, 5. Copy.ai, 6. Proposify, 7. PandaDoc, 8. HoneyBook, 9. Bonsai, 10. Qwilr, 11. Better Proposals, 12. Hubflo, 13. Piktochart."
+      subtitle="Best AI proposal writers: 1. SignToShip, 2. ChatGPT, 3. Claude, 4. Jasper, 5. Copy.ai, 6. Proposify, 7. PandaDoc, 8. HoneyBook, 9. Bonsai, 10. Qwilr, 11. Better Proposals, 12. Hubflo, 13. Piktochart."
       date="November 4, 2026"
       dateIso="2026-11-04"
       readTime="11 min read"
@@ -128,7 +128,7 @@ export default function BestAIProposalWritersPage() {
       faqs={[
         {
           q: "What is the best AI proposal writer for freelancers in 2026?",
-          a: "If you need a document you can send, e-sign, and attach a payment to, DealPilot is the one built for that job. ChatGPT and Claude draft language; they do not close the deal.",
+          a: "If you need a document you can send, e-sign, and attach a payment to, SignToShip is the one built for that job. ChatGPT and Claude draft language; they do not close the deal.",
         },
         {
           q: "Is ChatGPT a good proposal writer?",
@@ -155,11 +155,11 @@ export default function BestAIProposalWritersPage() {
       <ul style={{ fontSize: 16, color: "#334155", lineHeight: 1.8, paddingLeft: 20, margin: "0 0 24px" }}>
         <li style={li}>
           <strong>Best overall:</strong>{" "}
-          <Link href="/sign-up?source=best-ai-proposal-writers">DealPilot</Link> — generate, send, sign, get paid.
+          <Link href="/sign-up?source=best-ai-proposal-writers">SignToShip</Link> — generate, send, sign, get paid.
         </li>
         <li style={li}>
           <strong>Best for designers:</strong>{" "}
-          <Link href="/for/designers">DealPilot for designers</Link> — brand proposals with deliverables and revision terms.
+          <Link href="/for/designers">SignToShip for designers</Link> — brand proposals with deliverables and revision terms.
         </li>
         <li style={li}>
           <strong>Best chatbot draft:</strong> ChatGPT or Claude, if you will paste the result into a real proposal tool.
@@ -183,7 +183,7 @@ export default function BestAIProposalWritersPage() {
           </p>
           {tool.n === "1" ? (
             <div style={{ margin: "8px 0 28px" }}>
-              <ButtonLink href={tool.href}>Try DealPilot free</ButtonLink>
+              <ButtonLink href={tool.href}>Try SignToShip free</ButtonLink>
               <p style={{ ...p, marginTop: 12 }}>
                 Start from a{" "}
                 <Link href="/ai-generators/graphic-design-proposal">design proposal generator</Link>
@@ -204,16 +204,16 @@ export default function BestAIProposalWritersPage() {
       <p style={p}>
         Four questions: Can it write from a real brief? Can a client open a branded link on their phone? Can they sign?
         Can you attach a payment? Chat tools score high on the first and zero on the rest. Document suites score on send
-        and sign, then ask you to write. DealPilot is the overlap.
+        and sign, then ask you to write. SignToShip is the overlap.
       </p>
       <p style={p}>
-        We did not invent star ratings. If a directory later lists DealPilot on G2 or Capterra, those pages will be linked
+        We did not invent star ratings. If a directory later lists SignToShip on G2 or Capterra, those pages will be linked
         from the site when they exist.
       </p>
 
       <h2 style={h2}>What to do next</h2>
       <p style={p}>
-        If you have a live brief, paste it into DealPilot and send tonight. If you are still learning the craft, read{" "}
+        If you have a live brief, paste it into SignToShip and send tonight. If you are still learning the craft, read{" "}
         <Link href="/blog/how-to-write-a-freelance-proposal">how to write a freelance proposal</Link>
         {" "}and{" "}
         <Link href="/guides/how-to-send-a-proposal">how to send one</Link>

@@ -14,7 +14,7 @@ export default function BlogIndexPage() {
       <section className="relative overflow-hidden px-5 pb-10 pt-14 text-center sm:px-6 sm:pt-20">
         <div className="dp-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden />
         <div className="relative mx-auto max-w-2xl">
-          <span className="inline-flex rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[12.5px] font-bold text-brand-700">DealPilot Blog</span>
+          <span className="inline-flex rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[12.5px] font-bold text-brand-700">SignToShip Blog</span>
           <h1 className="mt-5 text-[clamp(34px,5vw,52px)] font-extrabold leading-[1.1] tracking-tight text-ink">
             Win more clients.<br />Close more deals.
           </h1>
@@ -70,7 +70,7 @@ export default function BlogIndexPage() {
             <h2 className="text-[28px] font-extrabold">Stop writing proposals from scratch</h2>
             <p className="mx-auto mt-3 max-w-md text-[16px] leading-relaxed text-ink-300">Generate a professional, AI-written proposal. Free plan available.</p>
             <div className="mt-7">
-              <ButtonLink href="/sign-up" variant="light" size="lg" className="font-bold">Try DealPilot free <ArrowRightOutlined className="text-[13px]" /></ButtonLink>
+              <ButtonLink href="/sign-up" variant="light" size="lg" className="font-bold">Try SignToShip free <ArrowRightOutlined className="text-[13px]" /></ButtonLink>
             </div>
           </div>
         </div>

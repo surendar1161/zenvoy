@@ -141,7 +141,7 @@ function buildTool(niche: ProposalNiche, format: ProposalFormat): ProposalTool {
       },
       {
         q: `Why use a ${name} generator?`,
-        a: `Use one when ${format.use}. Writing it from a blank page takes the evening. DealPilot drafts the ${format.noun} from the brief so you edit, price, and send a branded link the same day.`,
+        a: `Use one when ${format.use}. Writing it from a blank page takes the evening. SignToShip drafts the ${format.noun} from the brief so you edit, price, and send a branded link the same day.`,
       },
       {
         q: `What should a ${name} include?`,
@@ -149,7 +149,7 @@ function buildTool(niche: ProposalNiche, format: ProposalFormat): ProposalTool {
       },
       {
         q: `Is the ${name} generator free?`,
-        a: "The free DealPilot plan includes 5 AI proposals a month, templates, and Stripe payment links. No credit card to start. You edit every line before it goes to the client.",
+        a: "The free SignToShip plan includes 5 AI proposals a month, templates, and Stripe payment links. No credit card to start. You edit every line before it goes to the client.",
       },
     ],
   };

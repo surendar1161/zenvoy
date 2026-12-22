@@ -8,13 +8,13 @@ function layout(content: string, unsubscribeUrl: string): string {
 <tr><td align="center">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%">
   <tr><td style="padding:0 0 24px;text-align:center">
-    <span style="font-weight:800;font-size:20px;color:#0ea5e9;letter-spacing:-0.3px">⚡ DealPilot</span>
+    <span style="font-weight:800;font-size:20px;color:#0ea5e9;letter-spacing:-0.3px">⚡ SignToShip</span>
   </td></tr>
   <tr><td style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:32px 28px">
     ${content}
   </td></tr>
   <tr><td style="padding:24px 0;text-align:center;color:#94a3b8;font-size:12px;line-height:1.6">
-    <a href="${APP_URL}" style="color:#94a3b8">DealPilot</a> · AI-Powered Proposals for Freelancers<br/>
+    <a href="${APP_URL}" style="color:#94a3b8">SignToShip</a> · AI-Powered Proposals for Freelancers<br/>
     <a href="${unsubscribeUrl}" style="color:#94a3b8">Unsubscribe</a> from these notifications
   </td></tr>
 </table>
@@ -81,7 +81,7 @@ export function paymentFailedEmail(data: { unsubscribeUrl: string }): { subject:
     subject: "Payment failed — action required",
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#ef4444">Payment Failed</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 16px">We were unable to process your subscription payment. Please update your payment method to continue using DealPilot.</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 16px">We were unable to process your subscription payment. Please update your payment method to continue using SignToShip.</p>
       ${btn("Update Payment Method", `${APP_URL}/subscription`)}
     `, data.unsubscribeUrl),
   };
@@ -175,10 +175,10 @@ export function clientMessageReceivedEmail(data: { freelancerName: string; messa
 
 export function testEmail(data: { unsubscribeUrl: string }): { subject: string; html: string } {
   return {
-    subject: "DealPilot email test — you're all set!",
+    subject: "SignToShip email test — you're all set!",
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Email notifications work</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">This is a test email from DealPilot. If you're reading this, proposal views, signatures, and follow-up reminders can reach your inbox.</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">This is a test email from SignToShip. If you're reading this, proposal views, signatures, and follow-up reminders can reach your inbox.</p>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">You can customize which events send email in Settings → Notifications.</p>
       ${btn("Open Dashboard", `${APP_URL}/dashboard`)}
     `, data.unsubscribeUrl),

@@ -1,6 +1,6 @@
-# DealPilot Test Suite
+# SignToShip Test Suite
 
-Comprehensive functional tests for the entire DealPilot application.
+Comprehensive functional tests for the entire SignToShip application.
 
 ## 📋 Test Coverage
 
@@ -297,4 +297,4 @@ If tests fail or you need help:
 **Last Updated:** September 4, 2026  
 **Test Suite Version:** 2.0  
 **Total Tests:** 84  
-**Maintained by:** DealPilot Team
+**Maintained by:** SignToShip Team

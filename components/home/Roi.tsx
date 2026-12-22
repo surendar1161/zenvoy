@@ -62,7 +62,7 @@ export default function Roi() {
               <div className="my-7 h-px bg-white/10" />
               <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-emerald-300">Worth roughly</div>
               <div className="mt-1 font-display text-[42px] font-extrabold tabular-nums text-emerald-300">${Math.round(vShown).toLocaleString()}</div>
-              <p className="mt-5 text-[12px] leading-relaxed text-ink-400">Estimate assumes ~{WITH_DEALPILOT_MIN} minutes per proposal with DealPilot (generation plus a quick review). Your results will vary.</p>
+              <p className="mt-5 text-[12px] leading-relaxed text-ink-400">Estimate assumes ~{WITH_DEALPILOT_MIN} minutes per proposal with SignToShip (generation plus a quick review). Your results will vary.</p>
             </div>
           </div>
         </Reveal>

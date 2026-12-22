@@ -38,31 +38,31 @@ const BASIC_MISSING = [
   {
     icon: <WarningOutlined style={{ fontSize: 22, color: "#ef4444" }} />,
     title: "Per-user pricing",
-    desc: "Bonsai charges per user per month. Adding a collaborator or VA doubles your bill. DealPilot's Business plan includes 5 team members for a flat $29/mo.",
+    desc: "Bonsai charges per user per month. Adding a collaborator or VA doubles your bill. SignToShip's Business plan includes 5 team members for a flat $29/mo.",
   },
 ];
 
 const COMPARISON_FEATURES = [
-  { name: "AI proposal generation (from scratch)", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Paste job post → auto-fill", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Proposals on cheapest plan", values: { Bonsai: false, HoneyBook: true, DealPilot: true } },
-  { name: "Contracts on cheapest plan", values: { Bonsai: false, HoneyBook: true, DealPilot: true } },
-  { name: "Invoicing on cheapest plan", values: { Bonsai: false, HoneyBook: true, DealPilot: true } },
-  { name: "AI contract generation (15 types)", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Digital e-signatures", values: { Bonsai: true, HoneyBook: true, DealPilot: true } },
-  { name: "Branded client portal", values: { Bonsai: false, HoneyBook: true, DealPilot: true } },
-  { name: "Proposal analytics & tracking", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Stripe payment links", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Milestone-based billing", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Available worldwide", values: { Bonsai: true, HoneyBook: "US & Canada", DealPilot: true } },
-  { name: "Free plan available", values: { Bonsai: false, HoneyBook: false, DealPilot: true } },
-  { name: "Starting price", values: { Bonsai: "$9/user/mo", HoneyBook: "$29/mo", DealPilot: "$0 (Free)" } },
+  { name: "AI proposal generation (from scratch)", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Paste job post → auto-fill", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Proposals on cheapest plan", values: { Bonsai: false, HoneyBook: true, SignToShip: true } },
+  { name: "Contracts on cheapest plan", values: { Bonsai: false, HoneyBook: true, SignToShip: true } },
+  { name: "Invoicing on cheapest plan", values: { Bonsai: false, HoneyBook: true, SignToShip: true } },
+  { name: "AI contract generation (15 types)", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Digital e-signatures", values: { Bonsai: true, HoneyBook: true, SignToShip: true } },
+  { name: "Branded client portal", values: { Bonsai: false, HoneyBook: true, SignToShip: true } },
+  { name: "Proposal analytics & tracking", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Stripe payment links", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Milestone-based billing", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Available worldwide", values: { Bonsai: true, HoneyBook: "US & Canada", SignToShip: true } },
+  { name: "Free plan available", values: { Bonsai: false, HoneyBook: false, SignToShip: true } },
+  { name: "Starting price", values: { Bonsai: "$9/user/mo", HoneyBook: "$29/mo", SignToShip: "$0 (Free)" } },
 ];
 
 const AI_POINTS = [
   {
     label: "AI-first",
-    title: "DealPilot",
+    title: "SignToShip",
     desc: "Answer 5 questions and AI generates a complete, personalised proposal from scratch. Paste a job post and the AI reads it, mirrors the client's language, and auto-fills your wizard. Choose from Professional, Friendly, or Bold tone. Regenerate any section with 3 alternatives.",
     color: "#0ea5e9",
     bg: "#f0f9ff",
@@ -78,17 +78,17 @@ const AI_POINTS = [
 
 const TESTIMONIALS = [
   {
-    quote: "I signed up for Bonsai's $9 plan thinking I'd get proposals and contracts. Nope — those are on the $19 plan. DealPilot's free tier gives me more than Bonsai's paid Starter.",
+    quote: "I signed up for Bonsai's $9 plan thinking I'd get proposals and contracts. Nope — those are on the $19 plan. SignToShip's free tier gives me more than Bonsai's paid Starter.",
     name: "Ryan P.",
     role: "Freelance Developer",
   },
   {
-    quote: "Bonsai tries to do everything — time tracking, accounting, taxes — but proposals feel like an afterthought. DealPilot is focused and the AI is genuinely impressive.",
+    quote: "Bonsai tries to do everything — time tracking, accounting, taxes — but proposals feel like an afterthought. SignToShip is focused and the AI is genuinely impressive.",
     name: "Camille D.",
     role: "Graphic Designer",
   },
   {
-    quote: "I compared Bonsai, HoneyBook, and DealPilot for a week. DealPilot was the only one where I could paste a job post and have a proposal ready in a minute. Sold.",
+    quote: "I compared Bonsai, HoneyBook, and SignToShip for a week. SignToShip was the only one where I could paste a job post and have a proposal ready in a minute. Sold.",
     name: "Tobias N.",
     role: "Content Strategist",
   },
@@ -107,8 +107,8 @@ export default function BonsaiAlternativePage() {
             {" "}for Freelancers
           </>
         }
-        subtitle="Bonsai's cheapest plan doesn't include proposals, contracts, or invoicing. DealPilot's free plan includes all three — plus AI-powered generation."
-        primaryCTA={{ text: "Try DealPilot Free", href: "/sign-up" }}
+        subtitle="Bonsai's cheapest plan doesn't include proposals, contracts, or invoicing. SignToShip's free plan includes all three — plus AI-powered generation."
+        primaryCTA={{ text: "Try SignToShip Free", href: "/sign-up" }}
         secondaryCTA={{ text: "See the 3-Way Comparison", href: "#comparison" }}
         footnote="Free forever plan · No credit card required"
       />
@@ -209,7 +209,7 @@ export default function BonsaiAlternativePage() {
           >
             <Text style={{ fontSize: 15, color: "#0369a1" }}>
               <CheckCircleFilled style={{ marginRight: 8 }} />
-              <strong>DealPilot&apos;s Free plan</strong> includes 5
+              <strong>SignToShip&apos;s Free plan</strong> includes 5
               proposals/month, 2 contracts/month, all 15 contract types, 19+
               templates, and Stripe payment links —{" "}
               <strong>at $0/month</strong>.
@@ -237,7 +237,7 @@ export default function BonsaiAlternativePage() {
               margin: "0 0 12px",
             }}
           >
-            Bonsai vs HoneyBook vs DealPilot
+            Bonsai vs HoneyBook vs SignToShip
           </h2>
           <p
             style={{
@@ -253,7 +253,7 @@ export default function BonsaiAlternativePage() {
             competitors={[
               { name: "Bonsai" },
               { name: "HoneyBook" },
-              { name: "DealPilot", highlight: true },
+              { name: "SignToShip", highlight: true },
             ]}
             features={COMPARISON_FEATURES}
           />
@@ -297,7 +297,7 @@ export default function BonsaiAlternativePage() {
                 margin: "0 auto",
               }}
             >
-              Bonsai and HoneyBook give you templates to fill in. DealPilot
+              Bonsai and HoneyBook give you templates to fill in. SignToShip
               generates the entire proposal with AI.
             </p>
           </div>
@@ -359,14 +359,14 @@ export default function BonsaiAlternativePage() {
       {/* 6 — Social proof */}
       <SocialProof
         title="Freelancers who made the switch"
-        subtitle="Real feedback from freelancers who compared Bonsai and chose DealPilot."
+        subtitle="Real feedback from freelancers who compared Bonsai and chose SignToShip."
         testimonials={TESTIMONIALS}
       />
 
       {/* 7 — CTA */}
       <CTASection
         title="Get more for $0 than Bonsai's $9 plan"
-        subtitle="DealPilot's free plan includes proposals, contracts, invoicing, and AI generation. Start free."
+        subtitle="SignToShip's free plan includes proposals, contracts, invoicing, and AI generation. Start free."
         buttonText="Start Free — No Credit Card"
         buttonHref="/sign-up"
       />

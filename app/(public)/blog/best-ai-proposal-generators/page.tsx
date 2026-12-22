@@ -12,7 +12,7 @@ export default function BestAIProposalGeneratorsPage() {
     <BlogArticle
       tag="Roundup"
       title="11 Best AI Proposal Generators in 2026"
-      subtitle="Eleven DealPilot generators for the briefs freelancers actually get. Each one writes a scoped proposal you can send, sign, and attach a payment to."
+      subtitle="Eleven SignToShip generators for the briefs freelancers actually get. Each one writes a scoped proposal you can send, sign, and attach a payment to."
       date="November 9, 2026"
       dateIso="2026-11-09"
       path="/blog/best-ai-proposal-generators"
@@ -29,7 +29,7 @@ export default function BestAIProposalGeneratorsPage() {
       ]}
     >
       <p style={p}>
-        A proposal generator is only useful if the next step is sending it. This list is the eleven DealPilot generators to open first. The full catalog is on the{" "}
+        A proposal generator is only useful if the next step is sending it. This list is the eleven SignToShip generators to open first. The full catalog is on the{" "}
         <Link href="/generate/proposal">proposal generators</Link> page.
       </p>
       {FEATURED_PROPOSAL_TOOLS.map((tool, index) => (
