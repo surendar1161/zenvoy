@@ -27,14 +27,14 @@ export default function Footer() {
       </div>
       <div className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-5 text-[12.5px] text-ink-300 sm:px-6">
-          <span>© {new Date().getFullYear()} DealPilot. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} SignToShip. All rights reserved.</span>
           <span className="flex gap-4">
             <Link href="/privacy" className="transition hover:text-brand-600">Privacy</Link>
             <Link href="/terms" className="transition hover:text-brand-600">Terms</Link>
             <Link href="/delete-account" className="transition hover:text-brand-600">Delete account</Link>
           </span>
           <a href="https://www.producthunt.com/products/zenvoy" target="_blank" rel="noopener noreferrer" className="transition hover:text-brand-600">
-            DealPilot on Product Hunt
+            SignToShip on Product Hunt
           </a>
           <span>Built with AI · Stripe · Supabase</span>
         </div>

@@ -1,5 +1,5 @@
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://dealpilot.co.in";
-const APP_NAME = "DealPilot";
+const APP_NAME = "SignToShip";
 
 export type FaqItem = { q: string; a: string };
 export type Crumb = { name: string; path: string };
@@ -131,6 +131,8 @@ export function organizationJsonLd(sameAs: string[] = []) {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: APP_NAME,
+    // Former name, so search engines connect the rebrand to existing listings.
+    alternateName: "DealPilot",
     url: APP_URL,
     logo: `${APP_URL}/logo.png`,
     ...(sameAs.length ? { sameAs } : {}),
@@ -142,6 +144,7 @@ export function softwareApplicationJsonLd() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: APP_NAME,
+    alternateName: "DealPilot",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: APP_URL,

@@ -47,7 +47,7 @@ The total investment for this project is outlined below. A 50% deposit is requir
 Review this proposal, then click the payment link below to pay your deposit and get started immediately.`;
 
 async function seed() {
-  console.log("\n🌱 DealPilot — Seed Script\n");
+  console.log("\n🌱 SignToShip — Seed Script\n");
 
   // Sign in
   const { data: auth, error: authErr } = await sb.auth.signInWithPassword({ email: EMAIL, password: PASSWORD });

@@ -182,7 +182,7 @@ export async function sendNotificationEmail(
 
     const fromEmail = getEmailFromAddress();
 
-    const result = await sendViaResend(email, `DealPilot <${fromEmail}>`, emailContent.subject, emailContent.html);
+    const result = await sendViaResend(email, `SignToShip <${fromEmail}>`, emailContent.subject, emailContent.html);
     if (!result.ok) {
       console.error(`[email] Resend failed for ${type}:`, result.error);
       return;
@@ -248,7 +248,7 @@ export async function sendPortalClientEmail(
     if (!emailContent) return;
 
     const fromEmail = getEmailFromAddress();
-    const result = await sendViaResend(clientEmail, `DealPilot <${fromEmail}>`, emailContent.subject, emailContent.html);
+    const result = await sendViaResend(clientEmail, `SignToShip <${fromEmail}>`, emailContent.subject, emailContent.html);
     if (!result.ok) {
       console.error(`[email] Resend failed for portal ${event}:`, result.error);
     }
@@ -270,7 +270,7 @@ export async function sendTestNotificationEmail(
     const unsubscribeUrl = `${APP_URL}/api/unsubscribe?token=${prefs?.unsubscribe_token ?? ""}&type=test`;
     const emailContent = templates.testEmail({ unsubscribeUrl });
     const fromEmail = getEmailFromAddress();
-    return await sendViaResend(email, `DealPilot <${fromEmail}>`, emailContent.subject, emailContent.html);
+    return await sendViaResend(email, `SignToShip <${fromEmail}>`, emailContent.subject, emailContent.html);
   } catch (err) {
     console.error(`[email] Failed to send test email to ${email}:`, err);
     return { ok: false, error: "Failed to send test email." };
@@ -290,8 +290,8 @@ function escapeHtml(s: string): string {
 export async function sendAccountDeletionRequestEmail(userId: string, userEmail: string): Promise<void> {
   if (!isEmailDeliveryConfigured()) return;
   try {
-    const html = `<p>A DealPilot user asked to delete their account.</p><p>User id: ${escapeHtml(userId)}<br/>Email: ${escapeHtml(userEmail)}</p><p>The request is stored in the user's metadata as <code>deletion_requested_at</code>. Cancel any paid subscription first, then delete the user.</p>`;
-    const result = await sendViaResend(OWNER_NOTIFY_EMAIL, `DealPilot <${getEmailFromAddress()}>`, "Account deletion request", html);
+    const html = `<p>A SignToShip user asked to delete their account.</p><p>User id: ${escapeHtml(userId)}<br/>Email: ${escapeHtml(userEmail)}</p><p>The request is stored in the user's metadata as <code>deletion_requested_at</code>. Cancel any paid subscription first, then delete the user.</p>`;
+    const result = await sendViaResend(OWNER_NOTIFY_EMAIL, `SignToShip <${getEmailFromAddress()}>`, "Account deletion request", html);
     if (!result.ok) console.error("[email] deletion request notice failed:", result.error);
   } catch (err) {
     console.error("[email] deletion request notice failed:", err);

@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   await db.from("notification_preferences").update(update).eq("id", prefs.id);
 
   const msg = type === "all"
-    ? "You have been unsubscribed from all DealPilot email notifications."
+    ? "You have been unsubscribed from all SignToShip email notifications."
     : `You have been unsubscribed from "${type.replace(/_/g, " ")}" notifications.`;
 
   return new NextResponse(html(msg, "success"), { headers: { "Content-Type": "text/html" } });
@@ -56,6 +56,6 @@ function html(message: string, type: "success" | "error"): string {
 <div style="font-size:40px;margin-bottom:16px">${type === "success" ? "✅" : "⚠️"}</div>
 <h1 style="font-size:20px;font-weight:800;color:#0f172a;margin:0 0 12px">${type === "success" ? "Unsubscribed" : "Error"}</h1>
 <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 24px">${message}</p>
-<p style="color:#94a3b8;font-size:12px">You can re-enable notifications in your <a href="${process.env.NEXT_PUBLIC_APP_URL || "https://dealpilot.app"}/settings?tab=notifications" style="color:#0ea5e9">DealPilot settings</a>.</p>
+<p style="color:#94a3b8;font-size:12px">You can re-enable notifications in your <a href="${process.env.NEXT_PUBLIC_APP_URL || "https://dealpilot.app"}/settings?tab=notifications" style="color:#0ea5e9">SignToShip settings</a>.</p>
 </div></body></html>`;
 }

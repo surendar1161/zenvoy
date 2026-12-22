@@ -1,7 +1,7 @@
 import { hasProAccess } from "./trial";
 
 /**
- * The "Made with DealPilot" badge on client-facing proposals is removed by the
+ * The "Made with SignToShip" badge on client-facing proposals is removed by the
  * Pro white-label feature. Same access rule as the rest of the app: paid
  * Pro/Business, or an active trial, hides it.
  */

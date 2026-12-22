@@ -17,7 +17,7 @@ export default function AIGeneratorsHubPage() {
             for the work you actually sell
           </>
         }
-        subtitle="Pick the generator that matches the brief. Each one writes scope, pricing, and terms in the language of that job — then you send a branded DealPilot link."
+        subtitle="Pick the generator that matches the brief. Each one writes scope, pricing, and terms in the language of that job — then you send a branded SignToShip link."
         primaryCTA={{ text: "Start free", href: "/sign-up?source=ai-generators" }}
         secondaryCTA={{ text: "How generating works", href: "/guides/how-to-generate-a-proposal" }}
       />

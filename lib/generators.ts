@@ -20,7 +20,7 @@ export const GENERATORS: Generator[] = [
     name: "Freelance proposal generator",
     tag: "Freelance proposals",
     title: "Freelance proposal generator",
-    subtitle: "Paste the brief. DealPilot writes a scoped, priced, send-ready freelance proposal — then you e-sign and attach a payment link.",
+    subtitle: "Paste the brief. SignToShip writes a scoped, priced, send-ready freelance proposal — then you e-sign and attach a payment link.",
     seoTitle: "Freelance Proposal Generator — AI Writer for Freelancers",
     seoDescription: "Generate a freelance proposal from a job post. Scope, pricing tiers, timeline, and terms — ready to send with e-signature and Stripe.",
     source: "generator-freelance",
@@ -43,7 +43,7 @@ export const GENERATORS: Generator[] = [
       },
     ],
     faqs: [
-      { q: "Is this a free freelance proposal generator?", a: "Yes. The free DealPilot plan includes 5 AI proposals a month, templates, and Stripe payment links. No credit card to start." },
+      { q: "Is this a free freelance proposal generator?", a: "Yes. The free SignToShip plan includes 5 AI proposals a month, templates, and Stripe payment links. No credit card to start." },
       { q: "Can I use it for any freelance niche?", a: "Yes. Start here for a general freelance proposal, or jump to a design, web, consulting, copywriting, or video generator for niche language and deliverables." },
       { q: "Does the client need an account?", a: "No. They open your branded proposal link, review, and can sign. You see opens from your dashboard." },
     ],
@@ -58,7 +58,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a branded graphic design proposal. Logo, brand, UI, and campaign scopes with revision terms and milestone billing.",
     source: "generator-design",
     verticalHref: "/for/designers",
-    verticalLabel: "DealPilot for designers",
+    verticalLabel: "SignToShip for designers",
     outcomes: [
       "Deliverable lists that match brand, UI, or campaign work",
       "Revision rounds and usage rights called out in plain language",
@@ -91,7 +91,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a web design proposal with page scope, responsive design, CMS, and launch support. AI-written, ready to e-sign.",
     source: "generator-web-design",
     verticalHref: "/for/web-developers",
-    verticalLabel: "DealPilot for developers",
+    verticalLabel: "SignToShip for developers",
     outcomes: [
       "Page-by-page scope instead of 'a website'",
       "Responsive, CMS, and content-entry assumptions made explicit",
@@ -124,7 +124,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a website development proposal with stack, milestones, acceptance criteria, and change-request terms. Built for freelance developers.",
     source: "generator-web-dev",
     verticalHref: "/for/web-developers",
-    verticalLabel: "DealPilot for developers",
+    verticalLabel: "SignToShip for developers",
     outcomes: [
       "Stack and hosting assumptions in writing",
       "Milestone billing tied to design, build, and launch",
@@ -144,7 +144,7 @@ export const GENERATORS: Generator[] = [
     faqs: [
       { q: "Is this only for marketing sites?", a: "No. Use it for marketing sites, web apps, and rebuilds. Put the product type in the brief so the draft does not underscope." },
       { q: "Can it mention Next.js, Shopify, or WordPress?", a: "Yes. The AI follows the stack you paste. Keep your real constraints in the edit pass." },
-      { q: "How are payments handled?", a: "Attach Stripe payment links and milestones from DealPilot so the first invoice is not a separate scavenger hunt." },
+      { q: "How are payments handled?", a: "Attach Stripe payment links and milestones from SignToShip so the first invoice is not a separate scavenger hunt." },
     ],
   },
   {
@@ -157,7 +157,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a consulting proposal from discovery notes. Objectives, workstreams, fees, and SOW language for independent consultants.",
     source: "generator-consulting",
     verticalHref: "/for/consultants",
-    verticalLabel: "DealPilot for consultants",
+    verticalLabel: "SignToShip for consultants",
     outcomes: [
       "Problem, approach, and outcomes in one narrative",
       "Workstreams and cadence instead of a vague retainer paragraph",
@@ -190,7 +190,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a copywriting proposal with deliverables, word counts, revision rounds, and usage rights. Send a branded link.",
     source: "generator-copywriting",
     verticalHref: "/for/copywriters",
-    verticalLabel: "DealPilot for copywriters",
+    verticalLabel: "SignToShip for copywriters",
     outcomes: [
       "Deliverables listed as pages, emails, or scripts — not 'content'",
       "Revision rounds and stakeholder review baked in",
@@ -209,7 +209,7 @@ export const GENERATORS: Generator[] = [
     ],
     faqs: [
       { q: "Does it work for UX writing and ads?", a: "Yes. Name the format in the brief — ads, UX microcopy, emails, or long-form — so counts and rounds stay realistic." },
-      { q: "Can I quote per word?", a: "You can. Most writers on DealPilot still quote per project and show the word-count range inside the scope." },
+      { q: "Can I quote per word?", a: "You can. Most writers on SignToShip still quote per project and show the word-count range inside the scope." },
       { q: "Will it steal my voice?", a: "The draft follows your brief and brand kit. You edit before send. Client work is not used to train models." },
     ],
   },
@@ -223,7 +223,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a marketing proposal for retainers and campaigns. Channels, cadence, reporting, and fees — AI-written and ready to send.",
     source: "generator-marketing",
     verticalHref: "/for/marketing-agencies",
-    verticalLabel: "DealPilot for agencies",
+    verticalLabel: "SignToShip for agencies",
     outcomes: [
       "Channel mix and monthly cadence in writing",
       "Reporting and meeting rhythm so 'strategy' is not vibes",
@@ -256,7 +256,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a video production proposal with shoot days, edit rounds, deliverable formats, and usage terms. Built for freelance video teams.",
     source: "generator-video",
     verticalHref: "/for/video-production",
-    verticalLabel: "DealPilot for video",
+    verticalLabel: "SignToShip for video",
     outcomes: [
       "Pre-pro, shoot, and post as separate milestones",
       "Deliverable formats and aspect ratios listed",
@@ -289,7 +289,7 @@ export const GENERATORS: Generator[] = [
     seoDescription: "Generate a brand identity proposal covering logo, palette, type, and guidelines. Revision terms and milestones included.",
     source: "generator-brand",
     verticalHref: "/for/designers",
-    verticalLabel: "DealPilot for designers",
+    verticalLabel: "SignToShip for designers",
     outcomes: [
       "Logo suite vs full identity vs guidelines — chosen up front",
       "Presentation rounds with a cap",

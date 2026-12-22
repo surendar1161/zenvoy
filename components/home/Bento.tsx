@@ -202,10 +202,10 @@ function Templates() {
 
 export default function Bento() {
   return (
-    <section id="why" className="scroll-mt-20 py-16 sm:py-24" aria-label="Why DealPilot">
+    <section id="why" className="scroll-mt-20 py-16 sm:py-24" aria-label="Why SignToShip">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-violet-600">Why DealPilot</span>
+          <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-violet-600">Why SignToShip</span>
           <h2 className="mt-3 text-[34px] font-extrabold leading-tight text-ink sm:text-[46px]">Everything else you&rsquo;d have to duct-tape.</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-500">Calm, capable tools that disappear into your workflow, so clients see a polished studio and you see fewer tabs.</p>
         </Reveal>

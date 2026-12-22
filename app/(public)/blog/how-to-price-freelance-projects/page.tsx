@@ -294,7 +294,7 @@ export default function HowToPriceFreelanceProjects() {
       <p style={pStyle}>
         Put pricing in its own clearly labeled section. Don&apos;t make the client hunt for it. If they have
         to scroll through 8 pages of your process description to find the number, they&apos;ll be annoyed
-        before they even see it. When you use DealPilot to generate a proposal, the investment section is
+        before they even see it. When you use SignToShip to generate a proposal, the investment section is
         always positioned prominently with clear formatting — because burying the price is the fastest way
         to lose a client&apos;s trust.
       </p>
@@ -482,7 +482,7 @@ export default function HowToPriceFreelanceProjects() {
           Raise rates annually — or sooner if your win rate exceeds 70%.
         </li>
         <li style={liStyle}>
-          Track your proposals and win rates. DealPilot makes this easy by keeping all your proposals organized
+          Track your proposals and win rates. SignToShip makes this easy by keeping all your proposals organized
           and letting you see which pricing approaches close deals — so you can iterate on what actually works
           instead of guessing.
         </li>

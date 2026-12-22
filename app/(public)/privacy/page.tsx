@@ -9,7 +9,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="1 December 2026"
-      intro="DealPilot (“we”, “us”) provides AI proposal, contract and client-work software at dealpilot.co.in and in our Android and iOS apps. This policy explains what personal data we collect, why, who we share it with, and the choices you have."
+      intro="SignToShip (“we”, “us”) provides AI proposal, contract and client-work software at dealpilot.co.in and in our Android and iOS apps. This policy explains what personal data we collect, why, who we share it with, and the choices you have."
     >
       <section>
         <h2>Data we collect</h2>
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Who we share data with</h2>
-        <p>We use service providers to run DealPilot: Vercel (hosting and analytics), Supabase (database, authentication and file storage), OpenAI and Anthropic (AI generation), Chargebee and Stripe (payments), Google (advertising conversion measurement and tag management) and an email delivery provider. They process data only to provide their service to us. Documents you send are visible to the recipients you choose. We may disclose data if required by law. We do not sell personal data.</p>
+        <p>We use service providers to run SignToShip: Vercel (hosting and analytics), Supabase (database, authentication and file storage), OpenAI and Anthropic (AI generation), Chargebee and Stripe (payments), Google (advertising conversion measurement and tag management) and an email delivery provider. They process data only to provide their service to us. Documents you send are visible to the recipients you choose. We may disclose data if required by law. We do not sell personal data.</p>
       </section>
       <section>
         <h2>Client portal and shared links</h2>
@@ -56,7 +56,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Children</h2>
-        <p>DealPilot is for business use by adults. It is not directed at children under 18 and we do not knowingly collect their data.</p>
+        <p>SignToShip is for business use by adults. It is not directed at children under 18 and we do not knowingly collect their data.</p>
       </section>
       <section>
         <h2>International transfers</h2>

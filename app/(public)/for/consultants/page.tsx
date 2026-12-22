@@ -105,7 +105,7 @@ export default function ConsultantsPage() {
             proposals that prove <span style={{ color: "#7dd3fc" }}>ROI</span>
           </>
         }
-        subtitle="Stop spending half a day on every proposal. DealPilot generates consulting proposals with methodology breakdowns, ROI projections, and tiered pricing."
+        subtitle="Stop spending half a day on every proposal. SignToShip generates consulting proposals with methodology breakdowns, ROI projections, and tiered pricing."
         primaryCTA={{ text: "Create Your First Proposal", href: "/sign-up" }}
         secondaryCTA={{ text: "See Consulting Templates", href: "/templates" }}
         footnote="Free forever plan · No credit card required"
@@ -183,7 +183,7 @@ export default function ConsultantsPage() {
       {/* 4 · Retainer & hourly billing features */}
       <FeatureShowcase
         sectionTitle="Retainer and hourly billing, built in"
-        sectionSubtitle="Whether you bill by the hour, the month, or the project — DealPilot handles it."
+        sectionSubtitle="Whether you bill by the hour, the month, or the project — SignToShip handles it."
         features={[
           {
             icon: <FieldTimeOutlined style={{ fontSize: 28, color: "#0ea5e9" }} />,
@@ -290,7 +290,7 @@ export default function ConsultantsPage() {
             a: "Yes. The AI generates a methodology section based on your description. Whether you use Lean Six Sigma, Jobs-to-be-Done, or a proprietary framework — describe it in the wizard and the AI structures it into a professional methodology section with phases and deliverables.",
           },
           {
-            q: "How do I price consulting engagements with DealPilot?",
+            q: "How do I price consulting engagements with SignToShip?",
             a: "You can set project-based fees, hourly rates, or monthly retainers. The Good / Better / Best pricing feature lets you present 3 packages with different scope levels. Optional add-ons (workshops, coaching, audits) are listed separately so clients can customise.",
           },
           {
@@ -302,8 +302,8 @@ export default function ConsultantsPage() {
             a: "Yes. Create standalone retainer proposals with defined monthly hours, scope, SLA, and auto-recurring Stripe billing. Clients sign once, payments recur automatically.",
           },
           {
-            q: "Can I white-label everything so clients don't see DealPilot?",
-            a: "Absolutely. Upload your logo, set your brand colours and font, and clients never see DealPilot branding. Proposals, contracts, portals, and emails all carry your brand.",
+            q: "Can I white-label everything so clients don't see SignToShip?",
+            a: "Absolutely. Upload your logo, set your brand colours and font, and clients never see SignToShip branding. Proposals, contracts, portals, and emails all carry your brand.",
           },
           {
             q: "How do proposals get delivered to clients?",

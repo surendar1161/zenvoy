@@ -84,7 +84,7 @@ export default function ProposalViewPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
-  // Free-plan owners get a small "Made with DealPilot" badge on the client view.
+  // Free-plan owners get a small "Made with SignToShip" badge on the client view.
   useEffect(() => {
     if (!data) return;
     let cancelled = false;
@@ -119,7 +119,7 @@ export default function ProposalViewPage() {
       <div className="flex min-h-screen items-center justify-center bg-canvas p-6">
         <Result status="warning" title="This proposal has expired"
           subTitle="The sender set an expiry date. Contact them for a new link."
-          extra={<Button href="/">DealPilot</Button>} />
+          extra={<Button href="/">SignToShip</Button>} />
       </div>
     );
   }
@@ -156,7 +156,7 @@ export default function ProposalViewPage() {
       <div className="flex min-h-screen items-center justify-center bg-canvas p-6">
         <Result status="404" title="Proposal not found"
           subTitle="This link may have expired or the proposal was deleted. Contact the sender for a new link."
-          extra={<Button href="/">Go to DealPilot</Button>} />
+          extra={<Button href="/">Go to SignToShip</Button>} />
       </div>
     );
   }

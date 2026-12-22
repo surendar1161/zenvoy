@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Prints DealPilot directory-listing copy and optionally opens submit pages.
+ * Prints SignToShip directory-listing copy and optionally opens submit pages.
  * Does not log in, solve CAPTCHAs, or POST listings — those sites require a human.
  *
  *   node scripts/open-directory-listings.mjs
@@ -14,15 +14,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // Lightweight copy here so the script runs without a TS build step.
 const COPY = {
-  name: "DealPilot",
+  name: "SignToShip",
   website: "https://www.dealpilot.co.in",
   signup: "https://www.dealpilot.co.in/sign-up",
   tagline:
     "AI proposals, contracts, and invoices for freelancers — send a branded proposal in 60 seconds.",
   short:
-    "DealPilot is AI proposal software for freelancers. Paste a brief, generate a scoped proposal with Claude, collect an e-signature, and attach a Stripe payment link.",
+    "SignToShip is AI proposal software for freelancers. Paste a brief, generate a scoped proposal with Claude, collect an e-signature, and attach a Stripe payment link.",
   long:
-    "DealPilot helps independent designers, consultants, and other freelancers close client work without a 90-minute proposal ritual. Paste a job post or brief, generate a personalised proposal (scope, pricing tiers, timeline, terms), send a branded link, and collect e-signatures plus Stripe deposits in the same workspace. Free plan: 5 proposals/month. Pro from $12/month.",
+    "SignToShip helps independent designers, consultants, and other freelancers close client work without a 90-minute proposal ritual. Paste a job post or brief, generate a personalised proposal (scope, pricing tiers, timeline, terms), send a branded link, and collect e-signatures plus Stripe deposits in the same workspace. Free plan: 5 proposals/month. Pro from $12/month.",
 };
 
 const LISTINGS = [
@@ -40,7 +40,7 @@ const LISTINGS = [
 
 const openFlag = process.argv.includes("--open");
 
-console.log("DealPilot listing copy (paste into each form)\n");
+console.log("SignToShip listing copy (paste into each form)\n");
 console.log(`Name:     ${COPY.name}`);
 console.log(`Website:  ${COPY.website}`);
 console.log(`Signup:   ${COPY.signup}?source=<directory>`);

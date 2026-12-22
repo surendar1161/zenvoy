@@ -141,29 +141,29 @@ const FEATURES = [
 
 /* ── Comparison Table ─────────────────────────────────────────── */
 const COMPETITORS = [
-  { name: "DealPilot", highlight: true },
+  { name: "SignToShip", highlight: true },
   { name: "Proposify" },
   { name: "PandaDoc" },
   { name: "HoneyBook" },
 ];
 
 const COMPARISON_FEATURES = [
-  { name: "AI proposal generation", values: { DealPilot: true, Proposify: false, PandaDoc: false, HoneyBook: false } },
-  { name: "Free plan", values: { DealPilot: "5 proposals/mo", Proposify: false, PandaDoc: "Viewer only", HoneyBook: false } },
-  { name: "Starting price (paid)", values: { DealPilot: "$12/mo", Proposify: "$49/user/mo", PandaDoc: "$35/user/mo", HoneyBook: "$19/mo" } },
-  { name: "AI contract generation", values: { DealPilot: "15 types", Proposify: false, PandaDoc: false, HoneyBook: false } },
-  { name: "E-signatures", values: { DealPilot: true, Proposify: true, PandaDoc: true, HoneyBook: true } },
-  { name: "Client portal", values: { DealPilot: true, Proposify: false, PandaDoc: false, HoneyBook: true } },
-  { name: "Stripe payment links", values: { DealPilot: true, Proposify: false, PandaDoc: false, HoneyBook: true } },
-  { name: "Proposal analytics", values: { DealPilot: true, Proposify: true, PandaDoc: true, HoneyBook: false } },
-  { name: "Brand kit", values: { DealPilot: true, Proposify: true, PandaDoc: true, HoneyBook: true } },
-  { name: "Built for solo freelancers", values: { DealPilot: true, Proposify: false, PandaDoc: false, HoneyBook: "Partial" } },
+  { name: "AI proposal generation", values: { SignToShip: true, Proposify: false, PandaDoc: false, HoneyBook: false } },
+  { name: "Free plan", values: { SignToShip: "5 proposals/mo", Proposify: false, PandaDoc: "Viewer only", HoneyBook: false } },
+  { name: "Starting price (paid)", values: { SignToShip: "$12/mo", Proposify: "$49/user/mo", PandaDoc: "$35/user/mo", HoneyBook: "$19/mo" } },
+  { name: "AI contract generation", values: { SignToShip: "15 types", Proposify: false, PandaDoc: false, HoneyBook: false } },
+  { name: "E-signatures", values: { SignToShip: true, Proposify: true, PandaDoc: true, HoneyBook: true } },
+  { name: "Client portal", values: { SignToShip: true, Proposify: false, PandaDoc: false, HoneyBook: true } },
+  { name: "Stripe payment links", values: { SignToShip: true, Proposify: false, PandaDoc: false, HoneyBook: true } },
+  { name: "Proposal analytics", values: { SignToShip: true, Proposify: true, PandaDoc: true, HoneyBook: false } },
+  { name: "Brand kit", values: { SignToShip: true, Proposify: true, PandaDoc: true, HoneyBook: true } },
+  { name: "Built for solo freelancers", values: { SignToShip: true, Proposify: false, PandaDoc: false, HoneyBook: "Partial" } },
 ];
 
 /* ── Testimonials ─────────────────────────────────────────────── */
 const TESTIMONIALS = [
-  { quote: "I cancelled Proposify, HelloSign, and my invoicing app the same week I found DealPilot. Everything I need is in one place for a fraction of the cost.", name: "Aisha K.", role: "Brand Strategist" },
-  { quote: "As a solo developer, I don't need team features or approval workflows. DealPilot gets that. It's fast, simple, and the AI saves me hours every week.", name: "Daniel R.", role: "Full-Stack Developer" },
+  { quote: "I cancelled Proposify, HelloSign, and my invoicing app the same week I found SignToShip. Everything I need is in one place for a fraction of the cost.", name: "Aisha K.", role: "Brand Strategist" },
+  { quote: "As a solo developer, I don't need team features or approval workflows. SignToShip gets that. It's fast, simple, and the AI saves me hours every week.", name: "Daniel R.", role: "Full-Stack Developer" },
   { quote: "The client portal alone is worth it. My clients love having one link for files, invoices, and contracts. It looks so professional.", name: "Sophie M.", role: "Interior Design Consultant" },
 ];
 
@@ -179,7 +179,7 @@ export default function ProposalSoftwareForFreelancersPage() {
             <span style={{ color: "#bae6fd" }}>Built for Freelancers</span>
           </>
         }
-        subtitle="Stop overpaying for enterprise proposal tools you don't need. DealPilot combines AI proposals, contracts, e-signatures, client portals, and payments in one platform -- starting free."
+        subtitle="Stop overpaying for enterprise proposal tools you don't need. SignToShip combines AI proposals, contracts, e-signatures, client portals, and payments in one platform -- starting free."
         primaryCTA={{ text: "Start Free -- No Credit Card", href: "/sign-up" }}
         secondaryCTA={{ text: "Compare Plans", href: "/pricing" }}
         footnote="Free forever plan -- 5 proposals/mo -- No per-seat pricing"
@@ -218,14 +218,14 @@ export default function ProposalSoftwareForFreelancersPage() {
       </section>
 
       {/* ── 3. Built Different ─────────────────────────────────── */}
-      <section aria-label="What makes DealPilot different" style={{ padding: "90px 24px", background: "#f8fafc" }}>
+      <section aria-label="What makes SignToShip different" style={{ padding: "90px 24px", background: "#f8fafc" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 64 }}>
             <Tag color="green" style={{ borderRadius: 20, fontSize: 13, fontWeight: 700, marginBottom: 14, padding: "4px 16px" }}>
               The Solution
             </Tag>
             <h2 style={{ fontSize: 38, fontWeight: 900, margin: "0 0 12px", letterSpacing: "-0.5px" }}>
-              DealPilot Is Built Different
+              SignToShip Is Built Different
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 540, margin: "0 auto" }}>
               Freelancer-first means no bloat, no per-seat fees, and AI that does the writing for you.
@@ -263,7 +263,7 @@ export default function ProposalSoftwareForFreelancersPage() {
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <h2 style={{ fontSize: 38, fontWeight: 900, margin: "0 0 12px", letterSpacing: "-0.5px" }}>
-              DealPilot vs. Proposify vs. PandaDoc vs. HoneyBook
+              SignToShip vs. Proposify vs. PandaDoc vs. HoneyBook
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 580, margin: "0 auto" }}>
               See how the only freelancer-first proposal software compares to enterprise alternatives.
@@ -279,7 +279,7 @@ export default function ProposalSoftwareForFreelancersPage() {
       {/* ── 7. Social Proof ───────────────────────────────────── */}
       <SocialProof
         title="Freelancers Who Switched Never Look Back"
-        subtitle="Real feedback from freelancers who replaced expensive enterprise tools with DealPilot."
+        subtitle="Real feedback from freelancers who replaced expensive enterprise tools with SignToShip."
         testimonials={TESTIMONIALS}
       />
 

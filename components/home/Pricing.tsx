@@ -10,7 +10,7 @@ const PLANS = [
   { name: "Free", tag: "For trying it out", monthly: getPlan("free").monthlyPrice, yearly: getPlan("free").yearlyPrice,
     features: ["5 proposals / month", "2 contracts / month", "All 15 contract types", "19+ templates", "Brand kit & Stripe links"] },
   { name: "Pro", tag: "For solo freelancers", monthly: getPlan("pro").monthlyPrice, yearly: getPlan("pro").yearlyPrice, popular: true,
-    features: ["Unlimited proposals & contracts", "Digital e-signatures", "Proposal analytics", "Client portals", "White-label, no DealPilot branding", "Priority support"] },
+    features: ["Unlimited proposals & contracts", "Digital e-signatures", "Proposal analytics", "Client portals", "White-label, no SignToShip branding", "Priority support"] },
   { name: "Business", tag: "For small studios", monthly: getPlan("business").monthlyPrice, yearly: getPlan("business").yearlyPrice,
     features: ["Everything in Pro", "5 team members", "Manager approvals", "Custom domain & API access", "Dedicated onboarding call"] },
 ];

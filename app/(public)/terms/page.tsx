@@ -9,11 +9,11 @@ export default function TermsPage() {
     <LegalPage
       title="Terms of Service"
       updated="1 December 2026"
-      intro="These terms govern your use of DealPilot at dealpilot.co.in and our mobile apps. By creating an account or using the service you agree to them."
+      intro="These terms govern your use of SignToShip at dealpilot.co.in and our mobile apps. By creating an account or using the service you agree to them."
     >
       <section>
         <h2>The service</h2>
-        <p>DealPilot helps freelancers and small agencies create proposals and contracts with AI, send them for e-signature, invoice clients and manage projects. Features and limits depend on your plan, as shown on the pricing page.</p>
+        <p>SignToShip helps freelancers and small agencies create proposals and contracts with AI, send them for e-signature, invoice clients and manage projects. Features and limits depend on your plan, as shown on the pricing page.</p>
       </section>
       <section>
         <h2>Your account</h2>
@@ -29,7 +29,7 @@ export default function TermsPage() {
       </section>
       <section>
         <h2>E-signatures</h2>
-        <p>DealPilot records signatures with a timestamp, IP address and location. Whether an electronic signature is enforceable depends on the law that applies to your agreement; you are responsible for confirming that it suits your use. A signed contract cannot be edited.</p>
+        <p>SignToShip records signatures with a timestamp, IP address and location. Whether an electronic signature is enforceable depends on the law that applies to your agreement; you are responsible for confirming that it suits your use. A signed contract cannot be edited.</p>
       </section>
       <section>
         <h2>Plans, billing and refunds</h2>
@@ -37,7 +37,7 @@ export default function TermsPage() {
       </section>
       <section>
         <h2>Acceptable use</h2>
-        <p>Do not use DealPilot for anything unlawful, fraudulent or abusive, to send spam, to infringe others’ rights, to attempt to break or overload the service, or to access other users’ data.</p>
+        <p>Do not use SignToShip for anything unlawful, fraudulent or abusive, to send spam, to infringe others’ rights, to attempt to break or overload the service, or to access other users’ data.</p>
       </section>
       <section>
         <h2>Availability and changes</h2>
@@ -49,7 +49,7 @@ export default function TermsPage() {
       </section>
       <section>
         <h2>Termination</h2>
-        <p>You can stop using DealPilot and request account deletion at any time. We may terminate or suspend access for breach of these terms.</p>
+        <p>You can stop using SignToShip and request account deletion at any time. We may terminate or suspend access for breach of these terms.</p>
       </section>
       <section>
         <h2>Governing law</h2>

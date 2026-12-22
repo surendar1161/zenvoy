@@ -124,7 +124,7 @@ export default function MarketingAgenciesPage() {
             proposals that <span style={{ color: "#7dd3fc" }}>sell results</span>
           </>
         }
-        subtitle="Stop rebuilding proposal decks from scratch. DealPilot generates multi-service marketing proposals with retainer pricing, campaign deliverables, and team features."
+        subtitle="Stop rebuilding proposal decks from scratch. SignToShip generates multi-service marketing proposals with retainer pricing, campaign deliverables, and team features."
         primaryCTA={{ text: "Build Your Agency Proposal", href: "/sign-up" }}
         secondaryCTA={{ text: "See Agency Templates", href: "/templates" }}
         footnote="Free forever plan · No credit card required"
@@ -141,7 +141,7 @@ export default function MarketingAgenciesPage() {
               Multi-service proposals in minutes, not days
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 620, margin: "0 auto" }}>
-              Marketing agencies juggle SEO, paid media, social, and content in a single proposal. DealPilot handles multi-service scoping so you can focus on strategy.
+              Marketing agencies juggle SEO, paid media, social, and content in a single proposal. SignToShip handles multi-service scoping so you can focus on strategy.
             </p>
           </div>
 
@@ -301,7 +301,7 @@ export default function MarketingAgenciesPage() {
         subtitle="Join agencies that spend less time on proposals and more time on campaigns."
         testimonials={[
           {
-            quote: "We were spending 6-8 hours per proposal — customising decks, pricing retainers, listing deliverables. Now the whole team uses DealPilot templates and we're down to 45 minutes. We pitch 3x more per month.",
+            quote: "We were spending 6-8 hours per proposal — customising decks, pricing retainers, listing deliverables. Now the whole team uses SignToShip templates and we're down to 45 minutes. We pitch 3x more per month.",
             name: "Rachel K.",
             role: "Founder, Digital Marketing Agency",
           },
@@ -325,7 +325,7 @@ export default function MarketingAgenciesPage() {
         faqs={[
           {
             q: "Can I include multiple service lines in one proposal?",
-            a: "Yes. DealPilot generates dedicated sections for each service (SEO, paid media, social, content). Each section has its own deliverables, timeline, and pricing — all in one unified proposal document.",
+            a: "Yes. SignToShip generates dedicated sections for each service (SEO, paid media, social, content). Each section has its own deliverables, timeline, and pricing — all in one unified proposal document.",
           },
           {
             q: "How do retainer pricing tiers work?",

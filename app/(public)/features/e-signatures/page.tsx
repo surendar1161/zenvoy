@@ -91,10 +91,10 @@ const COMPARE_ROWS = [
 
 /* ── FAQs ───────────────────────────────────────────────────── */
 const FAQS = [
-  { q: "Are DealPilot e-signatures legally binding?", a: "Yes. DealPilot e-signatures comply with the US ESIGN Act (2000) and the EU eIDAS Regulation. Electronic signatures carry the same legal weight as handwritten signatures for most business contracts, proposals, and agreements." },
+  { q: "Are SignToShip e-signatures legally binding?", a: "Yes. SignToShip e-signatures comply with the US ESIGN Act (2000) and the EU eIDAS Regulation. Electronic signatures carry the same legal weight as handwritten signatures for most business contracts, proposals, and agreements." },
   { q: "What information is recorded with each signature?", a: "Every signature captures the signer's full name, email address, IP address, geolocation (city/state/country), exact timestamp (ISO 8601), and a SHA-256 document hash. This creates a comprehensive audit trail." },
   { q: "Can clients sign on their phone?", a: "Absolutely. The signing experience is fully responsive and works on any device -- desktop, tablet, or mobile. Clients can type their name or draw their signature with a finger on touchscreen devices." },
-  { q: "Do I need a separate e-signature tool like DocuSign?", a: "No. E-signatures are built directly into DealPilot's contracts and proposals. There is no need to export documents, pay for a separate tool, or ask clients to create accounts on third-party platforms." },
+  { q: "Do I need a separate e-signature tool like DocuSign?", a: "No. E-signatures are built directly into SignToShip's contracts and proposals. There is no need to export documents, pay for a separate tool, or ask clients to create accounts on third-party platforms." },
   { q: "What is the 'Accept without signing' option?", a: "Some agreements do not require a formal signature. The 'Accept without signing' option lets clients accept terms with a single click, while still recording their consent with timestamp and IP address for your records." },
   { q: "Is there a limit on the number of signatures?", a: "On the Pro plan, you get unlimited e-signatures. The Free plan includes e-signatures with your 2 monthly contracts. There is no per-signature fee on any plan." },
 ];
@@ -109,7 +109,7 @@ export default function ESignaturesPage() {
         subtitle="Get contracts and proposals signed. eIDAS and ESIGN Act compliant. Type or draw. Works on any device. No separate tool needed."
         primaryCTA={{ text: "Start Signing for Free", href: "/sign-up" }}
         secondaryCTA={{ text: "See How It Works", href: "#sign-flow" }}
-        footnote="Included with every DealPilot plan -- no per-signature fees"
+        footnote="Included with every SignToShip plan -- no per-signature fees"
       />
 
       {/* ── Legal Compliance ─────────────────────────────── */}
@@ -120,7 +120,7 @@ export default function ESignaturesPage() {
               Legally Compliant Worldwide
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 580, margin: "0 auto" }}>
-              DealPilot e-signatures comply with the two major e-signature laws that cover most of the world.
+              SignToShip e-signatures comply with the two major e-signature laws that cover most of the world.
             </p>
           </div>
           <Row gutter={[24, 24]}>
@@ -137,7 +137,7 @@ export default function ESignaturesPage() {
                   </div>
                 </Space>
                 <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.7, margin: "0 0 18px" }}>
-                  The EU Electronic Identification, Authentication and Trust Services regulation establishes a legal framework for electronic signatures across all 27 EU member states. DealPilot e-signatures qualify as Advanced Electronic Signatures (AdES).
+                  The EU Electronic Identification, Authentication and Trust Services regulation establishes a legal framework for electronic signatures across all 27 EU member states. SignToShip e-signatures qualify as Advanced Electronic Signatures (AdES).
                 </p>
                 <Space direction="vertical" size={8}>
                   {["Valid across all 27 EU member states", "Qualified for most B2B contracts", "Admissible as evidence in EU courts", "Meets AdES requirements"].map(pt => (
@@ -162,7 +162,7 @@ export default function ESignaturesPage() {
                   </div>
                 </Space>
                 <p style={{ fontSize: 14, color: "#475569", lineHeight: 1.7, margin: "0 0 18px" }}>
-                  The Electronic Signatures in Global and National Commerce Act (2000) gives electronic signatures the same legal standing as handwritten signatures in the United States. DealPilot signatures meet all ESIGN Act requirements.
+                  The Electronic Signatures in Global and National Commerce Act (2000) gives electronic signatures the same legal standing as handwritten signatures in the United States. SignToShip signatures meet all ESIGN Act requirements.
                 </p>
                 <Space direction="vertical" size={8}>
                   {["Same legal weight as wet-ink signatures", "Valid in all 50 US states", "Enforceable in federal and state courts", "Satisfies UETA requirements"].map(pt => (
@@ -272,14 +272,14 @@ export default function ESignaturesPage() {
               Simpler. Cheaper. Built-In.
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 560, margin: "0 auto" }}>
-              Stop paying for a separate e-signature tool. DealPilot includes it with every contract and proposal.
+              Stop paying for a separate e-signature tool. SignToShip includes it with every contract and proposal.
             </p>
           </div>
           <Card style={{ borderRadius: 20, border: "1px solid #e2e8f0", overflow: "hidden" }} styles={{ body: { padding: 0 } }}>
             {/* Table header */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", borderBottom: "2px solid #e2e8f0" }}>
               <div style={{ padding: "16px 20px", fontWeight: 700, fontSize: 14 }}>Feature</div>
-              <div style={{ padding: "16px 20px", fontWeight: 700, fontSize: 14, background: "#eff6ff", color: "#0369a1", textAlign: "center" }}>DealPilot</div>
+              <div style={{ padding: "16px 20px", fontWeight: 700, fontSize: 14, background: "#eff6ff", color: "#0369a1", textAlign: "center" }}>SignToShip</div>
               <div style={{ padding: "16px 20px", fontWeight: 600, fontSize: 14, color: "#64748b", textAlign: "center" }}>DocuSign</div>
               <div style={{ padding: "16px 20px", fontWeight: 600, fontSize: 14, color: "#64748b", textAlign: "center" }}>HelloSign</div>
             </div>
@@ -305,7 +305,7 @@ export default function ESignaturesPage() {
       {/* ── FAQ ──────────────────────────────────────────── */}
       <FAQSection
         title="E-Signature FAQs"
-        subtitle="Everything you need to know about signing with DealPilot."
+        subtitle="Everything you need to know about signing with SignToShip."
         faqs={FAQS}
       />
 

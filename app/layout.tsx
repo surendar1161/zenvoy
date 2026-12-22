@@ -14,8 +14,8 @@ const fontDisplay = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-di
 const fontBody = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://dealpilot.co.in";
-const APP_NAME = "DealPilot";
-const TAGLINE = "Your AI Co-Pilot for Closing Client Deals";
+const APP_NAME = "SignToShip";
+const TAGLINE = "Run Client Work from Signed to Shipped";
 const DESCRIPTION =
   "Generate professional freelance proposals with AI. Includes e-signatures, Stripe payment links, client portals, AI contracts, milestone billing, and analytics. Free to start.";
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "e-signature for freelancers", "proposal with payment link", "Stripe proposal tool",
     "better proposals alternative", "proposify alternative", "freelance CRM",
     "AI contract writer", "freelance project management", "white label proposals",
-    "dealpilot", "dealpilot ai", "freelance deal closing software",
+    "signtoship", "sign to ship", "dealpilot", "freelance deal closing software",
   ],
   authors: [{ name: APP_NAME, url: APP_URL }],
   creator: APP_NAME,

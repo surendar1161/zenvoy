@@ -47,7 +47,7 @@ const COMPARISON_FEATURES = [
   {
     name: "AI proposal generation",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -60,7 +60,7 @@ const COMPARISON_FEATURES = [
   {
     name: "AI contract generation",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -73,7 +73,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Free plan with proposals",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -86,7 +86,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Digital e-signatures",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: true,
       PandaDoc: true,
       "Better Proposals": true,
@@ -99,7 +99,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Built-in invoicing",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -112,7 +112,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Branded client portal",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -125,7 +125,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Stripe payment links",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -138,7 +138,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Proposal analytics",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: true,
       PandaDoc: true,
       "Better Proposals": true,
@@ -151,7 +151,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Milestone billing",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -164,7 +164,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Available worldwide",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: true,
       PandaDoc: true,
       "Better Proposals": true,
@@ -177,7 +177,7 @@ const COMPARISON_FEATURES = [
   {
     name: "No per-user pricing",
     values: {
-      DealPilot: true,
+      SignToShip: true,
       Proposify: false,
       PandaDoc: false,
       "Better Proposals": false,
@@ -190,7 +190,7 @@ const COMPARISON_FEATURES = [
   {
     name: "Starting price",
     values: {
-      DealPilot: "$0 (Free)",
+      SignToShip: "$0 (Free)",
       Proposify: "$19/user/mo",
       PandaDoc: "$35/user/mo",
       "Better Proposals": "$19/user/mo",
@@ -206,7 +206,7 @@ const CATEGORY_WINNERS = [
   {
     icon: <RobotOutlined style={{ fontSize: 28, color: "#0ea5e9" }} />,
     category: "Best for AI",
-    winner: "DealPilot",
+    winner: "SignToShip",
     reason: "The only tool that generates complete proposals and contracts from scratch using AI. No other platform comes close on AI capability.",
     bg: "#f0f9ff",
     border: "#bae6fd",
@@ -214,7 +214,7 @@ const CATEGORY_WINNERS = [
   {
     icon: <DollarOutlined style={{ fontSize: 28, color: "#10b981" }} />,
     category: "Best Free Plan",
-    winner: "DealPilot",
+    winner: "SignToShip",
     reason: "5 proposals/month, 2 contracts, all 15 contract types, 19+ templates, and Stripe payment links — all free. No other tool offers proposals on a free plan.",
     bg: "#f0fdf4",
     border: "#bbf7d0",
@@ -222,15 +222,15 @@ const CATEGORY_WINNERS = [
   {
     icon: <AppstoreOutlined style={{ fontSize: 28, color: "#7c3aed" }} />,
     category: "Best All-in-One",
-    winner: "DealPilot / HoneyBook (tie)",
-    reason: "Both combine proposals, contracts, invoicing, and client communication. DealPilot wins on AI and pricing; HoneyBook wins on scheduling and workflows.",
+    winner: "SignToShip / HoneyBook (tie)",
+    reason: "Both combine proposals, contracts, invoicing, and client communication. SignToShip wins on AI and pricing; HoneyBook wins on scheduling and workflows.",
     bg: "#f5f3ff",
     border: "#ddd6fe",
   },
   {
     icon: <CrownOutlined style={{ fontSize: 28, color: "#f59e0b" }} />,
     category: "Best Value",
-    winner: "DealPilot",
+    winner: "SignToShip",
     reason: "Free plan with real features + Pro at $12/mo for unlimited everything. No per-user pricing. Best cost-to-feature ratio for freelancers by a wide margin.",
     bg: "#fffbeb",
     border: "#fde68a",
@@ -367,12 +367,12 @@ export default function ProposalSoftwareComparisonPage() {
               marginBottom: 40,
             }}
           >
-            DealPilot, Proposify, PandaDoc, Better Proposals, HoneyBook,
+            SignToShip, Proposify, PandaDoc, Better Proposals, HoneyBook,
             Bonsai, Qwilr, and Dubsado — side by side.
           </p>
           <ComparisonTable
             competitors={[
-              { name: "DealPilot", highlight: true },
+              { name: "SignToShip", highlight: true },
               { name: "Proposify" },
               { name: "PandaDoc" },
               { name: "Better Proposals" },
@@ -477,7 +477,7 @@ export default function ProposalSoftwareComparisonPage() {
         </div>
       </section>
 
-      {/* 5 — Our pick: DealPilot */}
+      {/* 5 — Our pick: SignToShip */}
       <section
         aria-label="Our recommendation"
         style={{
@@ -516,7 +516,7 @@ export default function ProposalSoftwareComparisonPage() {
               lineHeight: 1.15,
             }}
           >
-            Our recommendation: DealPilot
+            Our recommendation: SignToShip
           </h2>
           <p
             style={{
@@ -527,7 +527,7 @@ export default function ProposalSoftwareComparisonPage() {
               margin: "0 auto 20px",
             }}
           >
-            DealPilot is the only proposal tool that combines genuine AI
+            SignToShip is the only proposal tool that combines genuine AI
             generation, built-in invoicing, e-signatures, contracts, and a
             branded client portal — with a free plan that actually lets you
             work. For freelancers who want to send better proposals faster
@@ -558,7 +558,7 @@ export default function ProposalSoftwareComparisonPage() {
       <CTASection
         title="Start with the best proposal tool of 2026"
         subtitle="Use AI to draft proposals and win more clients. Free forever plan."
-        buttonText="Try DealPilot Free"
+        buttonText="Try SignToShip Free"
         buttonHref="/sign-up"
         footnote="Free forever plan · No credit card · Instant access"
       />

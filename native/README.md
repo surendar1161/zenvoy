@@ -1,4 +1,4 @@
-# DealPilot Android & iOS
+# SignToShip Android & iOS
 
 These apps are thin shells around the live site at [https://www.dealpilot.co.in](https://www.dealpilot.co.in). They do **not** rebuild Next.js and they are **not** part of the Vercel deploy (`npm run build` at the repo root is unchanged).
 

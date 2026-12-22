@@ -59,7 +59,7 @@ export default function ContractsPage() {
       <LandingHero
         tag="AI Contract Generator"
         title={<>AI Contract Generator<br />for Freelancers</>}
-        subtitle="Generate legally sound contracts. 15 contract types. 249 countries. Auto-applied compliance. Edit like Google Docs. Get it signed -- all inside DealPilot."
+        subtitle="Generate legally sound contracts. 15 contract types. 249 countries. Auto-applied compliance. Edit like Google Docs. Get it signed -- all inside SignToShip."
         primaryCTA={{ text: "Create Your First Contract", href: "/sign-up" }}
         secondaryCTA={{ text: "See All Contract Types", href: "#contract-types" }}
         footnote="Free plan includes 2 contracts/month -- no credit card required"
@@ -108,7 +108,7 @@ export default function ContractsPage() {
               Contracts That Know the Law
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 560, margin: "0 auto" }}>
-              Select any country or US state. DealPilot applies the correct legal framework, governing law clauses, and compliance requirements automatically.
+              Select any country or US state. SignToShip applies the correct legal framework, governing law clauses, and compliance requirements automatically.
             </p>
           </div>
           {/* Mockup UI */}
@@ -166,7 +166,7 @@ export default function ContractsPage() {
               Built-In Legal Compliance
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 560, margin: "0 auto" }}>
-              DealPilot automatically applies the right legal frameworks so your contracts are enforceable and compliant.
+              SignToShip automatically applies the right legal frameworks so your contracts are enforceable and compliant.
             </p>
           </div>
           <Row gutter={[20, 20]}>
@@ -269,7 +269,7 @@ export default function ContractsPage() {
                 Generate. Edit. Sign. All in One Place.
               </h2>
               <p style={{ fontSize: 16, color: "#475569", lineHeight: 1.7, margin: "0 0 24px" }}>
-                No need to export to DocuSign or HelloSign. DealPilot includes legally binding e-signatures right inside the contract editor. Send for signature with one click.
+                No need to export to DocuSign or HelloSign. SignToShip includes legally binding e-signatures right inside the contract editor. Send for signature with one click.
               </p>
               <Space direction="vertical" size={12}>
                 {[

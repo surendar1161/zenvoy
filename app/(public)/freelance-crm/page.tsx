@@ -324,13 +324,13 @@ export default function FreelanceCRMPage() {
             Stop Juggling 5 Different Tools
           </h2>
           <p style={{ color: "#64748b", fontSize: 17, maxWidth: 600, margin: "0 auto 40px", lineHeight: 1.7 }}>
-            Most freelancers cobble together a CRM, a proposal tool, a contract tool, an invoicing tool, and an e-signature service. DealPilot replaces all five.
+            Most freelancers cobble together a CRM, a proposal tool, a contract tool, an invoicing tool, and an e-signature service. SignToShip replaces all five.
           </p>
           <Card style={{ borderRadius: 24, border: "2px solid #e2e8f0", textAlign: "left" }} styles={{ body: { padding: "32px 36px" } }}>
             <Row gutter={[40, 24]}>
               {/* Before */}
               <Col xs={24} md={12}>
-                <Text style={{ fontSize: 13, fontWeight: 700, color: "#ef4444", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 16 }}>Before DealPilot</Text>
+                <Text style={{ fontSize: 13, fontWeight: 700, color: "#ef4444", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 16 }}>Before SignToShip</Text>
                 <Space direction="vertical" size={10}>
                   {[
                     { tool: "HubSpot / Notion", purpose: "CRM", cost: "$0-50/mo" },
@@ -355,7 +355,7 @@ export default function FreelanceCRMPage() {
               </Col>
               {/* After */}
               <Col xs={24} md={12}>
-                <Text style={{ fontSize: 13, fontWeight: 700, color: "#10b981", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 16 }}>With DealPilot</Text>
+                <Text style={{ fontSize: 13, fontWeight: 700, color: "#10b981", letterSpacing: "0.1em", textTransform: "uppercase", display: "block", marginBottom: 16 }}>With SignToShip</Text>
                 <Space direction="vertical" size={10}>
                   {[
                     "Freelance CRM with pipeline",

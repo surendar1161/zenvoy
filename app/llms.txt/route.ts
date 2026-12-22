@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://dealpilot.co.in";
 
 export async function GET() {
-  const body = `# DealPilot
+  const body = `# SignToShip
 
 > AI proposal and contract software for freelancers. Generate proposals with AI, collect e-signatures, send Stripe payment links, and manage clients in one place.
 

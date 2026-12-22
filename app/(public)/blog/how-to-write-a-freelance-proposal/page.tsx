@@ -235,7 +235,7 @@ export default function HowToWriteAFreelanceProposal() {
         services list.
       </p>
       <p style={pStyle}>
-        Tools like DealPilot can help here — they generate a personalized first draft based on the specific
+        Tools like SignToShip can help here — they generate a personalized first draft based on the specific
         project details you provide, so you start with something tailored rather than something generic. But
         even an AI-generated draft should be reviewed and refined with your voice and expertise.
       </p>
@@ -292,7 +292,7 @@ export default function HowToWriteAFreelanceProposal() {
       </ul>
       <p style={pStyle}>
         The key principle: every page needs to earn its place. If a section doesn&apos;t help the client make a
-        decision, it&apos;s just noise. DealPilot&apos;s AI-generated proposals typically hit the 3-5 page sweet
+        decision, it&apos;s just noise. SignToShip&apos;s AI-generated proposals typically hit the 3-5 page sweet
         spot because the algorithm focuses on what clients actually need to see — not padding.
       </p>
 
@@ -356,7 +356,7 @@ export default function HowToWriteAFreelanceProposal() {
           {" "}The best proposal you ever write is the one you improve after every send. Track which proposals
           win and which don&apos;t. Look for patterns. Ask clients who chose you what stood out. Ask clients
           who didn&apos;t choose you what was missing. Every proposal is a data point — use them. And if you
-          want a head start, DealPilot can generate a polished first draft, giving you
+          want a head start, SignToShip can generate a polished first draft, giving you
           a strong foundation to customize with your expertise.
         </span>
       </Card>

@@ -49,7 +49,7 @@ export default function BlogArticle({
           <div className="mt-6 flex flex-wrap gap-4 text-[13px] text-ink-400">
             <span className="inline-flex items-center gap-1.5"><CalendarOutlined /> {date}</span>
             <span className="inline-flex items-center gap-1.5"><ClockCircleOutlined /> {readTime}</span>
-            <span>By DealPilot</span>
+            <span>By SignToShip</span>
           </div>
         </div>
       </section>
@@ -68,7 +68,7 @@ export default function BlogArticle({
           <div className="relative">
             <h2 className="text-[28px] font-extrabold leading-tight sm:text-[34px]">Skip the writing. Generate with AI.</h2>
             <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-ink-300">
-              DealPilot writes a personalised proposal. Try it free — no credit card required.
+              SignToShip writes a personalised proposal. Try it free — no credit card required.
             </p>
             <div className="mt-7">
               <ButtonLink href={`/sign-up?source=${source}`} variant="light" size="lg" className="font-bold">

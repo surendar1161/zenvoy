@@ -85,7 +85,7 @@ export default function WebDevelopersPage() {
             as you ship <span style={{ color: "#7dd3fc" }}>code</span>
           </>
         }
-        subtitle="Stop copying project scope docs into Google Docs. DealPilot generates technical proposals with sprint milestones, tech stack breakdowns, and milestone billing."
+        subtitle="Stop copying project scope docs into Google Docs. SignToShip generates technical proposals with sprint milestones, tech stack breakdowns, and milestone billing."
         primaryCTA={{ text: "Build Your First Proposal", href: "/sign-up" }}
         secondaryCTA={{ text: "See a Sample Proposal", href: "/templates" }}
         footnote="Free forever plan · No credit card required"
@@ -259,7 +259,7 @@ export default function WebDevelopersPage() {
       {/* 7 · FAQ */}
       <FAQSection
         title="Web developer proposal FAQs"
-        subtitle="Common questions about using DealPilot for web development proposals."
+        subtitle="Common questions about using SignToShip for web development proposals."
         faqs={[
           {
             q: "Can I include technical specs like tech stack and architecture diagrams?",

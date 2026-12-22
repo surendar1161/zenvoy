@@ -1,4 +1,4 @@
-/** The DealPilot logo mark (paper plane on the brand gradient), for ImageResponse images. */
+/** The SignToShip logo mark (paper plane on the brand gradient), for ImageResponse images. */
 export function BrandMark({ size }: { size: number }) {
   const glyph = Math.round(size * 0.56);
   return (

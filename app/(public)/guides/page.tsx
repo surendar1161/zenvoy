@@ -12,7 +12,7 @@ export default function GuidesIndexPage() {
         <div className="dp-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden />
         <div className="relative mx-auto max-w-3xl">
           <h1 className="text-[clamp(34px,5vw,52px)] font-extrabold leading-[1.1] tracking-tight text-ink">
-            How DealPilot works
+            How SignToShip works
           </h1>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-500">
             Step-by-step help guides: generate, edit, send, and sign proposals, then set up contracts, payment links, invoices, and the client portal. For writing craft and pricing psychology, use the blog.

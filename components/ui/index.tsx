@@ -1,5 +1,5 @@
 /**
- * DealPilot UI Component Library
+ * SignToShip UI Component Library
  * 
  * Reusable, standardized components using design tokens
  * 
