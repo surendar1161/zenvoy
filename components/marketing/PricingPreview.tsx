@@ -3,25 +3,23 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
-import { getPlan } from "@/lib/plans";
+import type { Plan } from "@/lib/plans";
+import { useRegionalPricing } from "@/lib/use-regional-pricing";
 
 const PLANS = [
   {
     name: "Free",
-    monthlyPrice: getPlan("free").monthlyPrice, yearlyPrice: getPlan("free").yearlyPrice,
     features: ["5 proposals/month", "2 contracts/month", "All 15 contract types", "19+ templates", "Brand kit", "Stripe payment links"],
     missing: ["E-signatures", "Analytics", "Client portals"],
   },
   {
     name: "Pro",
-    monthlyPrice: getPlan("pro").monthlyPrice, yearlyPrice: getPlan("pro").yearlyPrice,
     popular: true,
     features: ["Unlimited proposals & contracts", "Digital e-signatures", "Proposal analytics", "Client portals", "Content library", "White-label branding", "Priority support"],
     missing: [],
   },
   {
     name: "Business",
-    monthlyPrice: getPlan("business").monthlyPrice, yearlyPrice: getPlan("business").yearlyPrice,
     features: ["Everything in Pro", "5 team members", "API access", "Custom domain", "Dedicated onboarding"],
     missing: [],
   },
@@ -29,6 +27,7 @@ const PLANS = [
 
 export default function PricingPreview() {
   const [yearly, setYearly] = useState(true);
+  const rp = useRegionalPricing();
 
   return (
     <section aria-label="Pricing" className="px-5 py-16 sm:px-6 sm:py-24">
@@ -49,14 +48,15 @@ export default function PricingPreview() {
         </div>
         <div className="mt-12 grid grid-cols-1 items-stretch gap-5 lg:grid-cols-3">
           {PLANS.map(plan => {
-            const price = yearly ? plan.yearlyPrice : plan.monthlyPrice;
+            const pr = rp.price(plan.name.toLowerCase() as Plan);
+            const price = yearly ? pr.yearly : pr.monthly;
             const pop = !!plan.popular;
             return (
               <div key={plan.name} className={`flex h-full flex-col rounded-[28px] p-7 sm:p-8 ${pop ? "bg-gradient-to-b from-ink to-ink-800 text-white shadow-float ring-1 ring-brand-400/40 lg:-my-3" : "border border-line bg-white shadow-soft"}`}>
                 {pop && <span className="mb-4 w-fit rounded-full bg-gradient-to-r from-brand-500 to-violet-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">Most popular</span>}
                 <div className="font-display text-[20px] font-bold">{plan.name}</div>
                 <div className="mt-4 flex items-end gap-1">
-                  <span className="font-display text-[52px] font-extrabold leading-none tabular-nums">${price}</span>
+                  <span className="font-display text-[52px] font-extrabold leading-none tabular-nums">{rp.money(price)}</span>
                   <span className={`pb-2 text-[14px] ${pop ? "text-ink-300" : "text-ink-400"}`}>/mo</span>
                 </div>
                 <Link href={`/sign-up?plan=${plan.name.toLowerCase()}&period=${yearly ? "yearly" : "monthly"}`}

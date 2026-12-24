@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createChargebeeCheckoutSession, resolveChargebeePlanId } from "@/lib/chargebee";
+import { effectiveRegion, resolveRegionalPlanId } from "@/lib/regional-pricing";
 import type { Plan, BillingPeriod } from "@/lib/plans";
 
 const SITE    = process.env.CHARGEBEE_SITE    ?? "";
@@ -12,8 +13,22 @@ export async function POST(req: NextRequest) {
   }
 
   const { plan, billingPeriod }: { plan: Plan; billingPeriod: BillingPeriod } = await req.json();
-  const planId = resolveChargebeePlanId(`${plan}_${billingPeriod}`);
-  if (!planId) return NextResponse.json({ error: "Invalid plan or billing period" }, { status: 400 });
+  // The region comes from the request's own country header, never from the client, so a
+  // visitor cannot choose a cheaper tier. A region without every price point configured
+  // resolves to the USD default (see effectiveRegion), so checkout matches what the pricing page showed.
+  const region = effectiveRegion({
+    country: req.headers.get("x-vercel-ip-country"),
+    env: process.env,
+    nodeEnv: process.env.NODE_ENV,
+  });
+  const planId = region === "default"
+    ? resolveChargebeePlanId(`${plan}_${billingPeriod}`)
+    : resolveRegionalPlanId(plan, billingPeriod, region, process.env);
+  if (!planId) {
+    return region === "default"
+      ? NextResponse.json({ error: "Invalid plan or billing period" }, { status: 400 })
+      : NextResponse.json({ error: `The ${region} price for ${plan} (${billingPeriod}) is not configured in Chargebee.` }, { status: 503 });
+  }
 
   // Try cookie-based session first, then Bearer token fallback
   let user = null;
