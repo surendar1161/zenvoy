@@ -12,7 +12,8 @@ type AnalyticsEvent =
   | "proposal_link_copied"
   | "onboarding_checklist_viewed"
   | "onboarding_step_clicked"
-  | "onboarding_completed";
+  | "onboarding_completed"
+  | "roi_cta_click";
 
 export function trackEvent(event: AnalyticsEvent, properties?: Record<string, string | number | boolean>) {
   try {

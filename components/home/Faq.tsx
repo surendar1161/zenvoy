@@ -6,6 +6,8 @@ import { Reveal } from "@/components/site/motion";
 
 const FAQ = [
   { q: "How does the AI generate proposals?", a: "You answer five questions, or paste a job post. The AI writes a fully tailored first draft, mirroring your client's language and addressing their specific pain points. You can regenerate any section and pick from three alternatives." },
+  { q: "Why not just use Google Docs and DocuSign?", a: "You can, and many people start there. The difference is that SignToShip keeps the proposal, contract, signature and invoice on one client record and one link for your client, and it tells you when they open the proposal, so you know when to follow up instead of guessing." },
+  { q: "Will the AI send anything to my client without me?", a: "No. The AI writes drafts that you edit and send yourself. The only exception is an automation you set up on purpose. Follow-up reminders about quiet proposals go to you, not to your client." },
   { q: "Are the contracts legally binding?", a: "Contracts follow the right legal frameworks for the jurisdiction you choose (UCC, ESIGN, state-specific rules and more). We always recommend a licensed attorney review high-value or complex engagements before signing." },
   { q: "Do my clients need an account?", a: "No. Clients open proposals and portals from a unique link. They can sign, pay, message you and download files with no login and no app." },
   { q: "Can I use my own branding?", a: "Yes. Upload your logo, set your colours and choose your font. Proposals, contracts, portals and cover pages all use your brand, and clients never see SignToShip on Pro and Business." },

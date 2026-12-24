@@ -2,7 +2,9 @@
 
 import { useAnimatedNumber, Reveal } from "@/components/site/motion";
 import { useState } from "react";
-import { ClockCircleOutlined } from "@ant-design/icons";
+import { ClockCircleOutlined, ArrowRightOutlined } from "@ant-design/icons";
+import Link from "next/link";
+import { trackEvent } from "@/lib/analytics";
 
 const WITH_DEALPILOT_MIN = 10; // generation + a quick human review
 
@@ -24,6 +26,10 @@ function Slider({ label, value, min, max, step = 1, format, onChange }: {
       />
     </div>
   );
+}
+
+function fmtMinutes(n: number) {
+  return `${Math.floor(n / 60)}h ${String(n % 60).padStart(2, "0")}m`;
 }
 
 export default function Roi() {
@@ -62,6 +68,30 @@ export default function Roi() {
               <div className="my-7 h-px bg-white/10" />
               <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-emerald-300">Worth roughly</div>
               <div className="mt-1 font-display text-[42px] font-extrabold tabular-nums text-emerald-300">${Math.round(vShown).toLocaleString()}</div>
+
+              {/* How the number is built, so it reads as arithmetic, not a promise. */}
+              <dl className="mt-6 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04] text-[13px]">
+                <div className="flex items-center justify-between px-4 py-2.5">
+                  <dt className="text-ink-300">Proposals a year</dt>
+                  <dd className="font-semibold tabular-nums">{perMonth * 12}</dd>
+                </div>
+                <div className="flex items-center justify-between px-4 py-2.5">
+                  <dt className="text-ink-300">Time per proposal</dt>
+                  <dd className="font-semibold tabular-nums">{fmtMinutes(minutes)} <span className="text-ink-400">→</span> ~{WITH_DEALPILOT_MIN}m</dd>
+                </div>
+                <div className="flex items-center justify-between px-4 py-2.5">
+                  <dt className="text-ink-300">Saved per proposal</dt>
+                  <dd className="font-semibold tabular-nums text-emerald-300">{fmtMinutes(Math.max(0, minutes - WITH_DEALPILOT_MIN))}</dd>
+                </div>
+              </dl>
+
+              <Link
+                href="/sign-up"
+                onClick={() => trackEvent("roi_cta_click", { hours: Math.round(hours) })}
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-[14.5px] font-bold text-ink shadow-soft transition hover:-translate-y-0.5"
+              >
+                Start free and get them back <ArrowRightOutlined className="text-[12px]" />
+              </Link>
               <p className="mt-5 text-[12px] leading-relaxed text-ink-400">Estimate assumes ~{WITH_DEALPILOT_MIN} minutes per proposal with SignToShip (generation plus a quick review). Your results will vary.</p>
             </div>
           </div>
