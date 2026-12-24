@@ -53,7 +53,7 @@ export default function SignInClient() {
   return (
     <AuthShell variant="signin">
       {ctx}
-      <AuthHeading title="Welcome back" sub="Sign in to your DealPilot workspace." />
+      <AuthHeading title="Welcome back" sub="Sign in to your SignToShip workspace." />
 
       <AuthCard>
         {!hasSupabase && (
@@ -87,7 +87,7 @@ export default function SignInClient() {
       </AuthCard>
 
       <p className="mt-6 text-center text-[14px] text-ink-500">
-        New to DealPilot?{" "}
+        New to SignToShip?{" "}
         <Link href="/sign-up" className="font-semibold text-brand-600 hover:text-brand-700">Create a free account</Link>
       </p>
     </AuthShell>

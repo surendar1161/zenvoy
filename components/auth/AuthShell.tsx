@@ -51,7 +51,7 @@ export default function AuthShell({ variant = "signin", children }: { variant?: 
           <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 animate-aurora rounded-full bg-brand-500/40 blur-[110px]" aria-hidden />
           <div className="pointer-events-none absolute -bottom-32 -right-20 h-96 w-96 animate-aurora rounded-full bg-violet-500/40 blur-[110px]" style={{ animationDelay: "-6s" }} aria-hidden />
 
-          <Link href="/" className="relative w-fit" aria-label="DealPilot home"><Logo light /></Link>
+          <Link href="/" className="relative w-fit" aria-label="SignToShip home"><Logo light /></Link>
 
           <div className="relative max-w-md">
             <h1 className="text-[34px] font-extrabold leading-[1.1] xl:text-[40px]">{copy.title}</h1>
@@ -86,7 +86,7 @@ export default function AuthShell({ variant = "signin", children }: { variant?: 
         <main className="relative flex flex-col items-center justify-center px-5 py-10 sm:px-8">
           <div className="dp-grid absolute inset-0 opacity-60 lg:opacity-40" aria-hidden />
           <div className="relative w-full max-w-[440px]">
-            <Link href="/" className="mb-8 block w-fit lg:hidden" aria-label="DealPilot home"><Logo /></Link>
+            <Link href="/" className="mb-8 block w-fit lg:hidden" aria-label="SignToShip home"><Logo /></Link>
             {children}
           </div>
         </main>

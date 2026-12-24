@@ -310,7 +310,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         >
           {/* Logo + collapse toggle */}
           <div className={`flex items-center ${collapsed ? "flex-col gap-2 py-3" : "justify-between gap-2 px-4 pb-3 pt-4"}`}>
-            <Link href="/dashboard" className="flex items-center" aria-label="DealPilot dashboard">
+            <Link href="/dashboard" className="flex items-center" aria-label="SignToShip dashboard">
               {collapsed ? <LogoMark size={34} /> : <Logo />}
             </Link>
             <Button

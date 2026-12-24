@@ -80,7 +80,7 @@ export const PLANS: PlanConfig[] = [
       "Section-level AI regeneration",
       "Good / Better / Best pricing tiers",
       "Milestone payment schedule",
-      "White-label (no DealPilot branding)",
+      "White-label (no SignToShip branding)",
       "Priority support (< 4h response)",
     ],
   },

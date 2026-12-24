@@ -85,11 +85,11 @@ const PLAN_COMPARISON = [
 const FAQS = [
   { q: "Is the free plan really free forever?", a: "Yes. There is no trial period. Your free plan includes 5 AI proposals per month, 2 AI contracts per month, all 19+ templates, a full brand kit, and Stripe payment links. It never expires and we never ask for a credit card to start." },
   { q: "What happens when I hit the free plan limit?", a: "When you use all 5 proposals or 2 contracts in a month, you can wait for the next month (limits reset on the 1st) or upgrade to Pro for $12/month for unlimited usage. Your existing proposals and contracts remain accessible." },
-  { q: "Do free proposals have a watermark?", a: "No. Free-plan proposals look identical to paid-plan proposals -- fully branded with your logo and colours, no DealPilot watermark or branding. Your clients will never know you're on the free plan." },
+  { q: "Do free proposals have a watermark?", a: "No. Free-plan proposals look identical to paid-plan proposals -- fully branded with your logo and colours, no SignToShip watermark or branding. Your clients will never know you're on the free plan." },
   { q: "Can I download proposals as PDF on the free plan?", a: "Yes. You can send proposals via a branded link or download them as a professionally formatted PDF on every plan, including free." },
   { q: "What's included in the brand kit?", a: "The brand kit lets you upload your logo, set brand colours, add your business name and tagline, and configure your contact information. Once set, every proposal and contract uses your branding automatically." },
   { q: "Do I need to enter payment information?", a: "No. The free plan requires only an email address to start. We never ask for a credit card, and you can use the free plan indefinitely." },
-  { q: "Can I use my own Stripe account?", a: "Yes. Connect your own Stripe account to generate payment links in your proposals. Clients pay you directly -- DealPilot never touches your funds." },
+  { q: "Can I use my own Stripe account?", a: "Yes. Connect your own Stripe account to generate payment links in your proposals. Clients pay you directly -- SignToShip never touches your funds." },
 ];
 
 export default function FreeProposalMakerPage() {
@@ -104,7 +104,7 @@ export default function FreeProposalMakerPage() {
             <span style={{ color: "#bae6fd" }}>Free, Forever</span>
           </>
         }
-        subtitle="DealPilot's free proposal maker gives you AI-powered proposals, 19+ industry templates, a brand kit, and Stripe payment links -- all without ever entering a credit card. No trial. No watermarks. No catch."
+        subtitle="SignToShip's free proposal maker gives you AI-powered proposals, 19+ industry templates, a brand kit, and Stripe payment links -- all without ever entering a credit card. No trial. No watermarks. No catch."
         primaryCTA={{ text: "Sign Up Free", href: "/sign-up" }}
         secondaryCTA={{ text: "See What's Included", href: "#whats-free" }}
         footnote="No credit card -- No watermarks -- No trial period"
@@ -236,7 +236,7 @@ export default function FreeProposalMakerPage() {
                 Templates give you a starting structure, but you still have to write every word yourself. They can't read a job post, match the client's language, or personalise the scope of work. The result? Hours of manual editing and proposals that still sound generic.
               </p>
               <p style={{ fontSize: 16, color: "#475569", lineHeight: 1.75, margin: "0 0 24px" }}>
-                DealPilot's free plan combines templates with AI -- so you get structure and personalised, client-specific content. Paste a job post, and the AI fills every section with language that mirrors what the client asked for.
+                SignToShip's free plan combines templates with AI -- so you get structure and personalised, client-specific content. Paste a job post, and the AI fills every section with language that mirrors what the client asked for.
               </p>
               <Link href="/sign-up">
                 <Button type="primary" size="large" icon={<ThunderboltFilled />}
@@ -354,7 +354,7 @@ export default function FreeProposalMakerPage() {
       {/* ── 7. FAQ ────────────────────────────────────────────── */}
       <FAQSection
         title="Free Proposal Maker FAQ"
-        subtitle="Common questions about DealPilot's free plan."
+        subtitle="Common questions about SignToShip's free plan."
         faqs={FAQS}
       />
 

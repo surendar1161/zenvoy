@@ -254,7 +254,7 @@ export default function InvoicingPage() {
             {[
               { icon: <CreditCardOutlined style={{ fontSize: 24, color: "#0ea5e9" }} />, title: "Card Payments", desc: "Accept Visa, Mastercard, Amex, and more. Clients pay directly from the invoice.", bg: "#eff6ff", border: "#bfdbfe" },
               { icon: <BankOutlined style={{ fontSize: 24, color: "#7c3aed" }} />, title: "Bank Transfers", desc: "ACH and SEPA direct debit for larger invoices with lower processing fees.", bg: "#f5f3ff", border: "#ddd6fe" },
-              { icon: <SafetyCertificateOutlined style={{ fontSize: 24, color: "#10b981" }} />, title: "PCI Compliant", desc: "Stripe handles all sensitive card data. DealPilot never sees or stores card numbers.", bg: "#f0fdf4", border: "#bbf7d0" },
+              { icon: <SafetyCertificateOutlined style={{ fontSize: 24, color: "#10b981" }} />, title: "PCI Compliant", desc: "Stripe handles all sensitive card data. SignToShip never sees or stores card numbers.", bg: "#f0fdf4", border: "#bbf7d0" },
               { icon: <FundOutlined style={{ fontSize: 24, color: "#f59e0b" }} />, title: "Real-Time Tracking", desc: "See payment status instantly. Get notified when a client pays. Track outstanding balances.", bg: "#fffbeb", border: "#fde68a" },
             ].map(f => (
               <Col key={f.title} xs={24} sm={12} md={6}>

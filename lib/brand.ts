@@ -3,7 +3,7 @@ export interface BrandKit {
   primaryColor: string;         // hex e.g. "#0ea5e9"
   secondaryColor: string;       // hex e.g. "#0369a1"
   fontFamily: string;           // Google Font name
-  companyName: string;          // for white-label — shown instead of "DealPilot"
+  companyName: string;          // for white-label — shown instead of "SignToShip"
 }
 
 export const DEFAULT_BRAND: BrandKit = {

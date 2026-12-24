@@ -42,7 +42,7 @@ export interface ProposalData {
 
 interface Props {
   data: ProposalData;
-  /** Free-plan owners: show a small "Made with DealPilot" link. */
+  /** Free-plan owners: show a small "Made with SignToShip" link. */
   showBadge?: boolean;
 }
 
@@ -293,7 +293,7 @@ export default function BrandedProposalView({ data, showBadge = false }: Props) 
         {showBadge && (
           <p className="mt-4 text-xs">
             <a href={BADGE_HREF} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-600 underline underline-offset-2">
-              Made with DealPilot — create proposals like this free
+              Made with SignToShip — create proposals like this free
             </a>
           </p>
         )}

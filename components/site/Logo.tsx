@@ -18,7 +18,7 @@ export default function Logo({ light = false }: { light?: boolean }) {
     <span className="inline-flex items-center gap-2.5">
       <LogoMark />
       <span className={`font-display text-[19px] font-extrabold tracking-tight ${light ? "text-white" : "text-ink"}`}>
-        Deal<span className={light ? "text-brand-300" : "text-brand-600"}>Pilot</span>
+        SignTo<span className={light ? "text-brand-300" : "text-brand-600"}>Ship</span>
       </span>
     </span>
   );

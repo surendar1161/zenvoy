@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "DealPilot — AI Proposal Software for Freelancers";
+export const alt = "SignToShip — AI Proposal Software for Freelancers";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -22,13 +22,13 @@ export default function OgImage() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 32 }}>
           <div style={{ fontSize: 48 }}>⚡</div>
-          <span style={{ fontSize: 42, fontWeight: 800, color: "#fff" }}>DealPilot</span>
+          <span style={{ fontSize: 42, fontWeight: 800, color: "#fff" }}>SignToShip</span>
         </div>
         <div style={{ fontSize: 56, fontWeight: 900, color: "#fff", lineHeight: 1.15, maxWidth: 900, letterSpacing: "-2px" }}>
-          Your AI Co-Pilot for Closing Client Deals
+          Run client work from signed to shipped
         </div>
         <div style={{ fontSize: 28, color: "rgba(255,255,255,0.85)", marginTop: 24, maxWidth: 800, lineHeight: 1.4 }}>
-          AI proposals · E-signatures · Client portals · Stripe payments
+          Proposals · Contracts · E-signatures · Projects · Invoices
         </div>
       </div>
     ),

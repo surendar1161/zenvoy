@@ -5,7 +5,7 @@ import { SAME_AS } from "@/lib/directory-listings";
 import { PROPOSAL_TOOLS, isIndexableProposalTool } from "@/lib/proposal-catalog";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://dealpilot.co.in";
-const APP_NAME = "DealPilot";
+const APP_NAME = "SignToShip";
 
 /** Page-level openGraph/twitter objects replace the file-based image, so reference it explicitly. */
 export const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${APP_NAME}: AI proposal software for freelancers` };
@@ -26,11 +26,11 @@ export const SEO_PAGES: SeoPage[] = [
   // Core
   { path: "/", title: "AI Proposal Software for Freelancers & Agencies", description: "Turn a client brief into a proposal, contract and payment link with AI. Send for e-signature and get paid. Free plan, no credit card needed.", keywords: ["freelance proposal software", "AI proposal generator"], changeFrequency: "weekly", priority: 1.0 },
   { path: "/pricing", title: "Pricing: Free, Pro $12/mo & Business $29/mo", description: "Start free with 5 proposals a month. Pro is $12/mo ($9/mo billed yearly) and Business is $29/mo for up to 5 team members. No per-user fees.", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/privacy", title: "Privacy Policy", description: "How DealPilot collects, uses and protects your data, including AI processing, payments and e-signature records.", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/delete-account", title: "Delete Your DealPilot Account", description: "How to ask DealPilot to delete your account and data from the website or the Android and iOS apps, what is deleted and what may be kept.", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/terms", title: "Terms of Service", description: "The terms that govern your use of DealPilot, including plans, billing, AI-generated content and e-signatures.", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/sign-up", title: "Sign Up Free", description: "Create your free DealPilot account. Generate AI proposals, contracts, and payment links in minutes. No credit card required.", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/sign-in", title: "Sign In", description: "Sign in to your DealPilot account to manage proposals, contracts, clients, and invoices.", changeFrequency: "monthly", priority: 0.4 },
+  { path: "/privacy", title: "Privacy Policy", description: "How SignToShip collects, uses and protects your data, including AI processing, payments and e-signature records.", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/delete-account", title: "Delete Your SignToShip Account", description: "How to ask SignToShip to delete your account and data from the website or the Android and iOS apps, what is deleted and what may be kept.", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/terms", title: "Terms of Service", description: "The terms that govern your use of SignToShip, including plans, billing, AI-generated content and e-signatures.", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/sign-up", title: "Sign Up Free", description: "Create your free SignToShip account. Generate AI proposals, contracts, and payment links in minutes. No credit card required.", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/sign-in", title: "Sign In", description: "Sign in to your SignToShip account to manage proposals, contracts, clients, and invoices.", changeFrequency: "monthly", priority: 0.4 },
 
   // Product landing pages
   { path: "/ai-proposal-generator", title: "AI Proposal Generator: Job Post to Proposal", description: "Paste a client's job post, pick a tone and get a complete proposal in minutes. Edit it, send it and collect e-signatures. Free to start.", keywords: ["AI proposal generator", "automated proposal writing"], changeFrequency: "monthly", priority: 0.9 },
@@ -38,16 +38,16 @@ export const SEO_PAGES: SeoPage[] = [
   { path: "/proposal-software-for-freelancers", title: "Proposal Software for Freelancers", description: "All-in-one proposal software built for solo freelancers — AI generation, e-signatures, invoicing, and client portals.", changeFrequency: "monthly", priority: 0.9 },
   { path: "/proposal-templates", title: "Freelance Proposal Templates (19+ Industries)", description: "19+ proposal templates for designers, developers, consultants and agencies. Customize any of them with AI and send in minutes.", changeFrequency: "monthly", priority: 0.8 },
   { path: "/freelance-crm", title: "Freelance CRM — Clients, Proposals & Invoices", description: "Lightweight CRM for freelancers. Track clients, proposals, contracts, invoices, and project pipeline in one place.", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/compare/proposal-software", title: "Best Proposal Software Compared (2026)", description: "Compare DealPilot vs Proposify, PandaDoc, HoneyBook, Bonsai, Better Proposals, Qwilr, and Dubsado.", keywords: ["proposal software comparison", "best proposal software"], changeFrequency: "monthly", priority: 0.9 },
+  { path: "/compare/proposal-software", title: "Best Proposal Software Compared (2026)", description: "Compare SignToShip vs Proposify, PandaDoc, HoneyBook, Bonsai, Better Proposals, Qwilr, and Dubsado.", keywords: ["proposal software comparison", "best proposal software"], changeFrequency: "monthly", priority: 0.9 },
   { path: "/ai-generators", title: "AI Proposal Generators for Freelancers", description: "Free AI proposal generators for freelance, design, web, consulting, copywriting, marketing, and video work. Paste a brief, send tonight.", keywords: ["AI proposal generator", "freelance proposal generator"], changeFrequency: "weekly", priority: 0.9 },
-  { path: "/guides", title: "DealPilot Help Guides — Proposals, Contracts, Payments", description: "Step-by-step help: generate, edit, send, and sign proposals; set up your brand kit, contracts, payment links, invoices, and client portal.", changeFrequency: "monthly", priority: 0.75 },
+  { path: "/guides", title: "SignToShip Help Guides — Proposals, Contracts, Payments", description: "Step-by-step help: generate, edit, send, and sign proposals; set up your brand kit, contracts, payment links, invoices, and client portal.", changeFrequency: "monthly", priority: 0.75 },
 
   // Competitor alternatives
-  { path: "/alternative/proposify", title: "Proposify Alternative for Freelancers ($12/mo)", description: "DealPilot vs Proposify — AI-generated proposals, unlimited sends, and $12/mo instead of $49/user/mo.", keywords: ["proposify alternative"], changeFrequency: "monthly", priority: 0.85 },
-  { path: "/alternative/pandadoc", title: "PandaDoc Alternative for Freelancers", description: "DealPilot vs PandaDoc — built for freelancers, not enterprise sales teams. AI proposals from $12/mo.", keywords: ["pandadoc alternative"], changeFrequency: "monthly", priority: 0.85 },
-  { path: "/alternative/honeybook", title: "HoneyBook Alternative with AI Proposals", description: "DealPilot vs HoneyBook — AI-first proposals, contracts, and client portals for freelancers.", keywords: ["honeybook alternative"], changeFrequency: "monthly", priority: 0.85 },
-  { path: "/alternative/rocketlane", title: "Rocketlane Alternative for Small Teams", description: "Rocketlane is a professional-services platform priced per user. DealPilot is a self-serve option for freelancers and agencies of up to five people. How they differ and who should pick which.", keywords: ["rocketlane alternative", "rocketlane alternative for small agencies"], changeFrequency: "monthly", priority: 0.8 },
-  { path: "/alternative/bonsai", title: "Bonsai Alternative for Freelancers", description: "DealPilot vs Bonsai vs HoneyBook — AI proposal generation, e-signatures, and flat-rate pricing.", keywords: ["bonsai alternative"], changeFrequency: "monthly", priority: 0.85 },
+  { path: "/alternative/proposify", title: "Proposify Alternative for Freelancers ($12/mo)", description: "SignToShip vs Proposify — AI-generated proposals, unlimited sends, and $12/mo instead of $49/user/mo.", keywords: ["proposify alternative"], changeFrequency: "monthly", priority: 0.85 },
+  { path: "/alternative/pandadoc", title: "PandaDoc Alternative for Freelancers", description: "SignToShip vs PandaDoc — built for freelancers, not enterprise sales teams. AI proposals from $12/mo.", keywords: ["pandadoc alternative"], changeFrequency: "monthly", priority: 0.85 },
+  { path: "/alternative/honeybook", title: "HoneyBook Alternative with AI Proposals", description: "SignToShip vs HoneyBook — AI-first proposals, contracts, and client portals for freelancers.", keywords: ["honeybook alternative"], changeFrequency: "monthly", priority: 0.85 },
+  { path: "/alternative/rocketlane", title: "Rocketlane Alternative for Small Teams", description: "Rocketlane is a professional-services platform priced per user. SignToShip is a self-serve option for freelancers and agencies of up to five people. How they differ and who should pick which.", keywords: ["rocketlane alternative", "rocketlane alternative for small agencies"], changeFrequency: "monthly", priority: 0.8 },
+  { path: "/alternative/bonsai", title: "Bonsai Alternative for Freelancers", description: "SignToShip vs Bonsai vs HoneyBook — AI proposal generation, e-signatures, and flat-rate pricing.", keywords: ["bonsai alternative"], changeFrequency: "monthly", priority: 0.85 },
 
   // Features
   { path: "/features/e-signatures", title: "E-Signatures for Proposals & Contracts", description: "Built-in digital e-signatures for proposals and contracts. No DocuSign needed. Type or draw signatures.", changeFrequency: "monthly", priority: 0.75 },
@@ -70,10 +70,10 @@ export const SEO_PAGES: SeoPage[] = [
   { path: "/blog/how-to-price-freelance-projects", title: "How to Price Freelance Projects", description: "Hourly vs project-based vs value pricing. How to present rates clients respect.", changeFrequency: "monthly", priority: 0.75 },
   { path: "/blog/how-to-follow-up-on-a-proposal", title: "How to Follow Up on a Proposal", description: "Timing, templates, and strategy for following up without being annoying.", changeFrequency: "monthly", priority: 0.75 },
   { path: "/blog/freelance-proposal-examples", title: "7 Freelance Proposal Examples", description: "Real proposal breakdowns for web dev, design, copywriting, and consulting — with annotations.", changeFrequency: "monthly", priority: 0.75 },
-  { path: "/blog/best-ai-proposal-writers", title: "13 Best AI Proposal Writers in 2026 (Compared)", description: "13 AI proposal writers compared, from ChatGPT and Claude to Proposify, PandaDoc, HoneyBook and DealPilot, with who each one suits best.", keywords: ["best AI proposal writer", "AI proposal generator comparison"], changeFrequency: "monthly", priority: 0.9 },
+  { path: "/blog/best-ai-proposal-writers", title: "13 Best AI Proposal Writers in 2026 (Compared)", description: "13 AI proposal writers compared, from ChatGPT and Claude to Proposify, PandaDoc, HoneyBook and SignToShip, with who each one suits best.", keywords: ["best AI proposal writer", "AI proposal generator comparison"], changeFrequency: "monthly", priority: 0.9 },
   { path: "/blog/best-ai-proposal-generators", title: "11 Best AI Proposal Generators in 2026", description: "11 AI proposal generators by niche, including freelance, graphic design, web design, copywriting and UI/UX. Each one opens its own generator.", keywords: ["best AI proposal generator", "freelance proposal generator"], changeFrequency: "monthly", priority: 0.9 },
-  { path: "/generate/library", title: "Generate a Proposal", description: "Public DealPilot generators for the document you need to send. Proposal, quote, estimate, and retainer tools.", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/generate/proposal", title: "Proposal Generators", description: "Browse every DealPilot proposal generator by niche. Paste a brief and send a scoped proposal, quote, estimate, or retainer.", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/generate/library", title: "Generate a Proposal", description: "Public SignToShip generators for the document you need to send. Proposal, quote, estimate, and retainer tools.", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/generate/proposal", title: "Proposal Generators", description: "Browse every SignToShip proposal generator by niche. Paste a brief and send a scoped proposal, quote, estimate, or retainer.", changeFrequency: "weekly", priority: 0.9 },
   ...GENERATORS.map((generator) => ({
     path: `/ai-generators/${generator.slug}`,
     title: generator.seoTitle,

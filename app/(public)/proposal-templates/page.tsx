@@ -86,25 +86,25 @@ const TEMPLATE_SECTIONS = [
   },
 ];
 
-/* ── Comparison: Templates-only vs DealPilot ──────────────────── */
+/* ── Comparison: Templates-only vs SignToShip ──────────────────── */
 const COMPARISON_COMPETITORS = [
-  { name: "DealPilot", highlight: true },
+  { name: "SignToShip", highlight: true },
   { name: "Static Templates" },
 ];
 
 const COMPARISON_FEATURES = [
-  { name: "Template availability", values: { DealPilot: "19+ templates", "Static Templates": "Varies" } },
-  { name: "Content generation", values: { DealPilot: "AI writes every section", "Static Templates": "You write everything" } },
-  { name: "Client personalisation", values: { DealPilot: "AI mirrors client language", "Static Templates": "Manual find-and-replace" } },
-  { name: "Job post parsing", values: { DealPilot: true, "Static Templates": false } },
-  { name: "Tone control", values: { DealPilot: "3 tone styles", "Static Templates": false } },
-  { name: "Section regeneration", values: { DealPilot: "3 AI alternatives", "Static Templates": false } },
-  { name: "Pricing tiers", values: { DealPilot: "Good/Better/Best auto-formatted", "Static Templates": "Manual tables" } },
-  { name: "E-signatures", values: { DealPilot: true, "Static Templates": false } },
-  { name: "Proposal analytics", values: { DealPilot: "Real-time tracking", "Static Templates": false } },
-  { name: "Client portal", values: { DealPilot: true, "Static Templates": false } },
-  { name: "Payment links", values: { DealPilot: "Stripe auto-generated", "Static Templates": false } },
-  { name: "Brand kit", values: { DealPilot: "Logo, colours, fonts", "Static Templates": "Manual branding" } },
+  { name: "Template availability", values: { SignToShip: "19+ templates", "Static Templates": "Varies" } },
+  { name: "Content generation", values: { SignToShip: "AI writes every section", "Static Templates": "You write everything" } },
+  { name: "Client personalisation", values: { SignToShip: "AI mirrors client language", "Static Templates": "Manual find-and-replace" } },
+  { name: "Job post parsing", values: { SignToShip: true, "Static Templates": false } },
+  { name: "Tone control", values: { SignToShip: "3 tone styles", "Static Templates": false } },
+  { name: "Section regeneration", values: { SignToShip: "3 AI alternatives", "Static Templates": false } },
+  { name: "Pricing tiers", values: { SignToShip: "Good/Better/Best auto-formatted", "Static Templates": "Manual tables" } },
+  { name: "E-signatures", values: { SignToShip: true, "Static Templates": false } },
+  { name: "Proposal analytics", values: { SignToShip: "Real-time tracking", "Static Templates": false } },
+  { name: "Client portal", values: { SignToShip: true, "Static Templates": false } },
+  { name: "Payment links", values: { SignToShip: "Stripe auto-generated", "Static Templates": false } },
+  { name: "Brand kit", values: { SignToShip: "Logo, colours, fonts", "Static Templates": "Manual branding" } },
 ];
 
 /* ── Testimonials ─────────────────────────────────────────────── */
@@ -246,7 +246,7 @@ export default function ProposalTemplatesPage() {
                 A template gives you structure. But you still have to write every word, customise every section, and tailor the proposal to each client manually. That takes 30-60 minutes per proposal.
               </p>
               <p style={{ fontSize: 16, color: "#475569", lineHeight: 1.75, margin: "0 0 16px" }}>
-                DealPilot's AI reads your client's job post, understands the project requirements, and generates personalised content for every section -- using your template as the foundation. The result is a proposal that sounds hand-written, and you can edit every line.
+                SignToShip's AI reads your client's job post, understands the project requirements, and generates personalised content for every section -- using your template as the foundation. The result is a proposal that sounds hand-written, and you can edit every line.
               </p>
               <p style={{ fontSize: 16, color: "#475569", lineHeight: 1.75, margin: "0 0 24px" }}>
                 Don't settle for fill-in-the-blank. Get proposals that are both structured and intelligent.
@@ -263,11 +263,11 @@ export default function ProposalTemplatesPage() {
       </section>
 
       {/* ── 5. Comparison Table ───────────────────────────────── */}
-      <section aria-label="Templates vs DealPilot comparison" style={{ padding: "90px 24px", background: "#f8fafc" }}>
+      <section aria-label="Templates vs SignToShip comparison" style={{ padding: "90px 24px", background: "#f8fafc" }}>
         <div style={{ maxWidth: 800, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 48 }}>
             <h2 style={{ fontSize: 38, fontWeight: 900, margin: "0 0 12px", letterSpacing: "-0.5px" }}>
-              Static Templates vs. DealPilot
+              Static Templates vs. SignToShip
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 560, margin: "0 auto" }}>
               See why combining templates with AI gives you proposals that win more clients.
@@ -280,7 +280,7 @@ export default function ProposalTemplatesPage() {
       {/* ── 6. Social Proof ───────────────────────────────────── */}
       <SocialProof
         title="Freelancers Love These Templates"
-        subtitle="Real feedback from freelancers who upgraded from Google Docs templates to DealPilot."
+        subtitle="Real feedback from freelancers who upgraded from Google Docs templates to SignToShip."
         testimonials={TESTIMONIALS}
       />
 

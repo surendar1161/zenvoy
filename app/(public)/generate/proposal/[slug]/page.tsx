@@ -21,13 +21,13 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
     openGraph: {
       type: "website",
       url: tool.path,
-      title: `${tool.seoTitle} | DealPilot`,
+      title: `${tool.seoTitle} | SignToShip`,
       description: tool.seoDescription,
       images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tool.seoTitle} | DealPilot`,
+      title: `${tool.seoTitle} | SignToShip`,
       description: tool.seoDescription,
       images: [OG_IMAGE.url],
     },

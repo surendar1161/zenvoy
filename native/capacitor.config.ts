@@ -6,7 +6,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
  */
 const config: CapacitorConfig = {
   appId: "in.co.dealpilot.app",
-  appName: "DealPilot",
+  appName: "SignToShip",
   webDir: "www",
   server: {
     url: "https://www.dealpilot.co.in",

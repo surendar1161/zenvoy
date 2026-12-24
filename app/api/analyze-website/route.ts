@@ -11,7 +11,7 @@ async function analyzeWebsite(url: string) {
     const startTime = Date.now();
     const response = await fetch(url, {
       headers: {
-        "User-Agent": "DealPilot-Website-Analyzer/1.0",
+        "User-Agent": "SignToShip-Website-Analyzer/1.0",
       },
       signal: AbortSignal.timeout(10000), // 10 second timeout
     });

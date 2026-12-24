@@ -22,7 +22,7 @@ const STEPS = [
     num: "1",
     icon: <FileTextOutlined style={{ fontSize: 32, color: "#0ea5e9" }} />,
     title: "Paste the Job Post",
-    desc: "Copy-paste a job description from Upwork, LinkedIn, or any platform. DealPilot's AI reads every line, extracts scope, budget signals, timeline, and client language.",
+    desc: "Copy-paste a job description from Upwork, LinkedIn, or any platform. SignToShip's AI reads every line, extracts scope, budget signals, timeline, and client language.",
     color: "#eff6ff",
     border: "#bfdbfe",
   },
@@ -99,18 +99,18 @@ const STATS = [
 
 /* ── Testimonials ─────────────────────────────────────────────── */
 const TESTIMONIALS = [
-  { quote: "I used to spend an hour per proposal. Now I paste the job post and DealPilot writes something better than I ever could in under a minute.", name: "Marcus T.", role: "Freelance Web Developer" },
+  { quote: "I used to spend an hour per proposal. Now I paste the job post and SignToShip writes something better than I ever could in under a minute.", name: "Marcus T.", role: "Freelance Web Developer" },
   { quote: "The tone control is a game-changer. I sound professional for corporate clients and casual for startups -- without rewriting a thing.", name: "Priya S.", role: "UX Design Consultant" },
   { quote: "My close rate went from 18% to 31% in the first month. The AI personalisation makes every proposal feel hand-crafted.", name: "Jordan L.", role: "Marketing Freelancer" },
 ];
 
 /* ── FAQs ─────────────────────────────────────────────────────── */
 const FAQS = [
-  { q: "Which AI model does DealPilot use?", a: "DealPilot uses large language models from leading AI providers to draft proposals. You review and edit every line before anything is sent." },
+  { q: "Which AI model does SignToShip use?", a: "SignToShip uses large language models from leading AI providers to draft proposals. You review and edit every line before anything is sent." },
   { q: "Will the AI-generated proposal sound generic?", a: "No. The AI mirrors the client's own language from the job post you paste, uses your brand kit (colors, logo, tone), and adapts to your chosen tone style. Every proposal reads as uniquely written for that specific opportunity." },
   { q: "Can I edit what the AI writes?", a: "Absolutely. You can edit any text directly, regenerate individual sections with 3 alternative versions, change the tone, and adjust pricing -- all before sending. The AI gives you a strong first draft; you have full control over the final product." },
   { q: "How many proposals can I generate for free?", a: "The free plan includes 5 AI-generated proposals per month, plus access to all 19+ templates, a brand kit, and Stripe payment links. No credit card required to start." },
-  { q: "Does the AI handle different industries?", a: "Yes. DealPilot includes 19+ industry-specific templates covering web development, graphic design, copywriting, video production, consulting, photography, social media management, and more. The AI adapts its language, deliverables, and pricing structure to each industry." },
+  { q: "Does the AI handle different industries?", a: "Yes. SignToShip includes 19+ industry-specific templates covering web development, graphic design, copywriting, video production, consulting, photography, social media management, and more. The AI adapts its language, deliverables, and pricing structure to each industry." },
   { q: "Is my data safe?", a: "Your data is encrypted in transit and at rest using Supabase with row-level security. We never use your proposals or client data to train AI models. Your content remains yours." },
 ];
 
@@ -172,7 +172,7 @@ export default function AIProposalGeneratorPage() {
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 56 }}>
             <h2 style={{ fontSize: 38, fontWeight: 900, margin: "0 0 12px", letterSpacing: "-0.5px" }}>
-              Before DealPilot vs. After DealPilot
+              Before SignToShip vs. After SignToShip
             </h2>
             <p style={{ color: "#64748b", fontSize: 17, maxWidth: 520, margin: "0 auto" }}>
               See how AI proposal generation transforms your freelance workflow.

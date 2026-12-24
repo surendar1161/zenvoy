@@ -11,7 +11,7 @@ const PLANS = [
   { name: "Free", tag: "For trying it out",
     features: ["5 proposals / month", "2 contracts / month", "All 15 contract types", "19+ templates", "Brand kit & Stripe links"] },
   { name: "Pro", tag: "For solo freelancers", popular: true,
-    features: ["Unlimited proposals & contracts", "Digital e-signatures", "Proposal analytics", "Client portals", "White-label, no DealPilot branding", "Priority support"] },
+    features: ["Unlimited proposals & contracts", "Digital e-signatures", "Proposal analytics", "Client portals", "White-label, no SignToShip branding", "Priority support"] },
   { name: "Business", tag: "For small studios",
     features: ["Everything in Pro", "5 team members", "Manager approvals", "Custom domain & API access", "Dedicated onboarding call"] },
 ];

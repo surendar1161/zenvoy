@@ -121,7 +121,7 @@ export default function CopywritersPage() {
             proposals that <span style={{ color: "#7dd3fc" }}>sell your words</span>
           </>
         }
-        subtitle="Stop underselling your writing in a plain email. DealPilot generates copywriting proposals with content deliverables, word count pricing, revision terms, and tone of voice briefs."
+        subtitle="Stop underselling your writing in a plain email. SignToShip generates copywriting proposals with content deliverables, word count pricing, revision terms, and tone of voice briefs."
         primaryCTA={{ text: "Create a Writing Proposal", href: "/sign-up" }}
         secondaryCTA={{ text: "Preview a Template", href: "/templates" }}
         footnote="Free forever plan · No credit card required"

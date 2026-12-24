@@ -4,7 +4,7 @@ import { PROPOSAL_TOOLS } from "@/lib/proposal-catalog";
 
 export const metadata: Metadata = {
   title: "Generate a Proposal",
-  description: "DealPilot proposal generators for freelance, design, web, consulting, marketing, and video work. Pick a tool and paste the brief.",
+  description: "SignToShip proposal generators for freelance, design, web, consulting, marketing, and video work. Pick a tool and paste the brief.",
   alternates: { canonical: "/generate/library" },
 };
 
