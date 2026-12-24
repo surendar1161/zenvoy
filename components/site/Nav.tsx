@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { MenuOutlined, CloseOutlined, ArrowRightOutlined } from "@ant-design/icons";
 import Logo from "./Logo";
 import { ButtonLink } from "./ui";
+import AnnouncementBar from "@/components/home/AnnouncementBar";
 
 const LINKS = [
   { href: "/#product", label: "Product" },
@@ -33,6 +34,8 @@ export default function Nav({ solid = false }: { solid?: boolean }) {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
+      {/* Home page only, and only until the visitor scrolls, so it never covers content. */}
+      {!solid && !scrolled && <AnnouncementBar />}
       <nav
         className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-4 transition-all duration-300 sm:px-5 ${
           glass ? "dp-glass shadow-lift" : "border border-transparent"
