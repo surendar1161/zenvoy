@@ -15,6 +15,9 @@ import { createClient } from "@/lib/supabase/client";
 import { getTrialInfo, trialBadgeText, trialUrgency } from "@/lib/trial";
 import { Page, Card, SectionTitle, Banner, StatusPill, Trend, EmptyState } from "@/components/app/ui";
 import { ButtonLink } from "@/components/site/ui";
+import OnboardingChecklist from "@/components/app/OnboardingChecklist";
+import { getOnboardingState, ONBOARDING_DONE_KEY, type OnboardingState } from "@/lib/onboarding";
+import { trackEvent } from "@/lib/analytics";
 
 interface DashboardData {
   userName: string;
@@ -54,6 +57,9 @@ export default function DashboardPage() {
   const [hasDemoData, setHasDemoData] = useState(false);
   const [deletingDemo, setDeletingDemo] = useState(false);
   const [trialEndsAt, setTrialEndsAt] = useState<string | null>(null);
+  // null = not gated (finished before, or the checklist could not be worked out).
+  const [onboarding, setOnboarding] = useState<OnboardingState | null>(null);
+  const [justFinished, setJustFinished] = useState(false);
   const [msgApi, ctx] = message.useMessage();
 
   useEffect(() => { load(); }, []);
@@ -85,16 +91,20 @@ export default function DashboardPage() {
       userResult,
       { data: props },
       { data: contracts },
-      { data: clients },
+      { data: clients, error: clientsErr },
       { data: notifs },
       { data: profile },
+      { data: projects, error: projectsErr },
+      { data: invoices, error: invoicesErr },
     ] = await Promise.all([
       supabase.auth.getUser(),
       supabase.from("proposals").select("id,client_name,project_type,status,currency,total_budget,view_count,created_at").order("created_at", { ascending: false }),
       supabase.from("contracts").select("id,status,created_at").order("created_at", { ascending: false }),
-      supabase.from("clients").select("id,status").order("created_at", { ascending: false }),
+      supabase.from("clients").select("id,status,created_at").order("created_at", { ascending: false }),
       supabase.from("notifications").select("id,title,message,type,created_at").order("created_at", { ascending: false }).limit(8),
-      supabase.from("profiles").select("has_demo_data, trial_ends_at").eq("id", (await supabase.auth.getUser()).data.user?.id ?? "").maybeSingle(),
+      supabase.from("profiles").select("has_demo_data, trial_ends_at, demo_seeded_at").eq("id", (await supabase.auth.getUser()).data.user?.id ?? "").maybeSingle(),
+      supabase.from("projects").select("id,created_at"),
+      supabase.from("invoices").select("id,created_at"),
     ]);
     setHasDemoData(profile?.has_demo_data ?? false);
     setTrialEndsAt(profile?.trial_ends_at ?? null);
@@ -102,6 +112,35 @@ export default function DashboardPage() {
     const allProps = props ?? [];
     const allContracts = contracts ?? [];
     const allClients = clients ?? [];
+
+    // Getting-started checklist: shown instead of the dashboard until every step is done.
+    // Fails open: if a table cannot be read, nobody is locked out of their dashboard.
+    const user = userResult.data?.user;
+    // Local preview only: ?onboarding=preview shows what a brand-new user sees (all existing rows
+    // treated as demo data) and never writes to the account. Ignored in production builds.
+    const preview = process.env.NODE_ENV !== "production"
+      && new URLSearchParams(window.location.search).get("onboarding") === "preview";
+    const finishedBefore = !preview && Boolean(user?.user_metadata?.[ONBOARDING_DONE_KEY]);
+    if (finishedBefore || !user || clientsErr || projectsErr || invoicesErr) {
+      if (clientsErr || projectsErr || invoicesErr) console.error("Onboarding checklist skipped:", clientsErr ?? projectsErr ?? invoicesErr);
+      setOnboarding(null);
+    } else {
+      const state = getOnboardingState({
+        clients: allClients, proposals: allProps, contracts: allContracts,
+        projects: projects ?? [], invoices: invoices ?? [],
+        demoSeededAt: preview ? new Date().toISOString() : profile?.demo_seeded_at ?? null,
+      });
+      if (state.complete && !preview) {
+        // Record it once, so the checklist never returns even if data is deleted later.
+        await supabase.auth.updateUser({ data: { [ONBOARDING_DONE_KEY]: new Date().toISOString() } });
+        trackEvent("onboarding_completed", { steps: state.total });
+        setJustFinished(true);
+        setOnboarding(null);
+      } else {
+        trackEvent("onboarding_checklist_viewed", { done: state.doneCount, total: state.total, next: state.next?.id ?? "none" });
+        setOnboarding(state);
+      }
+    }
     const now = Date.now();
     const d7 = now - 7 * 86400000;
     const d14 = now - 14 * 86400000;
@@ -195,9 +234,41 @@ export default function DashboardPage() {
   const urgency = trialUrgency(trial);
   const trialTone = trial.isExpired ? "slate" : urgency === "critical" ? "rose" : urgency === "warning" ? "amber" : "brand";
 
+  if (onboarding) {
+    return (
+      <Page>
+        {ctx}
+        {(trial.isOnTrial || trial.isExpired) && (
+          <Banner
+            tone={trialTone as "brand" | "amber" | "rose" | "slate"}
+            icon={<ClockCircleOutlined />}
+            title={trial.isOnTrial ? `Free trial — full Pro access · ${trialBadgeText(trial)}` : "Your 30-day trial has ended"}
+            body={trial.isOnTrial ? "You have access to all features while you get set up." : "Upgrade to Pro to continue using all features."}
+            action={<Link href="/subscription" className="inline-flex h-9 items-center rounded-xl bg-ink px-4 text-[13px] font-bold text-white">View plans</Link>}
+          />
+        )}
+        <OnboardingChecklist
+          state={onboarding}
+          userName={data.userName}
+          hasDemoData={hasDemoData}
+          onStepClick={id => trackEvent("onboarding_step_clicked", { step: id })}
+        />
+      </Page>
+    );
+  }
+
   return (
     <Page>
       {ctx}
+
+      {justFinished && (
+        <Banner
+          tone="brand"
+          icon={<TrophyOutlined />}
+          title="You're all set"
+          body="You have tried every part of SignToShip: clients, proposals, contracts, projects and invoices. This is your dashboard from now on."
+        />
+      )}
 
       { (trial.isOnTrial || trial.isExpired) && (
         <Banner
