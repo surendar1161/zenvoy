@@ -82,7 +82,7 @@ export async function GET(req: NextRequest) {
     method: "POST",
     headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: `SignToShip <${process.env.RESEND_FROM_EMAIL || "notifications@dealpilot.app"}>`,
+      from: `SignToShip <${process.env.RESEND_FROM_EMAIL || "notifications@signtoship.com"}>`,
       to: [to],
       subject: `SignToShip sign-ups ${label}: ${signups.length}`,
       html,

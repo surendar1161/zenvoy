@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!serviceKey || !process.env.NEXT_PUBLIC_SUPABASE_URL) {
     return NextResponse.json(
-      { error: "Deletion requests are temporarily unavailable. Please email surendar@dealpilot.co.in from your account email." },
+      { error: "Deletion requests are temporarily unavailable. Please email surendar@signtoship.com from your account email." },
       { status: 503 },
     );
   }

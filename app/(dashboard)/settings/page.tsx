@@ -279,7 +279,7 @@ function SettingsPage() {
           const res = await fetch("/api/account/delete-request", { method: "POST" });
           const body = await res.json().catch(() => ({}));
           if (!res.ok) {
-            msgApi.error(body.error ?? "Could not send your request. Please email surendar@dealpilot.co.in.");
+            msgApi.error(body.error ?? "Could not send your request. Please email surendar@signtoship.com.");
             return;
           }
           msgApi.success(body.alreadyRequested ? "Your deletion request is already recorded." : "Deletion request recorded. We will confirm by email once it is complete.");

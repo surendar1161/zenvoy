@@ -1,4 +1,4 @@
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://dealpilot.app";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://www.signtoship.com";
 
 function layout(content: string, unsubscribeUrl: string): string {
   return `<!DOCTYPE html>
