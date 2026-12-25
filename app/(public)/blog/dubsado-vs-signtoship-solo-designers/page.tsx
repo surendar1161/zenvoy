@@ -58,7 +58,7 @@ export default function DubsadoVsSignToShipPage() {
         },
         {
           q: "How much does Dubsado cost in 2026?",
-          a: "Dubsado lists Starter at $35 a month or $335 a year, and Premier at $55 a month or $525 a year. We checked on December 25, 2026. Some review sites still show older, lower prices, so use Dubsado's own pricing page.",
+          a: "Dubsado lists Starter at $35 a month or $335 a year, and Premier at $55 a month or $525 a year. We checked through search results on December 25, 2026. Some review sites still show older, lower prices, so use Dubsado's own pricing page.",
         },
         {
           q: "Does Dubsado Starter include scheduling and workflows?",
@@ -102,7 +102,7 @@ export default function DubsadoVsSignToShipPage() {
         />
       </div>
       <p style={{ ...p, fontSize: 14 }}>
-        Prices are in USD, checked on {READ_ON}. &ldquo;Premier&rdquo; means the feature is on Dubsado&apos;s higher plan
+        Prices are in USD, checked through search results on {READ_ON}. &ldquo;Premier&rdquo; means the feature is on Dubsado&apos;s higher plan
         only. Every Dubsado entry comes from the Dubsado pages listed under Sources.
       </p>
 
@@ -177,9 +177,8 @@ export default function DubsadoVsSignToShipPage() {
       <h2 style={h2}>Setup: the cost that isn&apos;t on the pricing page</h2>
       <p style={p}>
         Dubsado is flexible, and flexible tools need decisions. You set up your forms, packages, emails and, on Premier,
-        your Flows. Reviewers on G2 and Capterra often mention a steep learning curve and a slow first setup. Many of the
-        same reviewers say the time paid off afterwards. That is user opinion, not a measured result, but it is a
-        consistent theme.
+        your Flows. Some reviewers on G2 and Capterra mention a steep learning curve and a slow first setup, and some say
+        the time paid off afterwards. That is user opinion, not a measured result.
       </p>
       <p style={p}>
         Dubsado does offer help, including setup guides, walk-through videos and live workshops.
@@ -205,8 +204,8 @@ export default function DubsadoVsSignToShipPage() {
           Dubsado. Starter allows one active lead capture form; Premier removes the limit.
         </li>
         <li style={li}>
-          <strong>You run more than one brand.</strong> Dubsado lets you manage extra brands, for an extra fee, under one
-          account, each with its own branding and templates.
+          <strong>You run more than one brand.</strong> Dubsado lets you manage extra brands under one account. Check
+          its pricing page for what that costs.
         </li>
         <li style={li}>
           <strong>You need Zapier, QuickBooks or Xero.</strong> Dubsado Premier connects to them. SignToShip does not
@@ -258,13 +257,13 @@ export default function DubsadoVsSignToShipPage() {
 
       <h2 style={h2}>Sources</h2>
       <p style={p}>
-        We read these pages through search results on {READ_ON}. Prices and plans change, so check the
-        live page before you buy. SignToShip details come from our own product and pricing page.
+        We did not open these pages directly. The facts come from search result summaries of them, checked on{" "}
+        {READ_ON}. Prices and plans change, so check the live page before you buy. SignToShip details come from our own product and pricing page.
       </p>
       <ul style={ul}>
         {SOURCES.map((source) => (
           <li key={source.href} style={li}>
-            <a href={source.href} target="_blank" rel="noopener noreferrer">{source.name}</a>, read {READ_ON}
+            <a href={source.href} target="_blank" rel="noopener noreferrer">{source.name}</a>, checked through search on {READ_ON}
           </li>
         ))}
       </ul>
