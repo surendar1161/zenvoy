@@ -29,6 +29,7 @@ export async function GET() {
 - For small agencies: ${APP_URL}/for/small-agencies
 - Proposal Software Comparison: ${APP_URL}/compare/proposal-software
 - Best AI proposal writers (2026): ${APP_URL}/blog/best-ai-proposal-writers
+- Dubsado vs SignToShip for solo designers: ${APP_URL}/blog/dubsado-vs-signtoship-solo-designers
 - Guides: ${APP_URL}/guides
 - Blog: ${APP_URL}/blog
 
