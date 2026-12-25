@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import * as templates from "./email-templates";
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://dealpilot.app";
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://www.signtoship.com";
 
 function getAdmin() {
   return createClient(
@@ -30,7 +30,7 @@ export function isEmailDeliveryConfigured(): boolean {
 }
 
 export function getEmailFromAddress(): string {
-  return process.env.RESEND_FROM_EMAIL || "notifications@dealpilot.app";
+  return process.env.RESEND_FROM_EMAIL || "notifications@signtoship.com";
 }
 
 type NotificationType =
@@ -277,7 +277,7 @@ export async function sendTestNotificationEmail(
   }
 }
 
-const OWNER_NOTIFY_EMAIL = "surendar@dealpilot.co.in";
+const OWNER_NOTIFY_EMAIL = "surendar@signtoship.com";
 
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

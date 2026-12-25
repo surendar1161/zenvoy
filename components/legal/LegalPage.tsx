@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export const CONTACT_EMAIL = "surendar@dealpilot.co.in";
+export const CONTACT_EMAIL = "surendar@signtoship.com";
 
 /** Shared layout for the privacy policy and terms of service. */
 export default function LegalPage({
