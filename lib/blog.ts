@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "dubsado-vs-signtoship-solo-designers",
+    tag: "Comparison",
+    title: "Dubsado vs SignToShip for Solo Designers",
+    excerpt: "Pricing, proposals, contracts, deposits and setup compared for a studio of one, including where Dubsado is the better choice.",
+    date: "December 25, 2026",
+    dateIso: "2026-12-25",
+    readTime: "7 min read",
+  },
+  {
     slug: "best-ai-proposal-generators",
     tag: "Roundup",
     title: "11 Best AI Proposal Generators in 2026",
