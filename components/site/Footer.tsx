@@ -15,6 +15,13 @@ export default function Footer() {
         <div className="col-span-2 lg:col-span-1">
           <Link href="/"><Logo /></Link>
           <p className="mt-4 max-w-[260px] text-[14px] leading-relaxed text-ink-400">Your AI envoy for every client, every deal. Calm tools for freelancers who&rsquo;d rather be creating.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            {/* Directory badge: QuickToolz publishes the listing once it finds this link. */}
+            <a href="https://www.quicktoolz.com/products/signtoship" target="_blank" rel="noopener">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width={180} height={54} loading="lazy" />
+            </a>
+          </div>
         </div>
         {COLS.map(c => (
           <nav key={c.h} aria-label={c.h}>
