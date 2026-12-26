@@ -6,7 +6,7 @@ Kept up to date by the daily blog agent. Newest entries first.
 
 | Date | Title | Slug | Pull request | Main competitor | Primary keyword |
 |---|---|---|---|---|---|
-| 2026-12-26 | 5 Best E-Signature Tools for Freelancers in 2026 | `best-e-signature-tools-for-freelancers` | PR_LINK | None (roundup: SignWell, Dropbox Sign, PandaDoc, Docusign) | best e-signature tools for freelancers |
+| 2026-12-26 | 5 Best E-Signature Tools for Freelancers in 2026 | `best-e-signature-tools-for-freelancers` | [#8](https://github.com/surendar1161/zenvoy/pull/8) | None (roundup: SignWell, Dropbox Sign, PandaDoc, Docusign) | best e-signature tools for freelancers |
 | 2026-12-25 | Dubsado vs SignToShip for Solo Designers | `dubsado-vs-signtoship-solo-designers` | [#6](https://github.com/surendar1161/zenvoy/pull/6) | Dubsado | Dubsado vs SignToShip |
 
 ## Competitors covered
