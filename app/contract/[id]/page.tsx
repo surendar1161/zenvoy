@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { Button, Result, Spin } from "antd";
 import { PrinterOutlined, DownloadOutlined } from "@ant-design/icons";
 import { createClient } from "@/lib/supabase/client";
+import { FormAnswersView } from "@/components/ClientFormFields";
 
 interface Contract {
   id: string;
@@ -17,6 +18,7 @@ interface Contract {
   status: string;
   signed_at: string | null; signer_name: string | null;
   created_at: string;
+  form_fields?: unknown; form_answers?: unknown;
 }
 
 // ── Markdown → styled HTML ────────────────────────────────────
@@ -233,6 +235,13 @@ export default function ContractViewPage() {
                 Signed by <strong>{contract.signer_name}</strong>
                 {contract.signed_at && ` on ${new Date(contract.signed_at).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric" })}`}
               </div>
+            </div>
+          )}
+
+          {/* Client form answers (PRD 11), part of the signed record */}
+          {contract.status === "signed" && (
+            <div style={{ margin: "0 48px 40px" }}>
+              <FormAnswersView fields={contract.form_fields} answers={contract.form_answers} />
             </div>
           )}
 

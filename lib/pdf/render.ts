@@ -1,4 +1,15 @@
 import { PDFBuilder } from "./core";
+import { answerRows } from "../form-fields";
+
+/** Client form answers (PRD 11), printed under the signature block. */
+function addFormAnswers(pdf: PDFBuilder, fields: unknown, answers: unknown): void {
+  const rows = answerRows(fields, answers);
+  if (rows.length === 0) return;
+  pdf.addSpace(10);
+  pdf.addHeading("Client details", 3);
+  // addText wraps; addKeyValue does not, and answers can be long (addresses).
+  for (const r of rows) pdf.addText(`${r.label}: ${r.value}`);
+}
 
 interface InvoiceData {
   invoice_number: string | null;
@@ -123,6 +134,8 @@ interface ProposalRow {
   signed_at: string | null;
   signer_name: string | null;
   accepted_at: string | null;
+  form_fields?: unknown;
+  form_answers?: unknown;
 }
 
 export function renderProposalPdf(p: ProposalRow): Buffer {
@@ -194,6 +207,7 @@ export function renderProposalPdf(p: ProposalRow): Buffer {
     pdf.addHeading("Accepted", 3);
     pdf.addKeyValue("Signed by:", p.signer_name ?? "Client");
     pdf.addKeyValue("Date:", new Date(p.signed_at ?? p.accepted_at!).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }));
+    addFormAnswers(pdf, p.form_fields, p.form_answers);
   }
 
   return pdf.build();
@@ -209,6 +223,8 @@ interface ContractRow {
   status: string;
   signed_at: string | null; signer_name: string | null;
   created_at: string;
+  form_fields?: unknown;
+  form_answers?: unknown;
 }
 
 export function renderContractPdf(c: ContractRow): Buffer {
@@ -247,6 +263,7 @@ export function renderContractPdf(c: ContractRow): Buffer {
     pdf.addKeyValue("Signed by:", c.signer_name ?? "—");
     pdf.addKeyValue("Date:", new Date(c.signed_at).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }));
     pdf.addKeyValue("Status:", "SIGNED");
+    addFormAnswers(pdf, c.form_fields, c.form_answers);
   }
 
   return pdf.build();
