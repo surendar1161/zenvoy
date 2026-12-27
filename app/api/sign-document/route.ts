@@ -3,7 +3,7 @@ import { createClient as createSupabase } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { sendNotificationEmail } from "@/lib/email";
 import { executeAutomations } from "@/lib/automations/engine";
-import { checkSubmittedAnswers } from "@/lib/form-fields";
+import { answerRows, checkSubmittedAnswers } from "@/lib/form-fields";
 
 // Use service role if available (bypasses RLS), otherwise use anon key
 // with public signing RLS policies in place
@@ -83,6 +83,7 @@ export async function POST(req: NextRequest) {
     const emailType = documentType === "contract" ? "contract_signed" : "proposal_signed";
     sendNotificationEmail(doc.user_id, emailType, {
       signerName, documentId, documentType, signedAt: now,
+      ...(formCheck.answers ? { formAnswerRows: answerRows(doc.form_fields, formCheck.answers) } : {}),
     }).catch(console.error);
 
     const triggerType = documentType === "contract" ? "contract_signed" : "proposal_signed";

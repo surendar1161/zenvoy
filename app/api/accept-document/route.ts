@@ -4,7 +4,7 @@ import { createClient as createSupabase } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { sendNotificationEmail } from "@/lib/email";
 import { executeAutomations } from "@/lib/automations/engine";
-import { checkSubmittedAnswers } from "@/lib/form-fields";
+import { answerRows, checkSubmittedAnswers } from "@/lib/form-fields";
 
 // Reads the form definition even when the visitor has no session (service role when set).
 function getReader() {
@@ -54,6 +54,7 @@ export async function POST(req: NextRequest) {
     sendNotificationEmail(doc.user_id, "proposal_accepted", {
       acceptorName: acceptorName ?? doc.client_name ?? "Client",
       documentId, documentType,
+      ...(formCheck.answers ? { formAnswerRows: answerRows(formDoc!.form_fields, formCheck.answers) } : {}),
     }).catch(console.error);
 
     executeAutomations(doc.user_id, "proposal_accepted", {

@@ -34,6 +34,8 @@ export interface FormFieldDefinition {
   required: boolean;
   /** Optional hint shown under the input. */
   help?: string;
+  /** Text fields only: a multi-line box (addresses, notes) instead of one line. */
+  multiline?: boolean;
 }
 
 /** Stored answers: field id -> value. Dates are "YYYY-MM-DD". */
@@ -47,7 +49,7 @@ const ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 /** Ready-made fields for the one-click "Client details" form. */
 export const CLIENT_DETAILS_PRESET: Omit<FormFieldDefinition, "id">[] = [
   { name: "Full legal name or company name", field_type: "text", options: [], required: true },
-  { name: "Billing address", field_type: "text", options: [], required: true },
+  { name: "Billing address", field_type: "text", options: [], required: true, multiline: true },
   { name: "Tax ID (VAT, GSTIN or EIN)", field_type: "text", options: [], required: false, help: "Leave blank if you don't have one." },
   { name: "Preferred start date", field_type: "date", options: [], required: false },
 ];
@@ -82,14 +84,16 @@ export function sanitizeFormField(input: Partial<FormFieldDefinition> & { id: st
     options: base.value.options, required: base.value.required,
   };
   if (help) value.help = help;
+  if (value.field_type === "text" && input.multiline === true) value.multiline = true;
   return { ok: true, value };
 }
 
 /** Validate the whole list before saving: every field valid, ids unique, within the limit. */
 export function sanitizeFormFields(
   inputs: (Partial<FormFieldDefinition> & { id: string })[],
+  max: number = MAX_FORM_FIELDS,
 ): { ok: true; value: FormFieldDefinition[] } | { ok: false; error: string; index?: number } {
-  if (inputs.length > MAX_FORM_FIELDS) return { ok: false, error: `A document can have up to ${MAX_FORM_FIELDS} fields.` };
+  if (inputs.length > max) return { ok: false, error: `You can add up to ${max} fields.` };
   const seen = new Set<string>();
   const out: FormFieldDefinition[] = [];
   for (let i = 0; i < inputs.length; i++) {
@@ -106,11 +110,11 @@ export function sanitizeFormFields(
  * Read form_fields from a database row safely. Anything malformed is dropped rather
  * than thrown, so a bad value can never break the signing page.
  */
-export function parseFormFields(raw: unknown): FormFieldDefinition[] {
+export function parseFormFields(raw: unknown, max: number = MAX_FORM_FIELDS): FormFieldDefinition[] {
   if (!Array.isArray(raw)) return [];
   const out: FormFieldDefinition[] = [];
   const seen = new Set<string>();
-  for (const item of raw.slice(0, MAX_FORM_FIELDS)) {
+  for (const item of raw.slice(0, max)) {
     if (!item || typeof item !== "object") continue;
     const res = sanitizeFormField(item as FormFieldDefinition);
     if (res.ok && !seen.has(res.value.id)) {
@@ -156,8 +160,8 @@ export type AnswersCheck =
  * Server-side check used by the sign and accept routes. With no fields the stored
  * answers are null; otherwise every required field must be valid.
  */
-export function checkSubmittedAnswers(fieldsRaw: unknown, submitted: unknown): AnswersCheck {
-  const fields = parseFormFields(fieldsRaw);
+export function checkSubmittedAnswers(fieldsRaw: unknown, submitted: unknown, max: number = MAX_FORM_FIELDS): AnswersCheck {
+  const fields = parseFormFields(fieldsRaw, max);
   if (fields.length === 0) return { ok: true, answers: null };
   const answers = parseFormAnswers(submitted);
   const errors = validateFormAnswers(fields, answers);
@@ -169,8 +173,8 @@ export function checkSubmittedAnswers(fieldsRaw: unknown, submitted: unknown): A
 }
 
 /** Label/value pairs for showing answers on the signed document and in PDFs. */
-export function answerRows(fieldsRaw: unknown, answersRaw: unknown): { label: string; value: string }[] {
-  const fields = parseFormFields(fieldsRaw);
+export function answerRows(fieldsRaw: unknown, answersRaw: unknown, max: number = MAX_FORM_FIELDS): { label: string; value: string }[] {
+  const fields = parseFormFields(fieldsRaw, max);
   const answers = parseFormAnswers(answersRaw);
   return fields.map((f, i) => {
     const value = formatFieldValue(asCustomField(f, i), answers[f.id]);

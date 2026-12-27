@@ -39,7 +39,8 @@ type NotificationType =
   | "contract_signed"
   | "invoice_sent" | "invoice_paid" | "invoice_overdue"
   | "payment_received" | "payment_failed"
-  | "portal_file_uploaded" | "portal_message_received";
+  | "portal_file_uploaded" | "portal_message_received"
+  | "form_submitted";
 
 async function getOrCreatePreferences(userId: string) {
   const db = getAdmin();
@@ -111,6 +112,7 @@ export async function sendNotificationEmail(
           documentType: (data.documentType as string) ?? "proposal",
           signedAt: (data.signedAt as string) ?? new Date().toISOString(),
           unsubscribeUrl,
+          formAnswerRows: data.formAnswerRows as templates.EmailAnswerRow[] | undefined,
         });
         break;
       case "proposal_accepted":
@@ -119,6 +121,7 @@ export async function sendNotificationEmail(
           documentId: data.documentId as string,
           documentType: (data.documentType as string) ?? "proposal",
           unsubscribeUrl,
+          formAnswerRows: data.formAnswerRows as templates.EmailAnswerRow[] | undefined,
         });
         break;
       case "contract_signed":
@@ -127,6 +130,7 @@ export async function sendNotificationEmail(
           documentId: data.documentId as string,
           signedAt: (data.signedAt as string) ?? new Date().toISOString(),
           unsubscribeUrl,
+          formAnswerRows: data.formAnswerRows as templates.EmailAnswerRow[] | undefined,
         });
         break;
       case "payment_failed":
@@ -162,6 +166,16 @@ export async function sendNotificationEmail(
           fileName: (data.fileName as string) ?? "file",
           portalTitle: (data.portalTitle as string) ?? "Portal",
           portalId: (data.portalId as string) ?? "",
+          unsubscribeUrl,
+        });
+        break;
+      case "form_submitted":
+        emailContent = templates.formSubmittedEmail({
+          formTitle: (data.formTitle as string) ?? "your form",
+          formId: (data.formId as string) ?? "",
+          respondentName: (data.respondentName as string) ?? "Someone",
+          respondentEmail: (data.respondentEmail as string) ?? "",
+          formAnswerRows: data.formAnswerRows as templates.EmailAnswerRow[] | undefined,
           unsubscribeUrl,
         });
         break;

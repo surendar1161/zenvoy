@@ -7,14 +7,12 @@
  * in supabase/update-34-form-fields.sql). Rules live in lib/form-fields.ts.
  */
 import { useEffect, useState } from "react";
-import { Alert, Button, Card, Input, Select, Space, Switch, Tag, Typography, message } from "antd";
-import { DeleteOutlined, FormOutlined, PlusOutlined } from "@ant-design/icons";
+import { Alert, Button, Card, Space, Tag, Typography, message } from "antd";
+import { FormOutlined } from "@ant-design/icons";
 import { createClient } from "@/lib/supabase/client";
 import { hasProAccess } from "@/lib/trial";
-import {
-  CLIENT_DETAILS_PRESET, FIELD_TYPES, MAX_FORM_FIELDS, isMissingColumnError,
-  parseFormFields, sanitizeFormFields, type FormFieldDefinition,
-} from "@/lib/form-fields";
+import { MAX_FORM_FIELDS, isMissingColumnError, parseFormFields, sanitizeFormFields } from "@/lib/form-fields";
+import FieldListEditor, { draftsToInputs, toDraft, type FieldDraft } from "@/components/FieldListEditor";
 
 const { Text } = Typography;
 
@@ -25,24 +23,12 @@ interface Props {
   locked: boolean;
 }
 
-type Draft = FormFieldDefinition & { optionsText?: string };
-
-function newId(): string {
-  return typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function toDraft(f: FormFieldDefinition): Draft {
-  return { ...f, optionsText: f.options.join(", ") };
-}
-
 export default function FormFieldsEditor({ documentId, documentType, locked }: Props) {
   const table = documentType === "contract" ? "contracts" : "proposals";
   const [loading, setLoading] = useState(true);
   const [unavailable, setUnavailable] = useState(false);
   const [canUse, setCanUse] = useState(false);
-  const [fields, setFields] = useState<Draft[]>([]);
+  const [fields, setFields] = useState<FieldDraft[]>([]);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [open, setOpen] = useState(false);
@@ -73,38 +59,13 @@ export default function FormFieldsEditor({ documentId, documentType, locked }: P
     return () => { cancelled = true; };
   }, [documentId, table]);
 
-  function update(id: string, patch: Partial<Draft>) {
-    setFields(prev => prev.map(f => (f.id === id ? { ...f, ...patch } : f)));
-    setDirty(true);
-  }
-
-  function add(def?: Omit<FormFieldDefinition, "id">) {
-    if (fields.length >= MAX_FORM_FIELDS) return;
-    const base = def ?? { name: "", field_type: "text" as const, options: [], required: false };
-    setFields(prev => [...prev, toDraft({ ...base, id: newId() })]);
-    setDirty(true);
-    setOpen(true);
-  }
-
-  function addPreset() {
-    const room = MAX_FORM_FIELDS - fields.length;
-    const items = CLIENT_DETAILS_PRESET.slice(0, room).map(p => toDraft({ ...p, id: newId() }));
-    setFields(prev => [...prev, ...items]);
-    setDirty(true);
-    setOpen(true);
-  }
-
-  function remove(id: string) {
-    setFields(prev => prev.filter(f => f.id !== id));
+  function change(next: FieldDraft[]) {
+    setFields(next);
     setDirty(true);
   }
 
   async function save() {
-    const inputs = fields.map(f => ({
-      id: f.id, name: f.name, field_type: f.field_type, required: f.required, help: f.help,
-      options: f.field_type === "select" ? (f.optionsText ?? "").split(",") : [],
-    }));
-    const res = sanitizeFormFields(inputs);
+    const res = sanitizeFormFields(draftsToInputs(fields));
     if (!res.ok) { msgApi.error(res.error); return; }
     setSaving(true);
     const { error } = await createClient().from(table).update({ form_fields: res.value }).eq("id", documentId);
@@ -143,33 +104,9 @@ export default function FormFieldsEditor({ documentId, documentType, locked }: P
           {fields.length === 0 && !disabled && (
             <Text type="secondary" style={{ fontSize: 13 }}>No fields yet. The client sees a "Your details" form above the signature.</Text>
           )}
-          {fields.map((f, i) => (
-            <div key={f.id} style={{ display: "grid", gridTemplateColumns: "minmax(160px, 2fr) 150px auto auto", gap: 8, alignItems: "start" }}>
-              <div>
-                <Input placeholder={`Field ${i + 1} label`} value={f.name} maxLength={60} disabled={disabled}
-                  onChange={e => update(f.id, { name: e.target.value })} aria-label={`Field ${i + 1} label`} />
-                {f.field_type === "select" && (
-                  <Input style={{ marginTop: 6 }} placeholder="Choices, separated by commas" value={f.optionsText ?? ""}
-                    disabled={disabled} onChange={e => update(f.id, { optionsText: e.target.value })} aria-label={`Field ${i + 1} choices`} />
-                )}
-              </div>
-              <Select value={f.field_type} disabled={disabled} aria-label={`Field ${i + 1} type`}
-                options={FIELD_TYPES.map(t => ({ value: t.value, label: t.label }))}
-                onChange={v => update(f.id, { field_type: v, required: v === "checkbox" ? false : f.required })} />
-              <Space size={4} style={{ paddingTop: 5 }}>
-                <Switch size="small" checked={f.required} disabled={disabled || f.field_type === "checkbox"}
-                  onChange={v => update(f.id, { required: v })} aria-label={`Field ${i + 1} required`} />
-                <Text style={{ fontSize: 12 }}>Required</Text>
-              </Space>
-              <Button type="text" danger icon={<DeleteOutlined />} disabled={disabled} onClick={() => remove(f.id)} aria-label={`Remove field ${i + 1}`} />
-            </div>
-          ))}
+          <FieldListEditor fields={fields} onChange={change} disabled={disabled} max={MAX_FORM_FIELDS} />
           {!disabled && (
-            <Space wrap>
-              <Button icon={<PlusOutlined />} onClick={() => add()} disabled={fields.length >= MAX_FORM_FIELDS}>Add field</Button>
-              {fields.length === 0 && <Button onClick={addPreset}>Use "Client details" preset</Button>}
-              <Button type="primary" onClick={save} loading={saving} disabled={!dirty}>Save form</Button>
-            </Space>
+            <Button type="primary" onClick={save} loading={saving} disabled={!dirty} style={{ alignSelf: "flex-start" }}>Save form</Button>
           )}
         </Space>
       )}

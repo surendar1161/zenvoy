@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ messages: messages ?? [] }, { headers: NO_STORE });
   }
 
-  const [{ data: files }, { data: messages }, { data: invoices }, { data: profile }] = await Promise.all([
+  const [{ data: files }, { data: messages }, { data: invoices }, { data: profile }, { data: forms }] = await Promise.all([
     db.from("portal_files")
       .select("id, name, size_bytes, category, storage_url, uploaded_by, created_at, approval_status")
       .eq("portal_id", portal.id)
@@ -61,6 +61,13 @@ export async function GET(req: NextRequest) {
       .select("scheduling_enabled, scheduling_link")
       .eq("id", portal.user_id)
       .maybeSingle(),
+    // Open forms attached to this portal (PRD 38). Before update-35 the table is
+    // missing and this returns an error, which leaves the list empty.
+    db.from("forms")
+      .select("title, description, token")
+      .eq("portal_id", portal.id)
+      .eq("status", "open")
+      .order("created_at"),
   ]);
 
   if (req.nextUrl.searchParams.get("visit") === "1") {
@@ -83,6 +90,7 @@ export async function GET(req: NextRequest) {
       files: files ?? [],
       messages: messages ?? [],
       invoices: invoices ?? [],
+      forms: (forms ?? []).map(f => ({ title: f.title, description: f.description, url: `/f/${f.token}` })),
       schedulingLink: profile?.scheduling_enabled && profile?.scheduling_link ? profile.scheduling_link : null,
     },
     { headers: NO_STORE },

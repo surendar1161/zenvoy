@@ -18,6 +18,7 @@ const TRIGGER_TYPES = [
   { value: "payment_received",   label: "Payment Received" },
   { value: "payment_failed",     label: "Payment Failed" },
   { value: "proposal_follow_up", label: "Proposal Unopened (Follow-up)" },
+  { value: "form_submitted",     label: "Form Submitted" },
 ];
 
 const ACTION_TYPES = [

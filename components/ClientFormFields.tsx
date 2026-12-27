@@ -36,7 +36,13 @@ export function ClientFormFields({ fields, values, onChange, errors, showErrors,
                 {f.name}{f.required ? <span aria-hidden style={{ color: "#ef4444" }}> *</span> : <Text type="secondary" style={{ fontSize: 12 }}> (optional)</Text>}
               </label>
             )}
-            {f.field_type === "text" && (
+            {f.field_type === "text" && f.multiline && (
+              <Input.TextArea id={inputId} value={(value as string) ?? ""} maxLength={MAX_TEXT_LENGTH}
+                autoSize={{ minRows: 3, maxRows: 8 }} disabled={disabled} status={status}
+                aria-required={f.required} aria-invalid={!!err}
+                onChange={e => onChange(f.id, e.target.value)} style={{ borderRadius: 10 }} />
+            )}
+            {f.field_type === "text" && !f.multiline && (
               <Input id={inputId} size="large" value={(value as string) ?? ""} maxLength={MAX_TEXT_LENGTH}
                 disabled={disabled} status={status} aria-required={f.required} aria-invalid={!!err}
                 onChange={e => onChange(f.id, e.target.value)} style={{ borderRadius: 10 }} />
@@ -89,7 +95,7 @@ export function FormAnswersView({ fields, answers, title = "Client details" }: A
         {rows.map((r, i) => (
           <div key={i} style={{ display: "contents" }}>
             <dt style={{ fontSize: 13, color: "#64748b" }}>{r.label}</dt>
-            <dd style={{ fontSize: 13, color: "#0f172a", margin: 0, wordBreak: "break-word" }}>{r.value}</dd>
+            <dd style={{ fontSize: 13, color: "#0f172a", margin: 0, wordBreak: "break-word", whiteSpace: "pre-wrap" }}>{r.value}</dd>
           </div>
         ))}
       </dl>

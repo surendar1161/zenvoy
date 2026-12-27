@@ -38,7 +38,8 @@ function fakeClient() {
 
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => fakeClient() }));
 vi.mock("@/lib/supabase/server", () => ({ createClient: async () => fakeClient() }));
-vi.mock("@/lib/email", () => ({ sendNotificationEmail: vi.fn(async () => undefined) }));
+const sendNotificationEmail = vi.fn(async (..._args: unknown[]) => undefined);
+vi.mock("@/lib/email", () => ({ sendNotificationEmail }));
 vi.mock("@/lib/automations/engine", () => ({ executeAutomations: vi.fn(async () => undefined) }));
 vi.mock("@/lib/analytics-server", () => ({ trackServer: vi.fn(async () => undefined) }));
 
@@ -65,6 +66,7 @@ beforeEach(() => {
   db.rows = {};
   db.updates = [];
   db.inserts = [];
+  sendNotificationEmail.mockClear();
 });
 
 describe("POST /api/sign-document with a client form", () => {
@@ -92,6 +94,10 @@ describe("POST /api/sign-document with a client form", () => {
     expect(update.values.form_answers).toEqual({ legal: "Acme Ltd", start: "2027-01-15" });
     expect(update.values.status).toBe("accepted");
     expect(update.values.signer_name).toBe("Ana");
+    // The owner's email gets the answers as label/value rows.
+    expect(sendNotificationEmail.mock.calls[0][2]).toMatchObject({
+      formAnswerRows: [{ label: "Legal name", value: "Acme Ltd" }, { label: "Start date", value: "Jan 15, 2027" }],
+    });
   });
 
   it("stores null answers when the document has no form", async () => {
@@ -107,6 +113,7 @@ describe("POST /api/sign-document with a client form", () => {
     expect(res.status).toBe(200);
     expect(db.updates[0].values).not.toHaveProperty("form_answers");
     expect(db.updates[0].values.status).toBe("signed");
+    expect(sendNotificationEmail.mock.calls[0][2]).not.toHaveProperty("formAnswerRows");
   });
 
   it("keeps the existing 409 for an already-signed contract", async () => {
@@ -132,6 +139,7 @@ describe("POST /api/accept-document with a client form", () => {
     }));
     expect(res.status).toBe(200);
     expect(db.updates[0].values).toMatchObject({ status: "accepted", form_answers: { legal: "Acme Ltd" } });
+    expect(sendNotificationEmail.mock.calls[0][2]).toMatchObject({ formAnswerRows: [{ label: "Legal name", value: "Acme Ltd" }, { label: "Start date", value: "—" }] });
   });
 
   it("accepts a document without a form as before", async () => {

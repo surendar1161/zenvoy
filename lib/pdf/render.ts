@@ -7,8 +7,12 @@ function addFormAnswers(pdf: PDFBuilder, fields: unknown, answers: unknown): voi
   if (rows.length === 0) return;
   pdf.addSpace(10);
   pdf.addHeading("Client details", 3);
-  // addText wraps; addKeyValue does not, and answers can be long (addresses).
-  for (const r of rows) pdf.addText(`${r.label}: ${r.value}`);
+  // addText wraps but folds line breaks into spaces, so multi-line answers go line by line.
+  for (const r of rows) {
+    const [first, ...rest] = r.value.split(/\r?\n/);
+    pdf.addText(`${r.label}: ${first}`);
+    for (const line of rest) if (line.trim()) pdf.addText(line, { indent: 12 });
+  }
 }
 
 interface InvoiceData {

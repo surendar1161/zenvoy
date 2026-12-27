@@ -19,6 +19,8 @@ Disallow: /settings
 Disallow: /analytics
 Disallow: /pipeline
 Disallow: /subscription
+Disallow: /forms
+Disallow: /f/
 Disallow: /api/
 
 # Public marketing pages may be indexed and used to improve search and AI systems.

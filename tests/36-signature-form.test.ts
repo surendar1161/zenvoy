@@ -134,6 +134,16 @@ describe("SignatureBlock with a client form", () => {
     expect(body).not.toHaveProperty("formAnswers");
   });
 
+  it("uses a multi-line box for multi-line text fields and sends the line breaks", async () => {
+    render({ formFields: [{ id: "addr", name: "Billing address", field_type: "text", options: [], required: true, multiline: true }] });
+    const box = document.getElementById("cff-addr") as HTMLTextAreaElement;
+    expect(box.tagName).toBe("TEXTAREA");
+    const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!;
+    await act(async () => { setter.call(box, "12 Main St\nPune"); box.dispatchEvent(new Event("input", { bubbles: true })); });
+    await click(byText("Accept Without Signing"));
+    expect(JSON.parse((fetchMock.mock.calls[0] as [string, RequestInit])[1].body as string).formAnswers).toEqual({ addr: "12 Main St\nPune" });
+  });
+
   it("shows stored answers on an already-signed document", () => {
     render({ formFields: FIELDS, formAnswers: { legal: "Acme Ltd", start: "2027-01-15" }, alreadySigned: true, signerName: "Ana" });
     const view = document.querySelector('[data-testid="form-answers"]');

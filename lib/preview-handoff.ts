@@ -13,7 +13,13 @@ export type PreviewHandoff = {
   projectType: string;
   brief: string;
   savedAt: number;
+  /** Set when the brief comes from a form response (PRD 38). */
+  clientName?: string;
+  clientCompany?: string;
 };
+
+/** Slug used when a form response is turned into a proposal brief. */
+export const FORM_RESPONSE_SLUG = "form-response";
 
 type Store = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -26,7 +32,7 @@ function defaultStore(): Store | null {
 }
 
 export function saveHandoff(
-  data: { slug: string; projectType: string; brief: string },
+  data: { slug: string; projectType: string; brief: string; clientName?: string; clientCompany?: string },
   store: Store | null = defaultStore(),
   now: number = Date.now(),
 ): void {
@@ -63,7 +69,10 @@ export function loadHandoff(
       store.removeItem(HANDOFF_KEY);
       return null;
     }
-    return parsed as PreviewHandoff;
+    const out = parsed as PreviewHandoff;
+    if (typeof out.clientName !== "string") delete out.clientName;
+    if (typeof out.clientCompany !== "string") delete out.clientCompany;
+    return out;
   } catch {
     return null;
   }

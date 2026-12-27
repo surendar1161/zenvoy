@@ -22,6 +22,28 @@ function layout(content: string, unsubscribeUrl: string): string {
 </body></html>`;
 }
 
+/** Escape text typed by a client before it goes into email HTML. */
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+export interface EmailAnswerRow { label: string; value: string }
+
+/** Client form answers (PRD 11) as an email table. Empty string when there are none. */
+export function formAnswersBlock(rows: EmailAnswerRow[] | undefined): string {
+  if (!rows || rows.length === 0) return "";
+  const body = rows.map(r => `<tr>
+      <td style="padding:6px 12px 6px 0;color:#64748b;font-size:13px;vertical-align:top;width:40%">${escapeHtml(r.label)}</td>
+      <td style="padding:6px 0;color:#0f172a;font-size:13px;vertical-align:top">${escapeHtml(r.value).replace(/\r?\n/g, "<br/>")}</td>
+    </tr>`).join("");
+  return `<div style="margin:20px 0 0;padding:16px;border:1px solid #e2e8f0;border-radius:12px">
+    <div style="font-weight:700;font-size:14px;color:#0f172a;margin:0 0 8px">Client details</div>
+    <table cellpadding="0" cellspacing="0" style="width:100%">${body}</table>
+  </div>`;
+}
+
 function btn(text: string, href: string): string {
   return `<table cellpadding="0" cellspacing="0" style="margin:24px 0"><tr><td>
     <a href="${href}" style="display:inline-block;padding:12px 28px;background:#0ea5e9;color:#fff;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none">${text}</a>
@@ -40,38 +62,57 @@ export function proposalViewedEmail(data: { clientName: string; documentId: stri
   };
 }
 
-export function proposalSignedEmail(data: { signerName: string; documentId: string; documentType: string; signedAt: string; unsubscribeUrl: string }): { subject: string; html: string } {
+export function proposalSignedEmail(data: { signerName: string; documentId: string; documentType: string; signedAt: string; unsubscribeUrl: string; formAnswerRows?: EmailAnswerRow[] }): { subject: string; html: string } {
   return {
     subject: `${data.signerName} signed your ${data.documentType}!`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Your ${data.documentType} was signed</h2>
       <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.signerName}</strong> signed your ${data.documentType}.</p>
       <p style="color:#94a3b8;font-size:13px;margin:0">Signed at ${new Date(data.signedAt).toLocaleString()}</p>
+      ${formAnswersBlock(data.formAnswerRows)}
       ${btn("View Document", `${APP_URL}/${data.documentType}/${data.documentId}`)}
     `, data.unsubscribeUrl),
   };
 }
 
-export function proposalAcceptedEmail(data: { acceptorName: string; documentId: string; documentType: string; unsubscribeUrl: string }): { subject: string; html: string } {
+export function proposalAcceptedEmail(data: { acceptorName: string; documentId: string; documentType: string; unsubscribeUrl: string; formAnswerRows?: EmailAnswerRow[] }): { subject: string; html: string } {
   return {
     subject: `${data.acceptorName} accepted your ${data.documentType}!`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#10b981">Deal Accepted!</h2>
       <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.acceptorName}</strong> accepted your ${data.documentType}. Congratulations!</p>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">Time to send a contract and get the project started.</p>
+      ${formAnswersBlock(data.formAnswerRows)}
       ${btn("View Details", `${APP_URL}/${data.documentType}/${data.documentId}`)}
     `, data.unsubscribeUrl),
   };
 }
 
-export function contractSignedEmail(data: { signerName: string; documentId: string; signedAt: string; unsubscribeUrl: string }): { subject: string; html: string } {
+export function contractSignedEmail(data: { signerName: string; documentId: string; signedAt: string; unsubscribeUrl: string; formAnswerRows?: EmailAnswerRow[] }): { subject: string; html: string } {
   return {
     subject: `${data.signerName} signed your contract!`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Contract Signed</h2>
       <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.signerName}</strong> signed your contract.</p>
       <p style="color:#94a3b8;font-size:13px;margin:0">Signed at ${new Date(data.signedAt).toLocaleString()}</p>
+      ${formAnswersBlock(data.formAnswerRows)}
       ${btn("View Contract", `${APP_URL}/contract/${data.documentId}`)}
+    `, data.unsubscribeUrl),
+  };
+}
+
+export function formSubmittedEmail(data: { formTitle: string; formId: string; respondentName: string; respondentEmail: string; formAnswerRows?: EmailAnswerRow[]; unsubscribeUrl: string }): { subject: string; html: string } {
+  const who = escapeHtml(data.respondentName);
+  const title = escapeHtml(data.formTitle);
+  return {
+    // Subjects are plain text, so they are not HTML-escaped; line breaks are removed.
+    subject: `${data.respondentName} filled in "${data.formTitle}"`.replace(/[\r\n]+/g, " ").slice(0, 200),
+    html: layout(`
+      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">New form response</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${who}</strong> filled in <strong>${title}</strong>.</p>
+      ${data.respondentEmail ? `<p style="color:#94a3b8;font-size:13px;margin:0">${escapeHtml(data.respondentEmail)}</p>` : ""}
+      ${formAnswersBlock(data.formAnswerRows)}
+      ${btn("View responses", `${APP_URL}/forms/${encodeURIComponent(data.formId)}?tab=responses`)}
     `, data.unsubscribeUrl),
   };
 }

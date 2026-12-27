@@ -187,3 +187,31 @@ describe("PDFs include the client details once signed", () => {
     expect(text(renderContractPdf({ ...base, status: "reviewed", signed_at: null, form_fields: FIELDS, form_answers: answers }))).not.toContain("Client details");
   });
 });
+
+describe("multi-line text fields", () => {
+  it("keeps multiline only on text fields", () => {
+    const text = sanitizeFormField({ id: "a", name: "Address", field_type: "text", multiline: true });
+    expect(text.ok && text.value.multiline).toBe(true);
+    const date = sanitizeFormField({ id: "b", name: "Start", field_type: "date", multiline: true });
+    expect(date.ok && "multiline" in date.value).toBe(false);
+    const plain = sanitizeFormField({ id: "c", name: "Name", field_type: "text" });
+    expect(plain.ok && "multiline" in plain.value).toBe(false);
+  });
+  it("the preset's billing address is multi-line", () => {
+    expect(CLIENT_DETAILS_PRESET.find(p => p.name === "Billing address")?.multiline).toBe(true);
+  });
+  it("keeps line breaks in stored answers and prints each line in the PDF", () => {
+    const fields = [f({ id: "addr", name: "Billing address", multiline: true, required: true })];
+    const stored = normalizeFormAnswers(fields, { addr: "  12 Main St\nPune 411001  " });
+    expect(stored).toEqual({ addr: "12 Main St\nPune 411001" });
+    const pdf = renderContractPdf({
+      id: "c1", contract_type_name: "Service Agreement", governing_law: "India",
+      party_a_name: "Sam", party_a_role: null, party_a_address: null,
+      party_b_name: "Acme", party_b_role: null, party_b_address: null,
+      contract_text: "Terms", status: "signed", signed_at: "2026-12-20T10:00:00Z", signer_name: "Ana",
+      created_at: "2026-12-01", form_fields: fields, form_answers: stored,
+    }).toString("latin1");
+    expect(pdf).toContain("(Billing address: 12 Main St)");
+    expect(pdf).toContain("(Pune 411001)");
+  });
+});
