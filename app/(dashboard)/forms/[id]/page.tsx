@@ -16,7 +16,8 @@ import { ArrowLeftOutlined, CopyOutlined, DownloadOutlined, ExportOutlined, File
 import type { TableColumnsType } from "antd";
 import { createClient } from "@/lib/supabase/client";
 import { Page, PageHeader } from "@/components/app/ui";
-import FieldListEditor, { draftsToInputs, toDraft, type FieldDraft } from "@/components/FieldListEditor";
+import { draftsToInputs, toDraft, type FieldDraft } from "@/components/FieldListEditor";
+import FormBuilder from "@/components/FormBuilder";
 import { parseFormFields, sanitizeFormFields } from "@/lib/form-fields";
 import type { CustomFieldDefinition } from "@/lib/custom-fields";
 import {
@@ -220,7 +221,7 @@ export default function FormDetailPage() {
               </Card>
 
               <Card title="Questions" extra={<Text type="secondary" style={{ fontSize: 12 }}>{fields.length}/{MAX_STANDALONE_FIELDS}</Text>}>
-                <FieldListEditor fields={fields} max={MAX_STANDALONE_FIELDS} showPreset={false}
+                <FormBuilder fields={fields} max={MAX_STANDALONE_FIELDS}
                   onChange={next => { setFields(next); setDirty(true); }}
                   renderExtra={f => {
                     const options = mappingOptions(f);
