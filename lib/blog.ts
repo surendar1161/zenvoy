@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-collect-a-deposit-from-a-client",
+    tag: "Guide",
+    title: "How to Collect a Deposit From a Client Before Work Starts",
+    excerpt: "How much to ask for, what to write in the proposal and contract, and six ways to take the payment, with the fees worked out.",
+    date: "December 27, 2026",
+    dateIso: "2026-12-27",
+    readTime: "7 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
