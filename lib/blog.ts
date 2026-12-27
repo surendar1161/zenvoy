@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "best-e-signature-tools-for-freelancers",
+    tag: "Roundup",
+    title: "5 Best E-Signature Tools for Freelancers in 2026",
+    excerpt: "SignWell, Dropbox Sign, PandaDoc, Docusign and SignToShip compared for people who send a few contracts a month, with free plan limits and yearly costs.",
+    date: "December 26, 2026",
+    dateIso: "2026-12-26",
+    readTime: "7 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
