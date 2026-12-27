@@ -7,6 +7,7 @@ import { ArrowLeftOutlined, WarningOutlined } from "@ant-design/icons";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import dynamic from "next/dynamic";
+import FormFieldsEditor from "@/components/FormFieldsEditor";
 
 const RichEditor = dynamic(() => import("@/components/RichEditor"), { ssr: false });
 
@@ -85,6 +86,7 @@ export default function ProposalEditorPage() {
           style={{ margin: "16px 16px 0" }}
         />
       )}
+      <FormFieldsEditor documentId={id} documentType="proposal" locked={!!isAccepted} />
       <RichEditor
         content={proposal.proposal_text ?? ""}
         documentId={id}

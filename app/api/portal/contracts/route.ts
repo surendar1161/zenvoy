@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isMissingColumnError } from "@/lib/form-fields";
 import { escapeLike, getPortalAdminClient, isValidPortalToken } from "@/lib/portal-server";
 
 // Contracts shown in a client portal, found by token. See lib/portal-server.ts.
@@ -32,13 +33,17 @@ export async function GET(req: NextRequest) {
   const clientName = (portal.client_name ?? "").trim();
   if (!clientName) return NextResponse.json([]);
 
-  const { data, error } = await db
+  // form_fields / form_answers come from update-34; retry without them if it is not applied yet.
+  const query = (columns: string) => db
     .from("contracts")
-    .select("id, contract_type_name, governing_law, party_a_name, party_a_role, party_b_name, party_b_role, contract_text, status, signed_at, signer_name, created_at, category")
+    .select(columns)
     .eq("user_id", portal.user_id)
     .in("status", ["reviewed", "signed"])
     .ilike("party_b_name", escapeLike(clientName))
     .order("created_at", { ascending: false });
+  const BASE_COLUMNS = "id, contract_type_name, governing_law, party_a_name, party_a_role, party_b_name, party_b_role, contract_text, status, signed_at, signer_name, created_at, category";
+  let { data, error } = await query(`${BASE_COLUMNS}, form_fields, form_answers`);
+  if (error && isMissingColumnError(error)) ({ data, error } = await query(BASE_COLUMNS));
 
   if (error) {
     // Report real failures instead of hiding them as "not found".

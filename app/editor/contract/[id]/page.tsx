@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { Button, Result, Spin } from "antd";
 import { createClient } from "@/lib/supabase/client";
 import dynamic from "next/dynamic";
+import FormFieldsEditor from "@/components/FormFieldsEditor";
 
 const RichEditor = dynamic(() => import("@/components/RichEditor"), { ssr: false });
 
@@ -65,6 +66,7 @@ export default function ContractEditorPage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas">
+      <FormFieldsEditor documentId={id} documentType="contract" locked={false} />
       <RichEditor
         content={contract.contract_text ?? ""}
         documentId={id}

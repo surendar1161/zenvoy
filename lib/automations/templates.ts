@@ -119,4 +119,18 @@ export const AUTOMATION_TEMPLATES: AutomationTemplate[] = [
       },
     ],
   },
+  {
+    id: "form-intake-task",
+    name: "New Form Response → Task",
+    description: "When someone fills in one of your forms, create a task to review it and a notification.",
+    icon: "FormOutlined",
+    trigger_type: "form_submitted",
+    conditions: [],
+    actions: [
+      {
+        type: "create_task",
+        config: { title: "Review {{formTitle}} response from {{respondentName}}" },
+      },
+    ],
+  },
 ];

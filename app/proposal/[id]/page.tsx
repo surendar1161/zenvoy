@@ -190,5 +190,7 @@ function buildFromRow(row: Record<string, unknown>): ProposalData {
     signerName: (row.signer_name ?? undefined) as string | undefined,
     schedulingLink: (row.scheduling_link ?? null) as string | null,
     showScheduling: row.show_scheduling !== false,
+    formFields: row.form_fields ?? [],
+    formAnswers: row.form_answers ?? null,
   };
 }

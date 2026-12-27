@@ -38,6 +38,9 @@ export interface ProposalData {
   signerName?: string;
   schedulingLink?: string | null;
   showScheduling?: boolean;
+  /** Client form fields and answers (PRD 11), straight from the row. */
+  formFields?: unknown;
+  formAnswers?: unknown;
 }
 
 interface Props {
@@ -268,6 +271,8 @@ export default function BrandedProposalView({ data, showBadge = false }: Props) 
           signedAt={data.signedAt}
           signerName={data.signerName}
           primaryColor={brand.primaryColor}
+          formFields={data.formFields}
+          formAnswers={data.formAnswers}
           onSigned={() => setSigned(true)}
         />
       </div>

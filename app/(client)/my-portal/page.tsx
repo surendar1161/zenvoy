@@ -39,8 +39,8 @@ interface PMsg { id: string; sender: string; sender_name: string | null; content
 interface PInvoice { id: string; invoice_number: string | null; title: string; total: number; currency: string; status: string; due_date: string | null; payment_link: string | null; created_at: string; }
 interface ProjectTask { id: string; title: string; status: string; }
 interface Activity { id: string; actor: string; actor_name: string | null; event_type: string; description: string; created_at: string; }
-interface PContract { id: string; title: string | null; contract_type: string | null; party_a_name: string | null; party_b_name: string | null; governing_law: string | null; contract_text: string | null; status: string; signed_at: string | null; signer_name: string | null; created_at: string; }
-interface PProposal { id: string; client_name: string | null; project_type: string | null; proposal_text: string | null; tiers: unknown; total_budget: number | null; currency: string | null; status: string; signed_at: string | null; signer_name: string | null; accepted_at: string | null; created_at: string; freelancer_name: string | null; }
+interface PContract { id: string; title: string | null; contract_type: string | null; party_a_name: string | null; party_b_name: string | null; governing_law: string | null; contract_text: string | null; status: string; signed_at: string | null; signer_name: string | null; created_at: string; form_fields?: unknown; form_answers?: unknown; }
+interface PProposal { id: string; client_name: string | null; project_type: string | null; proposal_text: string | null; tiers: unknown; total_budget: number | null; currency: string | null; status: string; signed_at: string | null; signer_name: string | null; accepted_at: string | null; created_at: string; freelancer_name: string | null; form_fields?: unknown; form_answers?: unknown; }
 
 const FILE_ICONS: Record<string, string> = { contract: "📄", invoice: "💰", design: "🎨", image: "🖼️", document: "📝", general: "📎" };
 const APPROVAL_CONFIG = {
@@ -525,6 +525,8 @@ export default function MyPortalPage() {
                 signedAt={c.signed_at ?? undefined}
                 signerName={c.signer_name ?? undefined}
                 primaryColor={primary}
+                formFields={c.form_fields}
+                formAnswers={c.form_answers}
                 onSigned={() => setContracts(prev => prev.map(x => x.id === c.id ? { ...x, signed_at: new Date().toISOString(), signer_name: clientName || "Client", status: "signed" } : x))}
               />
             </Card>
@@ -573,6 +575,8 @@ export default function MyPortalPage() {
                       signedAt={p.signed_at ?? undefined}
                       signerName={p.signer_name ?? undefined}
                       primaryColor={primary}
+                      formFields={p.form_fields}
+                      formAnswers={p.form_answers}
                       onSigned={() => setProposals(prev => prev.map(x => x.id === p.id ? { ...x, signed_at: new Date().toISOString(), signer_name: clientName || "Client" } : x))}
                     />
                   </>

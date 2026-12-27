@@ -24,10 +24,11 @@ interface Portal { id: string; token: string; title: string | null; client_name:
 interface PFile { id: string; name: string; size_bytes: number | null; category: string; storage_url: string | null; uploaded_by: string; created_at: string; approval_status?: string; }
 interface PMsg { id: string; sender: string; sender_name: string | null; content: string; created_at: string; }
 interface PInvoice { id: string; invoice_number: string | null; title: string; line_items: { description: string; quantity: number; unit_price: number; amount: number }[]; total: number; currency: string; status: string; due_date: string | null; payment_link: string | null; }
-interface PContract { id: string; title: string | null; contract_type: string | null; party_a_name: string | null; party_b_name: string | null; governing_law: string | null; contract_text: string | null; status: string; signed_at: string | null; signer_name: string | null; created_at: string; }
-interface PProposal { id: string; client_name: string | null; project_type: string | null; proposal_text: string | null; tiers: unknown; total_budget: number | null; currency: string | null; status: string; signed_at: string | null; signer_name: string | null; accepted_at: string | null; created_at: string; freelancer_name: string | null; }
+interface PContract { id: string; title: string | null; contract_type: string | null; party_a_name: string | null; party_b_name: string | null; governing_law: string | null; contract_text: string | null; status: string; signed_at: string | null; signer_name: string | null; created_at: string; form_fields?: unknown; form_answers?: unknown; }
+interface PProposal { id: string; client_name: string | null; project_type: string | null; proposal_text: string | null; tiers: unknown; total_budget: number | null; currency: string | null; status: string; signed_at: string | null; signer_name: string | null; accepted_at: string | null; created_at: string; freelancer_name: string | null; form_fields?: unknown; form_answers?: unknown; }
 // Shape returned by GET /api/portal/data (token-based, served with the service-role key on the server).
-interface PortalData { portal?: Partial<Portal>; files?: PFile[]; messages?: PMsg[]; invoices?: PInvoice[]; schedulingLink?: string | null; }
+interface PortalForm { title: string; description: string | null; url: string; }
+interface PortalData { portal?: Partial<Portal>; files?: PFile[]; messages?: PMsg[]; invoices?: PInvoice[]; forms?: PortalForm[]; schedulingLink?: string | null; }
 
 const MESSAGE_POLL_MS = 8000;
 
@@ -58,6 +59,7 @@ export default function ClientPortalPage() {
   const [clientName, setClientName] = useState("");
   const [sending, setSending] = useState(false);
   const [schedulingLink, setSchedulingLink] = useState<string | null>(null);
+  const [portalForms, setPortalForms] = useState<PortalForm[]>([]);
   const [msgApi, ctx] = message.useMessage();
   const chatEndRef = useRef<HTMLDivElement>(null);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -89,6 +91,7 @@ export default function ClientPortalPage() {
     setMessages(data.messages ?? []);
     setInvoices(data.invoices ?? []);
     setSchedulingLink(data.schedulingLink ?? null);
+    setPortalForms(data.forms ?? []);
 
     // Fetch contracts and proposals via portal API
     const [contractsRes, proposalsRes] = await Promise.all([
@@ -251,6 +254,20 @@ export default function ClientPortalPage() {
                 </Card>
               ))}
             </div>
+            {/* Forms to fill in (PRD 38) */}
+            {portalForms.length > 0 && (
+              <Card title="📝 Forms to fill in" data-testid="portal-forms" style={{ borderRadius: 14, border: "1px solid #e2e8f0", marginBottom: 20 }} styles={{ body: { padding: "8px 20px" } }}>
+                {portalForms.map(f => (
+                  <div key={f.url} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0", borderBottom: "1px solid #f8fafc" }}>
+                    <div style={{ flex: 1 }}>
+                      <Text strong style={{ fontSize: 14 }}>{f.title}</Text>
+                      {f.description && <Text type="secondary" style={{ display: "block", fontSize: 12 }} ellipsis>{f.description}</Text>}
+                    </div>
+                    <a href={f.url} target="_blank" rel="noopener noreferrer"><Button size="small" type="primary" style={{ borderRadius: 6, background: primary, borderColor: primary }}>Open</Button></a>
+                  </div>
+                ))}
+              </Card>
+            )}
             {/* Recent files */}
             {files.length > 0 && (
               <Card title="Recent Files" style={{ borderRadius: 14, border: "1px solid #e2e8f0", marginBottom: 20 }} styles={{ body: { padding: "8px 20px" } }}>
@@ -384,6 +401,8 @@ export default function ClientPortalPage() {
                   signedAt={c.signed_at ?? undefined}
                   signerName={c.signer_name ?? undefined}
                   primaryColor={primary}
+                  formFields={c.form_fields}
+                  formAnswers={c.form_answers}
                   onSigned={() => setContracts(prev => prev.map(x => x.id === c.id ? { ...x, signed_at: new Date().toISOString(), signer_name: clientName || portal.client_name || "Client", status: "signed" } : x))}
                 />
               </Card>
@@ -431,6 +450,8 @@ export default function ClientPortalPage() {
                         signedAt={p.signed_at ?? undefined}
                         signerName={p.signer_name ?? undefined}
                         primaryColor={primary}
+                        formFields={p.form_fields}
+                        formAnswers={p.form_answers}
                         onSigned={() => setProposals(prev => prev.map(x => x.id === p.id ? { ...x, signed_at: new Date().toISOString(), signer_name: clientName || portal.client_name || "Client" } : x))}
                       />
                     </>

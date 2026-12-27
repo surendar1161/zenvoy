@@ -5,7 +5,7 @@ import { ConfigProvider, Layout, Menu, Button, Dropdown, Tooltip } from "antd";
 import type { MenuProps } from "antd";
 import {
   HomeOutlined, FileTextOutlined,
-  AppstoreOutlined, SettingOutlined,
+  AppstoreOutlined, SettingOutlined, FormOutlined,
   PlusOutlined, LogoutOutlined, SafetyCertificateOutlined,
   BookOutlined, BarChartOutlined, CreditCardOutlined, TeamOutlined,
   GlobalOutlined, FolderOpenOutlined, MenuFoldOutlined, MenuUnfoldOutlined,
@@ -78,6 +78,7 @@ const BASE_NAV: MenuProps["items"] = [
     children: [
       { key: "/automations", icon: <ThunderboltOutlined />,       label: <Link href="/automations">Automations</Link> },
       { key: "/bookings",    icon: <CalendarOutlined />,          label: <Link href="/bookings">Bookings</Link> },
+      { key: "/forms",       icon: <FormOutlined />,              label: <Link href="/forms">Forms</Link> },
       { key: "/templates",   icon: <AppstoreOutlined />,          label: <Link href="/templates">Templates</Link> },
     ],
   },

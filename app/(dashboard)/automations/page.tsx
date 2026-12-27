@@ -7,7 +7,7 @@ import {
 import {
   ThunderboltOutlined, PlusOutlined, DeleteOutlined, EditOutlined,
   CheckCircleOutlined, WarningOutlined, ClockCircleOutlined,
-  EyeOutlined, DollarOutlined, FileProtectOutlined,
+  EyeOutlined, DollarOutlined, FileProtectOutlined, FormOutlined,
 } from "@ant-design/icons";
 import type { TableColumnsType } from "antd";
 import AutomationBuilder from "@/components/AutomationBuilder";
@@ -25,19 +25,21 @@ const TRIGGER_LABELS: Record<string, string> = {
   invoice_overdue: "Invoice Overdue", invoice_sent: "Invoice Sent",
   payment_received: "Payment Received", payment_failed: "Payment Failed",
   proposal_follow_up: "Proposal Follow-up",
+  form_submitted: "Form Submitted",
 };
 
 const TRIGGER_COLORS: Record<string, string> = {
   proposal_accepted: "green", proposal_viewed: "blue", proposal_signed: "green",
   proposal_declined: "red", contract_signed: "green", invoice_paid: "green",
   invoice_overdue: "red", invoice_sent: "blue", payment_received: "green", payment_failed: "red",
-  proposal_follow_up: "orange",
+  proposal_follow_up: "orange", form_submitted: "purple",
 };
 
 const ICON_MAP: Record<string, React.ReactNode> = {
   FileProtectOutlined: <FileProtectOutlined />, ClockCircleOutlined: <ClockCircleOutlined />,
   DollarOutlined: <DollarOutlined />, EyeOutlined: <EyeOutlined />,
   CheckCircleOutlined: <CheckCircleOutlined />, WarningOutlined: <WarningOutlined />,
+  FormOutlined: <FormOutlined />,
 };
 
 interface Automation {
