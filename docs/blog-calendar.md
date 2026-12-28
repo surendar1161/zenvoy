@@ -6,7 +6,7 @@ Kept up to date by the daily blog agent. Newest entries first.
 
 | Date | Title | Slug | Pull request | Main competitor | Primary keyword |
 |---|---|---|---|---|---|
-| 2026-12-28 | Moxie vs SignToShip for Freelance Consultants | `moxie-vs-signtoship-freelance-consultants` | Pending | Moxie | Moxie vs SignToShip |
+| 2026-12-28 | Moxie vs SignToShip for Freelance Consultants | `moxie-vs-signtoship-freelance-consultants` | [#13](https://github.com/surendar1161/zenvoy/pull/13) | Moxie | Moxie vs SignToShip |
 | 2026-12-25 | Dubsado vs SignToShip for Solo Designers | `dubsado-vs-signtoship-solo-designers` | [#6](https://github.com/surendar1161/zenvoy/pull/6) | Dubsado | Dubsado vs SignToShip |
 
 ## Competitors covered
