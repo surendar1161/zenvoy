@@ -17,6 +17,8 @@ import { createClient } from "@/lib/supabase/client";
 import ClientSelect from "@/components/ClientSelect";
 import type { ClientOption } from "@/components/ClientSelect";
 import dayjs from "dayjs";
+import { advanceError, advancePaid, amountCollected, balanceDue, paymentDetailRows, roundMoney, type InvoiceDetails } from "@/lib/invoice-payments";
+import { loadInvoiceDetails } from "@/lib/invoice-details-store";
 import { Page, PageHeader, Stat, EmptyState, StatusPill } from "@/components/app/ui";
 import { Button as BrandButton } from "@/components/site/ui";
 
@@ -28,7 +30,7 @@ interface LineItem { description: string; quantity: number; unit_price: number; 
 interface Invoice {
   id: string; invoice_number: string | null; title: string;
   client_id: string | null; currency: string; subtotal: number;
-  tax_rate: number; tax_amount: number; discount: number; total: number;
+  tax_rate: number; tax_amount: number; discount: number; total: number; amount_paid?: number;
   status: string; due_date: string | null; paid_at: string | null;
   payment_link: string | null; notes: string | null;
   is_recurring: boolean; recurrence: string | null;
@@ -45,6 +47,7 @@ export default function InvoicesPage() {
   const [lineItems, setLineItems] = useState<LineItem[]>([{ description: "", quantity: 1, unit_price: 0, amount: 0 }]);
   const [selectedClient, setSelectedClient] = useState<ClientOption | null>(null);
   const [msgApi, ctx]           = message.useMessage();
+  const [savedDetails, setSavedDetails] = useState<InvoiceDetails | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
   useEffect(() => { load(); }, []);
@@ -58,6 +61,8 @@ export default function InvoicesPage() {
     if (error) msgApi.error(error.message);
     else setInvoices((data ?? []) as Invoice[]);
     setLoading(false);
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) setSavedDetails(await loadInvoiceDetails(supabase, user.id));
   }
 
   function updateLine(idx: number, field: keyof LineItem, val: string | number) {
@@ -72,8 +77,11 @@ export default function InvoicesPage() {
   const subtotal  = lineItems.reduce((s, l) => s + l.amount, 0);
   const taxRate   = Form.useWatch("tax_rate", form) ?? 0;
   const discount  = Form.useWatch("discount", form) ?? 0;
-  const taxAmount = subtotal * (taxRate / 100);
-  const total     = subtotal + taxAmount - discount;
+  const advance   = Form.useWatch("amount_paid", form) ?? 0;
+  const formCur   = Form.useWatch("currency", form) ?? "USD";
+  const taxAmount = roundMoney(subtotal * (taxRate / 100));
+  const total     = roundMoney(subtotal + taxAmount - discount);
+  const balance   = roundMoney(total - advance);
 
   async function create() {
     const values = await form.validateFields();
@@ -81,6 +89,8 @@ export default function InvoicesPage() {
       msgApi.error("Add at least one line item with a value greater than zero.");
       return;
     }
+    const badAdvance = advanceError(advance, total);
+    if (badAdvance) { msgApi.error(badAdvance); return; }
     setSaving(true);
     const supabase = createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -97,6 +107,8 @@ export default function InvoicesPage() {
       nextInvoiceAt = new Date(base.getTime() + (map[values.recurrence] ?? 30) * 86400000).toISOString();
     }
 
+    const paidInFull = advance > 0 && balance === 0;
+    const details = await loadInvoiceDetails(supabase, user.id);
     const { data, error } = await supabase.from("invoices").insert({
       user_id:        user.id,
       client_id:      selectedClient?.id ?? null,
@@ -106,7 +118,11 @@ export default function InvoicesPage() {
       subtotal, tax_rate: taxRate, tax_amount: taxAmount,
       discount, total,
       currency:       values.currency ?? "USD",
-      status:         "draft",
+      status:         paidInFull ? "paid" : "draft",
+      // Sent only when used, so plain invoices still save on a database without update-36.
+      ...(paidInFull ? { paid_at: new Date().toISOString() } : {}),
+      ...(advance > 0 ? { amount_paid: roundMoney(advance) } : {}),
+      ...(details ? { payment_details: details } : {}),
       due_date:       values.due_date?.toISOString() ?? null,
       notes:          values.notes ?? null,
       payment_link:   values.payment_link ?? null,
@@ -147,8 +163,8 @@ export default function InvoicesPage() {
   }
 
   // Summary stats
-  const total_outstanding = invoices.filter(i => ["sent","viewed","overdue"].includes(i.status)).reduce((s, i) => s + i.total, 0);
-  const total_paid        = invoices.filter(i => i.status === "paid").reduce((s, i) => s + i.total, 0);
+  const total_outstanding = invoices.filter(i => ["sent","viewed","overdue"].includes(i.status)).reduce((s, i) => s + balanceDue(i), 0);
+  const total_paid        = invoices.reduce((s, i) => s + amountCollected(i), 0);
   const overdue_count     = invoices.filter(i => i.status === "overdue" || (i.due_date && new Date(i.due_date) < new Date() && i.status !== "paid")).length;
   const cur               = invoices[0]?.currency ?? "USD";
 
@@ -168,7 +184,14 @@ export default function InvoicesPage() {
     },
     {
       title: "Amount", key: "total", width: 140,
-      render: (_, i) => <Text strong style={{ color: "#10b981", fontSize: 15 }}>{i.currency} {i.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</Text>,
+      render: (_, i) => (
+        <div>
+          <Text strong style={{ color: "#10b981", fontSize: 15 }}>{i.currency} {i.total.toLocaleString(undefined, { minimumFractionDigits: 2 })}</Text>
+          {advancePaid(i) > 0 && i.status !== "paid" && (
+            <Text type="secondary" style={{ display: "block", fontSize: 12 }}>Balance {balanceDue(i).toLocaleString(undefined, { minimumFractionDigits: 2 })}</Text>
+          )}
+        </div>
+      ),
     },
     {
       title: "Status", key: "status", width: 130,
@@ -293,8 +316,8 @@ export default function InvoicesPage() {
               <Row gutter={[8, 0]} key={idx} style={{ marginBottom: 8, alignItems: "center" }}>
                 <Col span={10}><Input placeholder="Description" value={item.description} onChange={e => updateLine(idx, "description", e.target.value)} style={{ borderRadius: 6 }} /></Col>
                 <Col span={4}><InputNumber placeholder="Qty" value={item.quantity} min={1} onChange={v => updateLine(idx, "quantity", v ?? 1)} style={{ width: "100%", borderRadius: 6 }} /></Col>
-                <Col span={5}><InputNumber placeholder="Rate" value={item.unit_price} min={0} prefix="$" onChange={v => updateLine(idx, "unit_price", v ?? 0)} style={{ width: "100%", borderRadius: 6 }} /></Col>
-                <Col span={4}><Text strong style={{ display: "block", textAlign: "right", color: "#10b981", fontSize: 14 }}>${item.amount.toFixed(2)}</Text></Col>
+                <Col span={5}><InputNumber placeholder="Rate" value={item.unit_price} min={0} onChange={v => updateLine(idx, "unit_price", v ?? 0)} style={{ width: "100%", borderRadius: 6 }} /></Col>
+                <Col span={4}><Text strong style={{ display: "block", textAlign: "right", color: "#10b981", fontSize: 14 }}>{item.amount.toFixed(2)}</Text></Col>
                 <Col span={1}>
                   {lineItems.length > 1 && <Button type="text" danger size="small" icon={<DeleteOutlined />} onClick={() => setLineItems(p => p.filter((_, i) => i !== idx))} />}
                 </Col>
@@ -307,13 +330,22 @@ export default function InvoicesPage() {
           <div style={{ background: "#f0fdf4", borderRadius: 10, padding: "12px 16px", marginBottom: 16 }}>
             <Row gutter={16}>
               <Col span={8}><Form.Item name="tax_rate" label="Tax %" style={{ marginBottom: 0 }}><InputNumber min={0} max={100} style={{ width: "100%" }} placeholder="0" /></Form.Item></Col>
-              <Col span={8}><Form.Item name="discount" label="Discount ($)" style={{ marginBottom: 0 }}><InputNumber min={0} style={{ width: "100%" }} placeholder="0" /></Form.Item></Col>
+              <Col span={8}><Form.Item name="discount" label={`Discount (${formCur})`} style={{ marginBottom: 0 }}><InputNumber min={0} style={{ width: "100%" }} placeholder="0" /></Form.Item></Col>
               <Col span={8} style={{ display: "flex", alignItems: "flex-end" }}>
                 <div style={{ paddingBottom: 1 }}>
                   <Text type="secondary" style={{ fontSize: 12 }}>Total</Text>
                   <div style={{ fontSize: 22, fontWeight: 900, color: "#10b981" }}>
-                    ${total.toFixed(2)}
+                    {formCur} {total.toFixed(2)}
                   </div>
+                </div>
+              </Col>
+            </Row>
+            <Row gutter={16} style={{ marginTop: 12 }}>
+              <Col span={16}><Form.Item name="amount_paid" label={`Advance already paid (${formCur})`} style={{ marginBottom: 0 }}><InputNumber min={0} precision={2} style={{ width: "100%" }} placeholder="0" /></Form.Item></Col>
+              <Col span={8} style={{ display: "flex", alignItems: "flex-end" }}>
+                <div>
+                  <Text type="secondary" style={{ fontSize: 12 }}>Balance due</Text>
+                  <div style={{ fontSize: 16, fontWeight: 700 }}>{formCur} {Math.max(0, balance).toFixed(2)}</div>
                 </div>
               </Col>
             </Row>
@@ -335,6 +367,13 @@ export default function InvoicesPage() {
           <Form.Item name="notes" label={<Text strong style={{ fontSize: 13 }}>Notes / Payment Terms</Text>}>
             <Input.TextArea rows={2} placeholder="Payment due within 14 days. Bank transfer or card accepted." style={{ borderRadius: 8 }} />
           </Form.Item>
+
+          <Text type="secondary" style={{ display: "block", fontSize: 13, marginBottom: 16 }}>
+            {paymentDetailRows(savedDetails).length > 0
+              ? "Your saved bank details will be printed on this invoice. "
+              : "No bank details saved yet, so clients will not see where to transfer money. "}
+            <Link href="/settings?tab=payments" className="font-semibold text-brand-600">Edit in Settings</Link>
+          </Text>
 
           {/* Recurring */}
           <Card style={{ borderRadius: 12, border: "1px solid #e2e8f0" }} styles={{ body: { padding: 16 } }}>

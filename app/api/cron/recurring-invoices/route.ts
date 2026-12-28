@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 import { calculateNextDate, cloneInvoiceData, generateInvoiceNumber } from "@/lib/recurring";
 import type { Recurrence, InvoiceRow } from "@/lib/recurring";
+import { balanceDue } from "@/lib/invoice-payments";
 import { sendNotificationEmail } from "@/lib/email";
 import { executeAutomations } from "@/lib/automations/engine";
 
@@ -88,7 +89,7 @@ export async function GET(req: NextRequest) {
   // 2. Detect overdue invoices and update status
   const { data: overdueInvoices } = await db
     .from("invoices")
-    .select("id, user_id, invoice_number, total, currency, due_date, client_id, clients(name)")
+    .select("*, clients(name)")
     .in("status", ["sent", "viewed"])
     .lt("due_date", now)
     .limit(200);
@@ -104,14 +105,14 @@ export async function GET(req: NextRequest) {
       sendNotificationEmail(inv.user_id, "invoice_overdue", {
         clientName,
         invoiceNumber: inv.invoice_number ?? "",
-        amount: `${inv.currency} ${inv.total}`,
+        amount: `${inv.currency} ${balanceDue(inv)}`,
         daysPastDue,
       }).catch(console.error);
 
       executeAutomations(inv.user_id, "invoice_overdue", {
         clientName,
         invoiceNumber: inv.invoice_number ?? "",
-        amount: `${inv.currency} ${inv.total}`,
+        amount: `${inv.currency} ${balanceDue(inv)}`,
         daysPastDue,
         documentId: inv.id,
       }).catch(console.error);
