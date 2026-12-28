@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "moxie-vs-signtoship-freelance-consultants",
+    tag: "Comparison",
+    title: "Moxie vs SignToShip for Freelance Consultants",
+    excerpt: "Both start at $12 a month. We compare proposals, retainers, hourly billing and signatures, including where Moxie is the better choice.",
+    date: "December 28, 2026",
+    dateIso: "2026-12-28",
+    readTime: "7 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
