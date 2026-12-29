@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import InstallRunwayBadge from "./InstallRunwayBadge";
 
 const COLS = [
   { h: "Product", l: [["AI proposals", "/ai-proposal-generator"], ["Contracts", "/features/contracts"], ["E-signatures", "/features/e-signatures"], ["Invoicing", "/features/invoicing"], ["Client portal", "/features/client-portal"]] },
@@ -21,6 +22,7 @@ export default function Footer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="https://www.quicktoolz.com/badges/featured-light.svg" alt="Featured on QuickToolz" width={180} height={54} loading="lazy" />
             </a>
+            <InstallRunwayBadge />
           </div>
         </div>
         {COLS.map(c => (
