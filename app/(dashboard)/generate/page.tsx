@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { Button, Card, Space, Typography, Segmented } from "antd";
 import GenerateClient from "@/components/GenerateClient";
 import { Page, PageHeader } from "@/components/app/ui";
+import { sanitizeHtml } from "@/lib/sanitize";
 import dynamic from "next/dynamic";
 
 const ProposalFormSimple = dynamic(() => import("@/components/ProposalFormSimple"), { ssr: false });
@@ -96,7 +97,7 @@ function GeneratePageClient() {
               maxHeight: 500,
               overflow: "auto",
             }}
-            dangerouslySetInnerHTML={{ __html: proposal }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(proposal) }}
           />
 
           <Space size={12}>

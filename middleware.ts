@@ -56,7 +56,9 @@ export async function middleware(request: NextRequest) {
   if (!user && (isFreelancerRoute || isClientRoute)) {
     const url = request.nextUrl.clone();
     url.pathname = "/sign-in";
-    url.searchParams.set("redirect", path);
+    // Keep the query (client, template or job details) so it survives sign-in.
+    url.search = "";
+    url.searchParams.set("redirect", `${path}${request.nextUrl.search}`);
     return NextResponse.redirect(url);
   }
 

@@ -34,6 +34,7 @@ import { MilestoneEditor } from "@/components/MilestoneBuilder";
 import ClientSelect from "@/components/ClientSelect";
 import type { ClientOption } from "@/components/ClientSelect";
 import { clearHandoff, loadHandoff } from "@/lib/preview-handoff";
+import { parseExtData } from "@/lib/generate-prefill";
 import { trackEvent } from "@/lib/analytics";
 
 const { Title, Text } = Typography;
@@ -140,23 +141,9 @@ export default function GenerateClient() {
       }
     }
 
-    // Chrome extension pre-fill — ?ext_data=<base64-encoded-JSON>
-    const extData = searchParams.get("ext_data");
-    if (extData) {
-      try {
-        const parsed = JSON.parse(atob(extData));
-        setForm(f => ({
-          ...f,
-          clientName:         parsed.clientName        || f.clientName,
-          clientCompany:      parsed.clientCompany     || f.clientCompany,
-          projectType:        parsed.projectType       || f.projectType,
-          projectDescription: parsed.projectDescription|| f.projectDescription,
-          deliverables:       parsed.deliverables      || f.deliverables,
-          timeline:           parsed.timeline          || f.timeline,
-          totalBudget:        parsed.budget            || f.totalBudget,
-        }));
-      } catch { /* ignore malformed ext_data */ }
-    }
+    // Browser extension pre-fill — ?ext_data=<base64-encoded JSON>
+    const ext = parseExtData(searchParams.get("ext_data"), PROJECT_TYPES);
+    if (Object.keys(ext).length > 0) setForm(f => ({ ...f, ...ext }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
