@@ -32,6 +32,7 @@ export async function GET() {
 - Dubsado vs SignToShip for solo designers: ${APP_URL}/blog/dubsado-vs-signtoship-solo-designers
 - Guides: ${APP_URL}/guides
 - Blog: ${APP_URL}/blog
+- Blog RSS feed: ${APP_URL}/blog/feed.xml
 
 ## Alternatives
 
