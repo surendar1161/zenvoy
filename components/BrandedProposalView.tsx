@@ -36,7 +36,7 @@ export interface ProposalData {
   alreadySigned?: boolean;
   signedAt?: string;
   signerName?: string;
-  schedulingLink?: string | null;
+  signerEmail?: string;
   showScheduling?: boolean;
   /** Client form fields and answers (PRD 11), straight from the row. */
   formFields?: unknown;
@@ -131,6 +131,20 @@ export default function BrandedProposalView({ data, showBadge = false }: Props) 
   const [selectedTier, setSelectedTier] = useState(data.tiers.find(t => t.recommended)?.id ?? data.tiers[0]?.id ?? "");
   const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [signed, setSigned] = useState(data.alreadySigned ?? false);
+  const [signerEmail, setSignerEmail] = useState(data.signerEmail);
+  const [schedulingLink, setSchedulingLink] = useState<string | null>(null);
+
+  // The freelancer's booking link comes from the server: clients can't read the freelancer's profile.
+  useEffect(() => {
+    if (!signed || data.showScheduling === false) return;
+    let cancelled = false;
+    fetch(`/api/scheduling?proposal=${encodeURIComponent(data.id)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(j => { if (!cancelled) setSchedulingLink(j?.link ?? null); })
+      .catch(() => { /* the proposal still works without the booking section */ });
+    return () => { cancelled = true; };
+  }, [signed, data.id, data.showScheduling]);
+
   const sections = parseSections(data.proposalText);
 
   const activeTier = data.tiers.find(t => t.id === selectedTier);
@@ -273,16 +287,19 @@ export default function BrandedProposalView({ data, showBadge = false }: Props) 
           primaryColor={brand.primaryColor}
           formFields={data.formFields}
           formAnswers={data.formAnswers}
-          onSigned={() => setSigned(true)}
+          onSigned={(details) => { if (details?.email) setSignerEmail(details.email); setSigned(true); }}
+          onAccepted={() => setSigned(true)}
         />
       </div>
 
       {/* Scheduling — shown after signing */}
-      {signed && data.schedulingLink && data.showScheduling !== false && (
+      {signed && schedulingLink && (
         <div className="max-w-4xl mx-auto px-6 sm:px-10 py-12 border-t border-gray-100">
           <SchedulingEmbed
-            link={data.schedulingLink}
+            link={schedulingLink}
+            source={{ proposalId: data.id }}
             clientName={data.clientName || data.clientCompany}
+            clientEmail={signerEmail}
             primaryColor={brand.primaryColor}
           />
         </div>

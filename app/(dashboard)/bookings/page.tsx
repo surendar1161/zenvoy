@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  Button, Card, DatePicker, Form, Input, Modal, Select, Space, Spin,
+  Button, Card, Checkbox, DatePicker, Form, Input, Modal, Select, Space, Spin,
   Table, Tabs, Tag, Tooltip, Typography, message,
 } from "antd";
 import {
@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import ClientSelect, { type ClientOption } from "@/components/ClientSelect";
 import { Page, PageHeader, EmptyState } from "@/components/app/ui";
 import { Button as BrandButton } from "@/components/site/ui";
+import type { ClientEmailResult } from "@/lib/booking-notify";
 
 const { Text } = Typography;
 
@@ -46,6 +47,10 @@ const STATUS_CONFIG: Record<string, { color: string; icon: React.ReactNode }> = 
   no_show: { color: "orange", icon: <ExclamationCircleOutlined /> },
 };
 
+/** Whether the client can still be told about this meeting: it has a time ahead and was not closed. */
+const isUpcoming = (b: Pick<Booking, "scheduled_at" | "status">) =>
+  !!b.scheduled_at && dayjs(b.scheduled_at).isAfter(dayjs()) && ["pending", "confirmed"].includes(b.status);
+
 export default function BookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,6 +59,7 @@ export default function BookingsPage() {
   const [editTarget, setEditTarget] = useState<Booking | null>(null);
   const [saving, setSaving] = useState(false);
   const [selectedClient, setSelectedClient] = useState<ClientOption | null>(null);
+  const [notifyClient, setNotifyClient] = useState(true);
   const [form] = Form.useForm();
   const [msgApi, ctx] = message.useMessage();
 
@@ -69,12 +75,15 @@ export default function BookingsPage() {
   function openCreate() {
     setEditTarget(null);
     setSelectedClient(null);
+    setNotifyClient(true);
     form.resetFields();
     setModalOpen(true);
   }
 
   function openEdit(b: Booking) {
     setEditTarget(b);
+    // Calls booked on Calendly or similar are already confirmed to the client by that tool.
+    setNotifyClient(b.source === "manual");
     setSelectedClient(b.client_id ? { id: b.client_id, name: b.client_name ?? "", company: null, email: b.client_email, phone: null, avatar_color: "#94a3b8" } : null);
     form.setFieldsValue({
       title: b.title,
@@ -90,6 +99,12 @@ export default function BookingsPage() {
     setModalOpen(true);
   }
 
+  /** Say what really happened: saved, and whether the client's email went out. */
+  function showSaved(saved: string, email?: ClientEmailResult) {
+    if (email?.failed) msgApi.warning(`${saved}, but the client was not emailed. ${email.error ?? ""}`, 6);
+    else msgApi.success(email?.sent ? `${saved}. The client was emailed.` : saved);
+  }
+
   async function handleSave() {
     const values = await form.validateFields();
     setSaving(true);
@@ -103,6 +118,8 @@ export default function BookingsPage() {
       meeting_link: values.meeting_link || null,
       notes: values.notes || null,
       status: values.status ?? "pending",
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      notify_client: notifyClient,
     };
 
     const isEdit = !!editTarget;
@@ -113,25 +130,35 @@ export default function BookingsPage() {
     });
     setSaving(false);
 
+    const data = await res.json().catch(() => null);
     if (!res.ok) {
-      msgApi.error("Failed to save");
+      msgApi.error(data?.error ?? "Failed to save");
       return;
     }
 
     setModalOpen(false);
     loadBookings(tab);
-    msgApi.success(isEdit ? "Updated" : "Booking created");
+    showSaved(isEdit ? "Updated" : "Booking created", data?.client_email_result);
   }
 
-  async function deleteBooking(id: string) {
+  function deleteBooking(b: Booking) {
+    const canNotify = isUpcoming(b) && !!b.client_email;
+    let notify = canNotify && b.source === "manual";
     Modal.confirm({
       title: "Delete this booking?",
+      content: canNotify && (
+        <Checkbox defaultChecked={notify} onChange={e => { notify = e.target.checked; }}>
+          Email a cancellation to {b.client_email}
+        </Checkbox>
+      ),
       okText: "Delete",
       okType: "danger",
       onOk: async () => {
-        await fetch(`/api/bookings/${id}`, { method: "DELETE" });
-        setBookings(prev => prev.filter(b => b.id !== id));
-        msgApi.success("Deleted");
+        const res = await fetch(`/api/bookings/${b.id}${notify ? "?notify=1" : ""}`, { method: "DELETE" });
+        const data = await res.json().catch(() => null);
+        if (!res.ok) { msgApi.error(data?.error ?? "Failed to delete"); return; }
+        setBookings(prev => prev.filter(x => x.id !== b.id));
+        showSaved("Deleted", data?.client_email_result);
       },
     });
   }
@@ -155,7 +182,9 @@ export default function BookingsPage() {
             {new Date(b.scheduled_at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })} · {b.duration_minutes}min
           </Text>
         </div>
-      ) : <Text type="secondary" style={{ fontSize: 12 }}>Not scheduled</Text>,
+      ) : b.source === "manual"
+        ? <Text type="secondary" style={{ fontSize: 12 }}>Not scheduled</Text>
+        : <Button type="link" size="small" style={{ padding: 0, fontSize: 12 }} onClick={() => openEdit(b)}>Booked, add the time</Button>,
     },
     {
       title: "Status", key: "status", width: 120,
@@ -183,7 +212,7 @@ export default function BookingsPage() {
             <Button type="text" size="small" icon={<EditOutlined />} onClick={() => openEdit(b)} />
           </Tooltip>
           <Tooltip title="Delete">
-            <Button type="text" danger size="small" icon={<DeleteOutlined />} onClick={() => deleteBooking(b.id)} />
+            <Button type="text" danger size="small" icon={<DeleteOutlined />} onClick={() => deleteBooking(b)} />
           </Tooltip>
         </Space>
       ),
@@ -196,7 +225,7 @@ export default function BookingsPage() {
 
       <PageHeader
         title="Bookings"
-        sub="Manage meetings booked through proposals and portals."
+        sub="Meetings you add, and calls clients book from your proposals and portals."
         count={bookings.length}
         action={<BrandButton onClick={openCreate}><PlusOutlined /> Add Booking</BrandButton>}
       />
@@ -295,6 +324,19 @@ export default function BookingsPage() {
               ]} />
             </Form.Item>
           )}
+          <Form.Item noStyle shouldUpdate>
+            {({ getFieldValue }) => {
+              const email = getFieldValue("client_email");
+              const at = getFieldValue("scheduled_at");
+              const upcoming = (at && dayjs(at).isAfter(dayjs())) || (editTarget && isUpcoming(editTarget));
+              if (!email || !upcoming) return null;
+              return (
+                <Checkbox checked={notifyClient} onChange={e => setNotifyClient(e.target.checked)}>
+                  {editTarget ? `Email ${email} if the details change or it is cancelled` : `Email a calendar invite to ${email}`}
+                </Checkbox>
+              );
+            }}
+          </Form.Item>
         </Form>
       </Modal>
     </Page>

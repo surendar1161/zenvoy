@@ -1,71 +1,61 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Button, Typography } from "antd";
+import { useEffect, useState } from "react";
+import { Alert, Button, Typography } from "antd";
 import { CalendarOutlined, LinkOutlined } from "@ant-design/icons";
+import { buildSchedulingUrl, detectPlatform, readCalendlyBooking } from "@/lib/scheduling";
 
 const { Text } = Typography;
 
-type Platform = "calendly" | "cal_com" | "acuity" | "custom";
-
 interface Props {
   link: string;
-  platform?: Platform;
+  /** Where the client is, so the call is saved in the freelancer's Bookings. */
+  source: { proposalId: string } | { portalToken: string };
   clientName?: string;
   clientEmail?: string;
   primaryColor?: string;
 }
 
-function detectPlatform(url: string): Platform {
-  try {
-    const host = new URL(url).hostname;
-    if (host.includes("calendly.com")) return "calendly";
-    if (host.includes("cal.com")) return "cal_com";
-    if (host.includes("acuityscheduling.com") || host.includes("squarespacescheduling.com")) return "acuity";
-  } catch {}
-  return "custom";
-}
-
-function buildEmbedUrl(link: string, platform: Platform, clientName?: string, clientEmail?: string): string {
-  try {
-    const url = new URL(link);
-    if (platform === "calendly") {
-      if (clientName) url.searchParams.set("name", clientName);
-      if (clientEmail) url.searchParams.set("email", clientEmail);
-    } else if (platform === "cal_com") {
-      if (clientName) url.searchParams.set("name", clientName);
-      if (clientEmail) url.searchParams.set("email", clientEmail);
-    } else if (platform === "acuity") {
-      if (clientName) url.searchParams.set("firstName", clientName.split(" ")[0]);
-      if (clientEmail) url.searchParams.set("email", clientEmail);
-    }
-    return url.toString();
-  } catch {
-    return link;
-  }
-}
-
-function supportsIframe(platform: Platform): boolean {
-  return platform === "calendly" || platform === "cal_com";
-}
-
-export default function SchedulingEmbed({ link, platform, clientName, clientEmail, primaryColor = "#0ea5e9" }: Props) {
-  const detected = platform ?? detectPlatform(link);
-  const embedUrl = buildEmbedUrl(link, detected, clientName, clientEmail);
-  const canEmbed = supportsIframe(detected);
+export default function SchedulingEmbed({ link, source, clientName, clientEmail, primaryColor = "#0ea5e9" }: Props) {
+  const platform = detectPlatform(link);
+  const canEmbed = platform === "calendly" || platform === "cal_com";
+  // Only ever rendered after data loads in the browser, so window is available.
+  const embedDomain = typeof window === "undefined" ? undefined : window.location.hostname;
+  // Fixed when first shown: a new address would reload the scheduler while the client is using it.
+  const [embedUrl] = useState(() => buildSchedulingUrl(link, { name: clientName, email: clientEmail, embedDomain }));
   const [iframeLoaded, setIframeLoaded] = useState(false);
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [status, setStatus] = useState<"idle" | "saving" | "saved">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const [time, setTime] = useState("");
 
+  async function report(details: { eventUri?: string; scheduledAt?: string }) {
+    setStatus("saving");
+    setError(null);
+    try {
+      const res = await fetch("/api/scheduling/booked", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...source, ...details, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error);
+      setStatus("saved");
+    } catch (e) {
+      setStatus("idle");
+      setError((e instanceof Error && e.message) || "We couldn't pass this on. Please try again.");
+    }
+  }
+
+  // Calendly tells the page when a call is booked. Other tools don't, so the client confirms below.
   useEffect(() => {
-    if (detected !== "calendly") return;
+    if (platform !== "calendly") return;
     function onMessage(e: MessageEvent) {
-      if (e.data?.event === "calendly.event_scheduled") {
-        setIframeLoaded(true);
-      }
+      const booked = readCalendlyBooking(e.origin, e.data);
+      if (booked) report(booked);
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [detected]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [platform]);
 
   return (
     <div style={{ borderRadius: 16, border: "1px solid #e2e8f0", overflow: "hidden", background: "#fff" }}>
@@ -90,8 +80,8 @@ export default function SchedulingEmbed({ link, platform, clientName, clientEmai
             </div>
           )}
           <iframe
-            ref={iframeRef}
             src={embedUrl}
+            title="Book a meeting"
             width="100%"
             height="660"
             frameBorder="0"
@@ -101,7 +91,7 @@ export default function SchedulingEmbed({ link, platform, clientName, clientEmai
           />
         </div>
       ) : (
-        <div style={{ padding: "40px 20px", textAlign: "center" }}>
+        <div style={{ padding: "40px 20px 24px", textAlign: "center" }}>
           <CalendarOutlined style={{ fontSize: 48, color: "#cbd5e1", marginBottom: 16 }} />
           <Text style={{ display: "block", fontSize: 15, marginBottom: 4 }}>
             Schedule a call to discuss your project
@@ -117,6 +107,23 @@ export default function SchedulingEmbed({ link, platform, clientName, clientEmai
           </a>
         </div>
       )}
+
+      <div style={{ padding: "16px 20px", borderTop: "1px solid #e2e8f0" }}>
+        {error && <Alert type="error" showIcon title={error} style={{ marginBottom: 12 }} />}
+        {status === "saved" ? (
+          <Alert type="success" showIcon title="Thanks! We've let them know you booked a call." />
+        ) : (
+          <form
+            onSubmit={e => { e.preventDefault(); report(time ? { scheduledAt: new Date(time).toISOString() } : {}); }}
+            style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}
+          >
+            <label htmlFor="booked-time" style={{ fontSize: 13, color: "#475569" }}>Already booked? Add the time (optional)</label>
+            <input id="booked-time" type="datetime-local" value={time} onChange={e => setTime(e.target.value)}
+              style={{ height: 34, padding: "0 10px", border: "1px solid #cbd5e1", borderRadius: 8, fontSize: 13 }} />
+            <Button htmlType="submit" loading={status === "saving"} style={{ borderRadius: 8 }}>I&apos;ve booked my call</Button>
+          </form>
+        )}
+      </div>
     </div>
   );
 }

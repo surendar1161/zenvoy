@@ -1,5 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import * as templates from "./email-templates";
+import { buildIcs, type BookingEmail } from "./booking-invite";
+import { formatMeetingTime } from "./scheduling";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://www.signtoship.com";
 
@@ -10,13 +12,15 @@ function getAdmin() {
   );
 }
 
-async function sendViaResend(to: string, from: string, subject: string, html: string): Promise<{ ok: boolean; error?: string }> {
+type ResendExtras = { reply_to?: string; attachments?: { filename: string; content: string; content_type: string }[] };
+
+async function sendViaResend(to: string, from: string, subject: string, html: string, extras: ResendExtras = {}): Promise<{ ok: boolean; error?: string }> {
   const key = process.env.RESEND_API_KEY;
   if (!key) return { ok: false, error: "Email delivery is not configured on this server." };
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html }),
+    body: JSON.stringify({ from, to: [to], subject, html, ...extras }),
   });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
@@ -40,7 +44,7 @@ type NotificationType =
   | "invoice_sent" | "invoice_paid" | "invoice_overdue"
   | "payment_received" | "payment_failed"
   | "portal_file_uploaded" | "portal_message_received"
-  | "form_submitted";
+  | "form_submitted" | "call_booked";
 
 async function getOrCreatePreferences(userId: string) {
   const db = getAdmin();
@@ -179,6 +183,15 @@ export async function sendNotificationEmail(
           unsubscribeUrl,
         });
         break;
+      case "call_booked":
+        emailContent = templates.callBookedEmail({
+          clientName: (data.clientName as string) ?? "A client",
+          when: (data.when as string | null) ?? null,
+          platform: (data.platform as string) ?? "booking page",
+          // There is no separate setting for this type, so the link turns off all emails.
+          unsubscribeUrl: `${APP_URL}/api/unsubscribe?token=${prefs.unsubscribe_token}&type=all`,
+        });
+        break;
       case "portal_message_received":
         emailContent = templates.portalMessageReceivedEmail({
           clientName: (data.clientName as string) ?? "Client",
@@ -268,6 +281,39 @@ export async function sendPortalClientEmail(
     }
   } catch (err) {
     console.error(`[email] Failed to send portal email to ${clientEmail}:`, err);
+  }
+}
+
+/** Tell a client about a scheduled, changed or cancelled meeting, with a calendar file attached. */
+export async function sendBookingEmail(
+  { kind, to, booking }: BookingEmail,
+  organizer: { name: string; email: string },
+): Promise<{ ok: boolean; error?: string }> {
+  if (!isEmailDeliveryConfigured()) return { ok: false, error: "Email delivery is not configured on this server." };
+  try {
+    const { subject, html } = templates.clientBookingEmail({
+      kind,
+      freelancerName: organizer.name,
+      title: booking.title,
+      when: formatMeetingTime(booking.scheduled_at!, booking.timezone),
+      durationMinutes: booking.duration_minutes ?? 30,
+      meetingLink: booking.meeting_link,
+    });
+    const fromEmail = getEmailFromAddress();
+    const sender = { name: organizer.name, email: organizer.email || fromEmail };
+    const result = await sendViaResend(to, `SignToShip <${fromEmail}>`, subject, html, {
+      ...(organizer.email ? { reply_to: organizer.email } : {}),
+      attachments: [{
+        filename: "meeting.ics",
+        content: Buffer.from(buildIcs(kind, booking, sender, to)).toString("base64"),
+        content_type: `text/calendar; charset=utf-8; method=${kind === "cancel" ? "CANCEL" : "REQUEST"}`,
+      }],
+    });
+    if (!result.ok) console.error(`[email] booking ${kind} failed:`, result.error);
+    return result.ok ? result : { ok: false, error: "The email could not be sent." };
+  } catch (err) {
+    console.error(`[email] booking ${kind} failed:`, err);
+    return { ok: false, error: "The email could not be sent." };
   }
 }
 

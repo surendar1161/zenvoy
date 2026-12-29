@@ -1,5 +1,7 @@
 import { requireAuth } from "@/lib/api-auth";
 import { createClient } from "@/lib/supabase/server";
+import { readBookingInput } from "@/lib/booking-input";
+import { notifyBookingClient } from "@/lib/booking-notify";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
@@ -27,27 +29,20 @@ export async function POST(req: NextRequest) {
   if (error) return error;
 
   const body = await req.json();
+  const input = readBookingInput({ title: "Meeting", ...body });
+  if (!input.ok) return NextResponse.json({ error: input.error }, { status: 400 });
   const db = await createClient();
 
   const { data, error: insertErr } = await db.from("bookings").insert({
+    ...input.values,
     user_id: user.id,
-    client_id: body.client_id ?? null,
     proposal_id: body.proposal_id ?? null,
     portal_id: body.portal_id ?? null,
-    title: body.title ?? "Meeting",
-    description: body.description ?? null,
-    scheduled_at: body.scheduled_at ?? null,
-    duration_minutes: body.duration_minutes ?? 30,
-    timezone: body.timezone ?? null,
-    status: body.status ?? "pending",
-    meeting_link: body.meeting_link ?? null,
-    meeting_platform: body.meeting_platform ?? null,
-    client_name: body.client_name ?? null,
-    client_email: body.client_email ?? null,
-    notes: body.notes ?? null,
     source: body.source ?? "manual",
   }).select("*").single();
 
   if (insertErr) return NextResponse.json({ error: insertErr.message }, { status: 400 });
-  return NextResponse.json(data, { status: 201 });
+  // The client is emailed only when the freelancer ticked the box.
+  const clientEmail = body.notify_client === true ? await notifyBookingClient(db, user, null, data) : undefined;
+  return NextResponse.json({ ...data, client_email_result: clientEmail }, { status: 201 });
 }

@@ -33,6 +33,7 @@ const PRESET_PALETTES = [
   { name: "Slate",   primary: "#334155", secondary: "#0f172a" },
   { name: "Amber",   primary: "#d97706", secondary: "#92400e" },
 ];
+import { normalizeHttpsLink } from "@/lib/scheduling";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { Page, PageHeader } from "@/components/app/ui";
@@ -175,12 +176,20 @@ function SettingsPage() {
       const supabase = createClient();
       const { data: { user: me } } = await supabase.auth.getUser();
       if (!me) { setSchedulingSaving(false); return; }
-      await supabase.from("profiles").update({
+      const link = normalizeHttpsLink(scheduling.link);
+      if ((scheduling.enabled || scheduling.link.trim()) && !link) {
+        msgApi.error("Enter your scheduling link, starting with https://");
+        setSchedulingSaving(false);
+        return;
+      }
+      const { error } = await supabase.from("profiles").update({
         scheduling_enabled: scheduling.enabled,
-        scheduling_link: scheduling.link || null,
+        scheduling_link: link,
         scheduling_platform: scheduling.platform,
         timezone: scheduling.timezone,
       }).eq("id", me.id);
+      if (error) throw error;
+      setScheduling(s => ({ ...s, link: link ?? "" }));
       msgApi.success("Scheduling settings saved!");
     } catch { msgApi.error("Failed to save"); }
     setSchedulingSaving(false);
@@ -778,7 +787,8 @@ function SettingsPage() {
               {[
                 "Your scheduling link appears on proposals after the client signs",
                 "Client portals get a dedicated Schedule tab",
-                "Client name and email are pre-filled automatically",
+                "The client's name is pre-filled, and their email too if they gave it when signing",
+                "Calls they book are saved in Bookings and you get an email. Add the time if it is missing",
                 "Supports Calendly, Cal.com, Acuity, or any custom URL",
               ].map((t, i) => (
                 <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
