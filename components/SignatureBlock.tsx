@@ -248,11 +248,11 @@ export default function SignatureBlock({
           >
             Sign This {documentType === "proposal" ? "Proposal" : "Contract"}
           </Button>
-          <AcceptButton documentId={documentId} documentType={documentType} clientName={clientName}
+          {documentType === "proposal" && <AcceptButton documentId={documentId} documentType={documentType} clientName={clientName}
             formAnswers={fields.length > 0 ? answers : undefined}
             beforeAccept={ensureFormComplete}
             onFieldErrors={handleFieldErrorsFromServer}
-            onAccepted={() => { setSavedAnswers(answers); setDone(true); setDoneAt(new Date().toISOString()); setDoneName(clientName); onAccepted?.(); }} />
+            onAccepted={() => { setSavedAnswers(answers); setDone(true); setDoneAt(new Date().toISOString()); setDoneName(clientName); onAccepted?.(); }} />}
         </Space>
         <div style={{ marginTop: 16, display: "flex", justifyContent: "center", gap: 20 }}>
           {["🔒 SSL Encrypted", "⚖️ EU & US Law Compliant", "🕒 Timestamped"].map(tag => (

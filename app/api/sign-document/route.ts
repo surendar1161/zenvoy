@@ -1,18 +1,9 @@
 import { trackServer } from "@/lib/analytics-server";
-import { createClient as createSupabase } from "@supabase/supabase-js";
+import { getPortalAdminClient } from "@/lib/portal-server";
 import { NextRequest, NextResponse } from "next/server";
 import { sendNotificationEmail } from "@/lib/email";
 import { executeAutomations } from "@/lib/automations/engine";
 import { answerRows, checkSubmittedAnswers } from "@/lib/form-fields";
-
-// Use service role if available (bypasses RLS), otherwise use anon key
-// with public signing RLS policies in place
-function getClient() {
-  return createSupabase(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
-}
 
 export async function POST(req: NextRequest) {
   const { documentId, documentType, signerName, signerEmail, signatureData, signatureType, formAnswers } = await req.json();
@@ -25,10 +16,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid document type" }, { status: 400 });
   }
 
-  const db = getClient();
+  const db = getPortalAdminClient();
+  if (!db) {
+    console.error("[sign-document] the server admin client is not configured; clients cannot sign");
+    return NextResponse.json({ error: "Service is not configured" }, { status: 503 });
+  }
   const table = documentType === "proposal" ? "proposals" : "contracts";
 
-  // Fetch document — works with service role (bypasses RLS) or with public signing policy.
   // "*" so this still works before update-34 adds form_fields (the key is then absent).
   const { data: doc, error: fetchErr } = await db
     .from(table)
@@ -38,7 +32,7 @@ export async function POST(req: NextRequest) {
 
   if (fetchErr) return NextResponse.json({ error: fetchErr.message }, { status: 500 });
   if (!doc)     return NextResponse.json({ error: "Document not found" }, { status: 404 });
-  if (doc.status === "signed") return NextResponse.json({ error: "Already signed" }, { status: 409 });
+  if (doc.status === "signed" || doc.status === "accepted") return NextResponse.json({ error: "Already signed" }, { status: 409 });
 
   // Client form fields (PRD 11): required answers must be valid before signing.
   const hasFormColumns = Object.prototype.hasOwnProperty.call(doc, "form_fields");

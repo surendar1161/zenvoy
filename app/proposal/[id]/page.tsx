@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { Spin, Result, Button } from "antd";
-import { createClient } from "@/lib/supabase/client";
+import { loadPublicDocument } from "@/lib/load-public-document";
 import BrandedProposalView from "@/components/BrandedProposalView";
 import type { ProposalData } from "@/components/BrandedProposalView";
 import { DEFAULT_BRAND } from "@/lib/brand";
@@ -13,6 +13,7 @@ export default function ProposalViewPage() {
   const [data, setData] = useState<ProposalData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [expired, setExpired] = useState(false);
   const [passwordRequired, setPasswordRequired] = useState(false);
   const [password, setPassword] = useState("");
@@ -22,27 +23,15 @@ export default function ProposalViewPage() {
   const startTime = useRef(Date.now());
   const tracked = useRef(false);
 
-  // Load proposal from Supabase (with localStorage fallback)
+  // Load the proposal through the server (with localStorage fallback)
   useEffect(() => {
     async function load() {
-      // Try Supabase first
-      const supabase = createClient();
-      const { data: row } = await supabase
-        .from("proposals")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-      if (row) {
-        // Check expiry
-        if (row.expires_at && new Date(row.expires_at) < new Date()) {
-          setExpired(true); setLoading(false); return;
-        }
-        // Check password
-        if (row.view_password) {
-          setPasswordRequired(true); setLoading(false); return;
-        }
-        setData(buildFromRow(row));
+      const result = await loadPublicDocument("proposal", id);
+      if (result.state !== "not_found") {
+        if (result.state === "ok") setData(buildFromRow(result.document));
+        else if (result.state === "expired") setExpired(true);
+        else if (result.state === "password_required") setPasswordRequired(true);
+        else setLoadFailed(true);
         setLoading(false);
         return;
       }
@@ -89,13 +78,17 @@ export default function ProposalViewPage() {
   }, [data, id]);
 
   async function checkPassword() {
-    const supabase = createClient();
-    const { data: row } = await supabase.from("proposals").select("*").eq("id", id).maybeSingle();
-    if (row?.view_password === password) {
+    const result = await loadPublicDocument("proposal", id, password);
+    if (result.state === "ok") {
       setPasswordRequired(false);
-      setData(buildFromRow(row));
-    } else {
+      setData(buildFromRow(result.document));
+    } else if (result.state === "password_required") {
       setPasswordError(true);
+    } else {
+      setPasswordRequired(false);
+      if (result.state === "expired") setExpired(true);
+      else if (result.state === "failed") setLoadFailed(true);
+      else setError(true);
     }
   }
 
@@ -103,6 +96,16 @@ export default function ProposalViewPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-canvas">
         <Spin size="large" />
+      </div>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-canvas p-6">
+        <Result status="warning" title="This proposal could not be loaded"
+          subTitle="Something went wrong on our side. Please try again in a moment."
+          extra={<Button onClick={() => window.location.reload()}>Try again</Button>} />
       </div>
     );
   }

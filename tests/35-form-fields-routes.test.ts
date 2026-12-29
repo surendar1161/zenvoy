@@ -63,6 +63,7 @@ const signBody = (extra: Row = {}) => ({
 beforeEach(() => {
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://placeholder.supabase.co";
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "anon";
+  process.env.SUPABASE_SERVICE_ROLE_KEY = "svc";
   db.rows = {};
   db.updates = [];
   db.inserts = [];
@@ -147,5 +148,31 @@ describe("POST /api/accept-document with a client form", () => {
     const res = await acceptPOST(req("/api/accept-document", { documentId: "d1", documentType: "proposal" }));
     expect(res.status).toBe(200);
     expect(db.updates[0].values).not.toHaveProperty("form_answers");
+  });
+});
+
+describe("signing and accepting go through the server key only", () => {
+  const accept = { documentId: "d1", documentType: "proposal" };
+
+  it("fails closed without the service key", async () => {
+    delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+    db.rows["proposals:d1"] = { id: "d1", status: "sent" };
+    expect((await signPOST(req("/api/sign-document", signBody()))).status).toBe(503);
+    expect((await acceptPOST(req("/api/accept-document", accept))).status).toBe(503);
+    expect(db.updates).toHaveLength(0);
+  });
+
+  it("does not overwrite an accepted proposal", async () => {
+    db.rows["proposals:d1"] = { id: "d1", status: "accepted", signer_name: "Ana" };
+    expect((await signPOST(req("/api/sign-document", signBody()))).status).toBe(409);
+    expect((await acceptPOST(req("/api/accept-document", accept))).status).toBe(409);
+    expect(db.updates).toHaveLength(0);
+  });
+
+  it("does not accept a contract or an unknown document", async () => {
+    db.rows["contracts:d1"] = { id: "d1", status: "reviewed" };
+    expect((await acceptPOST(req("/api/accept-document", { ...accept, documentType: "contract" }))).status).toBe(400);
+    expect((await acceptPOST(req("/api/accept-document", accept))).status).toBe(404);
+    expect(db.updates).toHaveLength(0);
   });
 });

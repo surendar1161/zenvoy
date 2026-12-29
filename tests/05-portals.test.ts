@@ -169,17 +169,15 @@ describe("Client Portals — access control", () => {
     }
   });
 
-  // ── Token-based public access ──────────────────────────────
+  // ── Closed to visitors: the public page goes through /api/portal/data ──────────────────────────────
 
-  it("GET — portal accessible by token without auth (public page)", async () => {
+  it("GET — portal is not readable without auth, even with the token (needs update-37)", async () => {
     const { createClient } = await import("@supabase/supabase-js");
     const anon = createClient(
       "https://ubutaehhczggyhyjgqjp.supabase.co",
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVidXRhZWhoY3pnZ3loeWpncWpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MjcwNjcsImV4cCI6MjA5MTMwMzA2N30.V44I9WPTDB8HucV7IPBiP5PVHI1uZq3LWHR1VWqgTek"
     );
     const { data } = await anon.from("client_portals").select("id,title,client_name").eq("token", portalToken).maybeSingle();
-    expect(data).not.toBeNull();
-    expect(data!.id).toBe(portalId);
-    console.log(`    ✅ Public token access works: "${data!.title}"`);
+    expect(data).toBeNull();
   });
 });
