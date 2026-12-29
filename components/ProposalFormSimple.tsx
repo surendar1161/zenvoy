@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   Alert, Button, Card, Col, DatePicker, Form, Input, InputNumber,
   Row, Select, Space, Typography, message, Collapse, Tag, Progress,
@@ -17,6 +18,7 @@ import ClientSelect from "@/components/ClientSelect";
 import type { ClientOption } from "@/components/ClientSelect";
 import dayjs, { Dayjs } from "dayjs";
 import { FORM_RESPONSE_SLUG, clearHandoff, loadHandoff, matchProjectType } from "@/lib/preview-handoff";
+import { parseDuration, readGeneratePrefill } from "@/lib/generate-prefill";
 import relativeTime from "dayjs/plugin/relativeTime";
 
 dayjs.extend(relativeTime);
@@ -47,11 +49,15 @@ interface SimpleFormData {
   clientCompany?: string;
   projectType: string;
   projectDescription: string;
+  deliverables?: string;
+  tone?: string;
   budget: number;
   currency: string;
   timeline: [Dayjs, Dayjs] | null;
   depositPercent: number;
 }
+
+const DRAFT_KEY = "dealpilot_proposal_draft";
 
 interface ProposalFormSimpleProps {
   onGenerate: (data: any) => void;
@@ -66,6 +72,11 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
   const [completedFields, setCompletedFields] = useState(0);
   const [autoSaving, setAutoSaving] = useState(false);
   const [lastSaved, setLastSaved] = useState<Date | null>(null);
+  const searchParams = useSearchParams();
+  const [showDeliverables, setShowDeliverables] = useState(false);
+  // True while an older draft waits for the user's choice. Auto-save pauses so it is not overwritten.
+  const [draftWaiting, setDraftWaiting] = useState(false);
+  const loadedRef = useRef(false);
 
   // Total required fields
   const REQUIRED_FIELDS = 5;
@@ -77,29 +88,63 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
     });
   }, []);
 
-  // Load draft from localStorage
-  useEffect(() => {
-    const draft = localStorage.getItem("dealpilot_proposal_draft");
-    if (draft) {
-      try {
-        const parsed = JSON.parse(draft);
-        form.setFieldsValue({
-          ...parsed,
-          timeline: parsed.timeline
-            ? [dayjs(parsed.timeline[0]), dayjs(parsed.timeline[1])]
-            : null,
-        });
-        msgApi.info("Draft restored from last session");
-        setLastSaved(new Date(parsed.savedAt));
-      } catch {
-        // Invalid draft, ignore
-      }
+  /** Puts the saved draft into the form. Returns false when there is no usable draft. */
+  function restoreDraft(): boolean {
+    const draft = localStorage.getItem(DRAFT_KEY);
+    if (!draft) return false;
+    try {
+      const parsed = JSON.parse(draft);
+      form.resetFields();
+      form.setFieldsValue({
+        ...parsed,
+        timeline: parsed.timeline
+          ? [dayjs(parsed.timeline[0]), dayjs(parsed.timeline[1])]
+          : null,
+      });
+      setShowDeliverables(!!parsed.deliverables);
+      msgApi.info("Draft restored from last session");
+      setLastSaved(new Date(parsed.savedAt));
+      handleFieldsChange();
+      return true;
+    } catch {
+      return false; // Invalid draft, ignore
     }
-  }, [form, msgApi]);
+  }
+
+  // Fill the form once: from the link that was clicked, otherwise from the saved draft.
+  // The two are never mixed, so one client's brief cannot end up under another client's name.
+  useEffect(() => {
+    if (loadedRef.current) return;
+    loadedRef.current = true;
+    const prefill = readGeneratePrefill(searchParams, PROJECT_TYPES);
+    if (!prefill) { restoreDraft(); return; }
+
+    const duration = parseDuration(prefill.timeline);
+    form.setFieldsValue({
+      clientName: prefill.clientName,
+      clientCompany: prefill.clientCompany,
+      projectType: prefill.projectType,
+      projectDescription: prefill.projectDescription,
+      deliverables: prefill.deliverables,
+      tone: prefill.tone,
+      budget: prefill.totalBudget,
+      ...(prefill.depositPercent ? { depositPercent: prefill.depositPercent } : {}),
+      ...(duration ? { timeline: [dayjs(), dayjs().add(duration.amount, duration.unit)] } : {}),
+    } as Partial<SimpleFormData>);
+    setShowDeliverables(!!prefill.deliverables);
+    setDraftWaiting(!!localStorage.getItem(DRAFT_KEY));
+    handleFieldsChange();
+    msgApi.info(duration
+      ? "We filled this in for you, with dates starting today. Check it, then generate."
+      : "We filled this in for you. Check it, then generate.");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Brief typed into the public generator preview before sign-up. Fills only
   // empty fields, so a restored draft or anything already typed is never overwritten.
   useEffect(() => {
+    // Details from the clicked link win; the brief stays saved for the next plain visit.
+    if (readGeneratePrefill(searchParams, PROJECT_TYPES)) return;
     const handoff = loadHandoff();
     if (!handoff) return;
     const patch: Partial<SimpleFormData> = {};
@@ -112,17 +157,21 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
     }
     if (Object.keys(patch).length > 0) {
       form.setFieldsValue(patch);
+      handleFieldsChange();
       msgApi.info(handoff.slug === FORM_RESPONSE_SLUG
         ? "We filled this in from the form response. Check it, then generate."
         : "We brought over the brief you wrote on the website. Check it, then generate.");
     }
     clearHandoff();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [form, msgApi]);
 
   // Auto-save to localStorage
   useEffect(() => {
+    if (draftWaiting) return;
     const interval = setInterval(() => {
-      const values = form.getFieldsValue();
+      // "true" includes values without a visible field, such as the client's company.
+      const values = form.getFieldsValue(true) as SimpleFormData;
       if (values.clientName || values.projectDescription) {
         setAutoSaving(true);
         const draft = {
@@ -132,14 +181,14 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
             : null,
           savedAt: new Date().toISOString(),
         };
-        localStorage.setItem("dealpilot_proposal_draft", JSON.stringify(draft));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
         setLastSaved(new Date());
         setTimeout(() => setAutoSaving(false), 500);
       }
     }, 10000); // Auto-save every 10 seconds
 
     return () => clearInterval(interval);
-  }, [form]);
+  }, [form, draftWaiting]);
 
   // Track field completion
   const handleFieldsChange = () => {
@@ -164,9 +213,12 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
     }
   };
 
-  const handleSubmit = async (values: SimpleFormData) => {
-    // Clear draft after successful generation
-    localStorage.removeItem("dealpilot_proposal_draft");
+  const handleSubmit = async (visible: SimpleFormData) => {
+    // Company and tone have no visible field, so the form does not pass them to onFinish.
+    const values: SimpleFormData = { ...form.getFieldsValue(true), ...visible };
+
+    // Clear the draft, unless it is an older one the user has not decided about
+    if (!draftWaiting) localStorage.removeItem(DRAFT_KEY);
 
     // Calculate deposit
     const depositAmount = Math.round(values.budget * values.depositPercent / 100);
@@ -180,7 +232,7 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
       clientCompany: values.clientCompany,
       projectType: values.projectType,
       projectDescription: values.projectDescription,
-      deliverables: "", // Will be extracted by AI
+      deliverables: values.deliverables ?? "", // Extracted by AI when empty
       timeline: values.timeline
         ? `${values.timeline[0].format("MMM D, YYYY")} → ${values.timeline[1].format("MMM D, YYYY")}`
         : "",
@@ -188,7 +240,7 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
       currency: values.currency,
       depositPercent: values.depositPercent,
       depositAmount,
-      tone: "professional", // Default tone
+      tone: values.tone ?? "professional",
       sections: [], // Use defaults
     };
 
@@ -200,6 +252,25 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
   return (
     <div style={{ maxWidth: 680, margin: "0 auto" }}>
       {ctx}
+
+      {draftWaiting && (
+        <Alert
+          type="info"
+          showIcon
+          style={{ marginBottom: 16, borderRadius: 12 }}
+          message="You have an older unfinished draft"
+          description="This form shows the details from the link you clicked. Auto-save is paused until you choose."
+          action={
+            <Space direction="vertical" size={6}>
+              <Button size="small" type="primary" onClick={() => {
+                if (!restoreDraft()) msgApi.error("The old draft could not be opened.");
+                setDraftWaiting(false);
+              }}>Open old draft</Button>
+              <Button size="small" onClick={() => { localStorage.removeItem(DRAFT_KEY); setDraftWaiting(false); }}>Delete old draft</Button>
+            </Space>
+          }
+        />
+      )}
 
       {/* Progress Indicator */}
       <Card
@@ -344,6 +415,17 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
                 />
               </Form.Item>
             </div>
+
+            {/* Deliverables: shown when the link or draft brought some, so nothing is sent unseen */}
+            {showDeliverables && (
+              <Form.Item
+                label={<Text strong style={{ fontSize: 14 }}>Deliverables</Text>}
+                name="deliverables"
+                style={{ marginBottom: 0 }}
+              >
+                <TextArea autoSize={{ minRows: 4, maxRows: 12 }} />
+              </Form.Item>
+            )}
 
             <Divider style={{ margin: "8px 0" }} />
 
