@@ -15,6 +15,7 @@ const CRUMB_LABELS: Record<string, string> = {
   "dubsado-vs-signtoship-solo-designers": "Dubsado vs SignToShip",
   "how-to-write-a-freelance-proposal": "How to write a freelance proposal",
   "how-to-price-freelance-projects": "How to price freelance projects",
+  "client-wont-sign-contract": "Client won't sign the contract",
   "how-to-follow-up-on-a-proposal": "How to follow up on a proposal",
   "freelance-proposal-examples": "Freelance proposal examples",
   "how-to-generate-a-proposal": "How to generate a proposal",
