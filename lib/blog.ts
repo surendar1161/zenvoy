@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "client-wont-sign-contract",
+    tag: "Guide",
+    title: "What to Do When a Client Says Yes but Won't Sign the Contract",
+    excerpt: "Why clients stall after saying yes, three messages to send, when to release the dates, and seven tools compared on automatic reminders.",
+    date: "December 29, 2026",
+    dateIso: "2026-12-29",
+    readTime: "7 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
