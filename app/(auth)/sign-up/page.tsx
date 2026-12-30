@@ -6,6 +6,7 @@ import { MailOutlined, LockOutlined, UserOutlined, GoogleOutlined, CheckCircleFi
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { trackEvent } from "@/lib/analytics";
+import { refCodeFromCookieHeader } from "@/lib/referrals";
 import AuthShell, { AuthCard, AuthHeading } from "@/components/auth/AuthShell";
 
 function readSignupSource() {
@@ -36,11 +37,17 @@ export default function SignUpPage() {
     setError(null);
     const supabase = createClient();
     const source = readSignupSource();
+    const refCode = refCodeFromCookieHeader(document.cookie);
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { full_name: fullName, ...(source ? { signup_source: source } : {}) },
+        data: {
+          full_name: fullName,
+          ...(source ? { signup_source: source } : {}),
+          // Saved on the account so the referral survives opening the confirmation email in another browser.
+          ...(refCode ? { referred_by_code: refCode } : {}),
+        },
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });

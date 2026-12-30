@@ -15,6 +15,7 @@ export async function GET() {
 - Privacy Policy: ${APP_URL}/privacy
 - Terms of Service: ${APP_URL}/terms
 - Delete your account: ${APP_URL}/delete-account
+- Affiliate program (25% recurring commission for 12 months): ${APP_URL}/partners
 
 ## Key pages
 
