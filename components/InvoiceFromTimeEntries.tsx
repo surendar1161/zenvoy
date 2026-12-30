@@ -5,6 +5,7 @@ import { Modal, Table, Typography, Space, Tag, message } from "antd";
 import { DollarOutlined } from "@ant-design/icons";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { loadInvoiceDetails } from "@/lib/invoice-details-store";
 
 const { Text } = Typography;
 
@@ -62,6 +63,7 @@ export default function InvoiceFromTimeEntries({ open, onClose, entries, onCreat
 
     const subtotal = lineItems.reduce((s, l) => s + l.amount, 0);
 
+    const details = await loadInvoiceDetails(supabase, user.id);
     const { data: invoice, error } = await supabase.from("invoices").insert({
       user_id: user.id,
       client_id: clientIds[0] ?? null,
@@ -75,6 +77,7 @@ export default function InvoiceFromTimeEntries({ open, onClose, entries, onCreat
       total: subtotal,
       currency: "USD",
       status: "draft",
+      ...(details ? { payment_details: details } : {}),
     }).select("id").single();
 
     if (error) {

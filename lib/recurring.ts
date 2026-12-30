@@ -42,6 +42,7 @@ export interface InvoiceRow {
   recurrence: string | null;
   next_invoice_at: string | null;
   recurring_series_id: string | null;
+  payment_details?: unknown;
 }
 
 export function cloneInvoiceData(source: InvoiceRow, invoiceNumber: string): Record<string, unknown> {
@@ -64,6 +65,8 @@ export function cloneInvoiceData(source: InvoiceRow, invoiceNumber: string): Rec
     is_recurring: false,
     parent_invoice_id: source.id,
     recurring_series_id: source.recurring_series_id,
+    // The advance is not copied: it was paid for the first invoice only.
+    ...(source.payment_details ? { payment_details: source.payment_details } : {}),
     due_date: new Date(Date.now() + 30 * 86400000).toISOString(),
   };
 }

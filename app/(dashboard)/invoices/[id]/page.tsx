@@ -13,6 +13,9 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import dayjs from "dayjs";
+import RecordAdvanceModal from "@/components/RecordAdvanceModal";
+import { advancePaid, balanceDue, cleanInvoiceDetails, paymentDetailRows, roundMoney } from "@/lib/invoice-payments";
+import { loadInvoiceDetails } from "@/lib/invoice-details-store";
 import { Page, PageHeader } from "@/components/app/ui";
 import { Button as BrandButton } from "@/components/site/ui";
 
@@ -28,6 +31,7 @@ interface Invoice {
   id: string; invoice_number: string | null; title: string;
   line_items: LineItem[]; subtotal: number; tax_rate: number;
   tax_amount: number; discount: number; total: number;
+  amount_paid?: number; payment_details?: unknown;
   currency: string; status: string; due_date: string | null;
   paid_at: string | null; sent_at: string | null;
   payment_link: string | null; notes: string | null; footer: string | null;
@@ -46,6 +50,7 @@ export default function InvoiceDetailPage() {
   const [profile, setProfile] = useState<{ full_name?: string; email?: string; company?: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [msgApi, ctx] = message.useMessage();
+  const [advanceOpen, setAdvanceOpen] = useState(false);
   const printRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { load(); }, [id]);
@@ -75,6 +80,32 @@ export default function InvoiceDetailPage() {
     msgApi.success("Status updated");
   }
 
+  /** Saves the total received so far. Covering the full total marks the invoice as paid. */
+  async function saveAdvance(amount: number): Promise<boolean> {
+    if (!invoice) return false;
+    const patch = {
+      amount_paid: amount,
+      ...(amount > 0 && amount === roundMoney(Number(invoice.total)) ? { status: "paid", paid_at: new Date().toISOString() } : {}),
+    };
+    const { error } = await createClient().from("invoices").update(patch).eq("id", id);
+    if (error) { msgApi.error(error.message); return false; }
+    setInvoice(prev => prev ? { ...prev, ...patch } : prev);
+    msgApi.success("Advance saved");
+    return true;
+  }
+
+  /** Copies the bank details saved in Settings onto this invoice. */
+  async function applySavedDetails() {
+    if (!user) return;
+    const supabase = createClient();
+    const details = await loadInvoiceDetails(supabase, user.id);
+    if (!details) { msgApi.info("Add your bank details in Settings → Payments first."); return; }
+    const { error } = await supabase.from("invoices").update({ payment_details: details }).eq("id", id);
+    if (error) { msgApi.error(error.message); return; }
+    setInvoice(prev => prev ? { ...prev, payment_details: details } : prev);
+    msgApi.success("Your saved details are now on this invoice");
+  }
+
   function handlePrint() { window.print(); }
 
   function handleCopyLink() {
@@ -96,6 +127,11 @@ export default function InvoiceDetailPage() {
 
   const cur = invoice.currency;
   const fmt = (n: number) => `${cur} ${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const advance = advancePaid(invoice);
+  const balance = balanceDue(invoice);
+  const sender = cleanInvoiceDetails(invoice.payment_details);
+  const payRows = paymentDetailRows(invoice.payment_details);
+  const isOpen = invoice.status !== "paid" && invoice.status !== "cancelled";
   const isOverdue = invoice.due_date && new Date(invoice.due_date) < new Date() && invoice.status !== "paid";
 
   return (
@@ -123,12 +159,17 @@ export default function InvoiceDetailPage() {
               {invoice.payment_link && (
                 <Button icon={<CopyOutlined />} onClick={handleCopyLink}>Copy Payment Link</Button>
               )}
+              {isOpen && <Button onClick={() => setAdvanceOpen(true)}>Record Advance</Button>}
+              {isOpen && <Button onClick={applySavedDetails}>{sender ? "Update Bank Details" : "Add Bank Details"}</Button>}
               <Button icon={<DownloadOutlined />} onClick={() => window.open(`/api/pdf/invoice/${id}`, "_blank")}>Download PDF</Button>
               <BrandButton onClick={handlePrint}><PrinterOutlined /> Print</BrandButton>
             </div>
           }
         />
       </div>
+
+      <RecordAdvanceModal open={advanceOpen} currency={cur} total={Number(invoice.total)} current={advance}
+        onClose={() => setAdvanceOpen(false)} onSave={saveAdvance} />
 
       {/* Invoice document */}
       <div ref={printRef} className="overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
@@ -150,7 +191,7 @@ export default function InvoiceDetailPage() {
             <Col style={{ textAlign: "right" }}>
               <div style={{ background: "rgba(255,255,255,0.15)", borderRadius: 12, padding: "12px 20px", display: "inline-block" }}>
                 <Text style={{ color: "rgba(255,255,255,0.7)", fontSize: 12, display: "block", marginBottom: 2 }}>AMOUNT DUE</Text>
-                <Text style={{ color: "#fff", fontSize: 32, fontWeight: 900 }}>{fmt(invoice.total)}</Text>
+                <Text style={{ color: "#fff", fontSize: 32, fontWeight: 900 }}>{fmt(balance)}</Text>
               </div>
               <div style={{ marginTop: 12 }}>
                 <Tag style={{
@@ -176,6 +217,8 @@ export default function InvoiceDetailPage() {
               </Text>
               {profile?.company && <Text style={{ display: "block", color: "#374151", fontSize: 14 }}>{profile.company}</Text>}
               <Text style={{ display: "block", color: "#64748b", fontSize: 13 }}>{user?.email}</Text>
+              {sender?.phone && <Text style={{ display: "block", color: "#64748b", fontSize: 13 }}>{sender.phone}</Text>}
+              {sender?.address && <Text style={{ display: "block", color: "#64748b", fontSize: 13, marginTop: 4, whiteSpace: "pre-line" }}>{sender.address}</Text>}
             </Col>
 
             {/* To — Client */}
@@ -261,9 +304,21 @@ export default function InvoiceDetailPage() {
                 )}
                 <Divider style={{ margin: "6px 0" }} />
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                  <Text strong style={{ fontSize: 16 }}>Total Due</Text>
+                  <Text strong style={{ fontSize: 16 }}>Total</Text>
                   <Text strong style={{ fontSize: 22, color: "#0ea5e9" }}>{fmt(invoice.total)}</Text>
                 </div>
+                {advance > 0 && invoice.status !== "paid" && (
+                  <>
+                    <div style={{ display: "flex", justifyContent: "space-between" }}>
+                      <Text type="secondary" style={{ fontSize: 14 }}>Advance paid</Text>
+                      <Text style={{ fontSize: 14, color: "#10b981" }}>− {fmt(advance)}</Text>
+                    </div>
+                    <div style={{ display: "flex", justifyContent: "space-between" }}>
+                      <Text strong style={{ fontSize: 16 }}>Balance due</Text>
+                      <Text strong style={{ fontSize: 16 }}>{fmt(balance)}</Text>
+                    </div>
+                  </>
+                )}
                 {invoice.status === "paid" && (
                   <div style={{ textAlign: "center", background: "#f0fdf4", borderRadius: 10, padding: "10px", border: "1px solid #bbf7d0", marginTop: 4 }}>
                     <Text style={{ color: "#10b981", fontWeight: 700 }}><CheckCircleOutlined style={{ marginRight: 6 }} />PAID IN FULL</Text>
@@ -279,9 +334,19 @@ export default function InvoiceDetailPage() {
               <Text strong style={{ color: "#1d4ed8", display: "block", marginBottom: 8 }}>💳 Pay Online</Text>
               <a href={invoice.payment_link} target="_blank" rel="noopener noreferrer">
                 <Button type="primary" size="large" style={{ borderRadius: 10, fontWeight: 700, background: "#0ea5e9", borderColor: "#0ea5e9" }}>
-                  Pay {fmt(invoice.total)} Now
+                  Pay {fmt(balance)} Now
                 </Button>
               </a>
+            </div>
+          )}
+
+          {/* Bank and UPI details */}
+          {payRows.length > 0 && (
+            <div style={{ marginTop: 28 }}>
+              <Text style={{ fontSize: 11, fontWeight: 700, color: "#94a3b8", letterSpacing: "0.1em", display: "block", marginBottom: 8 }}>PAYMENT DETAILS</Text>
+              {payRows.map(r => (
+                <Text key={r.label} style={{ display: "block", fontSize: 14, color: "#475569", lineHeight: 1.7 }}>{r.label}: <strong>{r.value}</strong></Text>
+              ))}
             </div>
           )}
 

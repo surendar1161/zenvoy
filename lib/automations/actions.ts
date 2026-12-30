@@ -1,3 +1,4 @@
+import { loadInvoiceDetails } from "@/lib/invoice-details-store";
 import { createClient } from "@supabase/supabase-js";
 import { sendNotificationEmail } from "@/lib/email";
 
@@ -79,6 +80,7 @@ export async function executeAction(
       try {
         const { count } = await db.from("invoices").select("id", { count: "exact", head: true }).eq("user_id", userId);
         const invNum = `INV-${String((count ?? 0) + 1).padStart(4, "0")}`;
+        const details = await loadInvoiceDetails(db, userId);
         await db.from("invoices").insert({
           user_id: userId,
           client_id: clientId ?? null,
@@ -92,6 +94,7 @@ export async function executeAction(
           total: amount,
           currency: (action.config.currency as string) ?? "USD",
           status: "draft",
+          ...(details ? { payment_details: details } : {}),
         });
         return { type: action.type, success: true };
       } catch (err) {

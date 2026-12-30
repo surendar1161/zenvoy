@@ -23,6 +23,7 @@ import Link from "next/link";
 import type { BrandKit } from "@/lib/brand";
 import { DEFAULT_BRAND, FONT_OPTIONS, loadBrand, saveBrand } from "@/lib/brand";
 import dynamic from "next/dynamic";
+import InvoiceDetailsCard from "@/components/InvoiceDetailsCard";
 const ProposalCover = dynamic(() => import("@/components/ProposalCover"), { ssr: false });
 
 const PRESET_PALETTES = [
@@ -466,6 +467,7 @@ function SettingsPage() {
       label: <Space><DollarOutlined />Payments</Space>,
       children: (
         <div style={{ maxWidth: 700 }}>
+          <InvoiceDetailsCard />
           <Text strong style={{ fontSize: 16, display: "block", marginBottom: 4 }}>Stripe Payment Setup</Text>
           <Text type="secondary" style={{ fontSize: 14, display: "block", marginBottom: 24 }}>
             SignToShip uses your own Stripe account — payments go directly to you. No platform fees.

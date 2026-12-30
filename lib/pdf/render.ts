@@ -1,5 +1,6 @@
 import { PDFBuilder } from "./core";
 import { answerRows } from "../form-fields";
+import { advancePaid, balanceDue, cleanInvoiceDetails, paymentDetailRows } from "../invoice-payments";
 
 /** Client form answers (PRD 11), printed under the signature block. */
 function addFormAnswers(pdf: PDFBuilder, fields: unknown, answers: unknown): void {
@@ -24,6 +25,8 @@ interface InvoiceData {
   tax_amount: number;
   discount: number;
   total: number;
+  amount_paid?: number | null;
+  payment_details?: unknown;
   currency: string;
   status: string;
   due_date: string | null;
@@ -61,6 +64,9 @@ export function renderInvoicePdf(inv: InvoiceData, freelancer: FreelancerInfo): 
   pdf.addText(freelancer.full_name, { font: { name: "Helvetica-Bold", size: 10, color: "0 0 0" } });
   if (freelancer.company) pdf.addText(freelancer.company);
   pdf.addText(freelancer.email);
+  const sender = cleanInvoiceDetails(inv.payment_details);
+  if (sender?.phone) pdf.addText(sender.phone);
+  if (sender?.address) for (const line of sender.address.split(/\r?\n/)) if (line.trim()) pdf.addText(line);
 
   pdf.addSpace(12);
   pdf.addText("BILL TO", { font: { name: "Helvetica-Bold", size: 9, color: "0.4 0.4 0.4" } });
@@ -78,6 +84,8 @@ export function renderInvoicePdf(inv: InvoiceData, freelancer: FreelancerInfo): 
   pdf.addKeyValue("Status:", inv.status.toUpperCase());
   if (inv.paid_at) pdf.addKeyValue("Paid:", dateFmt(inv.paid_at));
   if (inv.is_recurring) pdf.addKeyValue("Recurring:", inv.recurrence ?? "Yes");
+
+  if (inv.title) pdf.addKeyValue("Project:", inv.title);
 
   pdf.addSpace(8);
   pdf.addLine();
@@ -103,6 +111,20 @@ export function renderInvoicePdf(inv: InvoiceData, freelancer: FreelancerInfo): 
   }
   pdf.addSpace(4);
   pdf.addText(`Total: ${fmt(inv.total)}`, { font: { name: "Helvetica-Bold", size: 14, color: "0 0 0" }, indent: 280 });
+  const advance = advancePaid(inv);
+  if (advance > 0 && inv.status !== "paid") {
+    pdf.addSpace(4);
+    pdf.addKeyValue("Advance paid:", `- ${fmt(advance)}`, 280);
+    pdf.addText(`Balance due: ${fmt(balanceDue(inv))}`, { font: { name: "Helvetica-Bold", size: 12, color: "0 0 0" }, indent: 280 });
+  }
+
+  // Bank and UPI details
+  const payRows = paymentDetailRows(inv.payment_details);
+  if (payRows.length > 0) {
+    pdf.addSpace(16);
+    pdf.addHeading("Payment details", 3);
+    for (const r of payRows) pdf.addText(`${r.label}: ${r.value}`);
+  }
 
   // Notes
   if (inv.notes) {
