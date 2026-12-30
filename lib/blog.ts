@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "bonsai-zoom-acquisition-freelancers",
+    tag: "News",
+    title: "Zoom Bought Bonsai: What It Means for Freelancers",
+    excerpt: "What has changed since Zoom bought Bonsai, what it costs now, how to back up your client records, and how to decide whether to stay or move.",
+    date: "December 30, 2026",
+    dateIso: "2026-12-30",
+    readTime: "7 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
