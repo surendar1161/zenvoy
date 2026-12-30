@@ -6,7 +6,7 @@ Kept up to date by the daily blog agent. Newest entries first.
 
 | Date | Title | Slug | Pull request | Main competitor | Primary keyword |
 |---|---|---|---|---|---|
-| 2026-12-30 | Zoom Bought Bonsai: What It Means for Freelancers | `bonsai-zoom-acquisition-freelancers` | PR_LINK | Bonsai | Bonsai Zoom acquisition |
+| 2026-12-30 | Zoom Bought Bonsai: What It Means for Freelancers | `bonsai-zoom-acquisition-freelancers` | [#18](https://github.com/surendar1161/zenvoy/pull/18) | Bonsai | Bonsai Zoom acquisition |
 | 2026-12-25 | Dubsado vs SignToShip for Solo Designers | `dubsado-vs-signtoship-solo-designers` | [#6](https://github.com/surendar1161/zenvoy/pull/6) | Dubsado | Dubsado vs SignToShip |
 
 ## Competitors covered
