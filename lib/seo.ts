@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GENERATORS } from "@/lib/generators";
+import { BLOG_POSTS } from "@/lib/blog";
 import { GUIDES } from "@/lib/guides";
 import { SAME_AS } from "@/lib/directory-listings";
 import { PROPOSAL_TOOLS, isIndexableProposalTool } from "@/lib/proposal-catalog";
@@ -20,15 +21,17 @@ export type SeoPage = {
   keywords?: string[];
   changeFrequency?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: number;
+  /** Date the content last changed (YYYY-MM-DD). Set it only when it is known and shown on the page. */
+  lastModified?: string;
 };
 
 export const SEO_PAGES: SeoPage[] = [
   // Core
   { path: "/", title: "AI Proposal Software for Freelancers & Agencies", description: "Turn a client brief into a proposal, contract and payment link with AI. Send for e-signature and get paid. Free plan, no credit card needed.", keywords: ["freelance proposal software", "AI proposal generator"], changeFrequency: "weekly", priority: 1.0 },
   { path: "/pricing", title: "Pricing: Free, Pro $12/mo & Business $29/mo", description: "Start free with 5 proposals a month. Pro is $12/mo ($9/mo billed yearly) and Business is $29/mo for up to 5 team members. No per-user fees.", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/privacy", title: "Privacy Policy", description: "How SignToShip collects, uses and protects your data, including AI processing, payments and e-signature records.", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/delete-account", title: "Delete Your SignToShip Account", description: "How to ask SignToShip to delete your account and data from the website or the Android and iOS apps, what is deleted and what may be kept.", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/terms", title: "Terms of Service", description: "The terms that govern your use of SignToShip, including plans, billing, AI-generated content and e-signatures.", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", title: "Privacy Policy", description: "How SignToShip collects, uses and protects your data, including AI processing, payments and e-signature records.", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-12-01" },
+  { path: "/delete-account", title: "Delete Your SignToShip Account", description: "How to ask SignToShip to delete your account and data from the website or the Android and iOS apps, what is deleted and what may be kept.", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-12-01" },
+  { path: "/terms", title: "Terms of Service", description: "The terms that govern your use of SignToShip, including plans, billing, AI-generated content and e-signatures.", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-12-01" },
   { path: "/sign-up", title: "Sign Up Free", description: "Create your free SignToShip account. Generate AI proposals, contracts, and payment links in minutes. No credit card required.", changeFrequency: "monthly", priority: 0.7 },
   { path: "/sign-in", title: "Sign In", description: "Sign in to your SignToShip account to manage proposals, contracts, clients, and invoices.", changeFrequency: "monthly", priority: 0.4 },
 
@@ -88,10 +91,16 @@ export const SEO_PAGES: SeoPage[] = [
     description: guide.seoDescription,
     changeFrequency: "monthly" as const,
     priority: 0.7,
+    lastModified: guide.dateIso,
   })),
 ];
 
 const SEO_BY_PATH = Object.fromEntries(SEO_PAGES.map((p) => [p.path, p]));
+
+export const BLOG_FEED_PATH = "/blog/feed.xml";
+
+/** For pages reached by a private link (proposals, contracts, portals, forms): never list them in search. */
+export const PRIVATE_LINK_METADATA: Metadata = { robots: { index: false, follow: false, noarchive: true } };
 
 export function getPageMetadata(path: string): Metadata {
   const page = SEO_BY_PATH[path];
@@ -105,7 +114,10 @@ export function getPageMetadata(path: string): Metadata {
     title: page.title,
     description: page.description,
     keywords: page.keywords,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(page.path === "/blog" ? { types: { "application/rss+xml": `${APP_URL}${BLOG_FEED_PATH}` } } : {}),
+    },
     openGraph: {
       type: page.path.startsWith("/blog/") || page.path.startsWith("/guides/") ? "article" : "website",
       url,
@@ -126,8 +138,19 @@ export function getPageMetadata(path: string): Metadata {
 /** Utility pages that should not be indexed or listed in the sitemap. */
 const NOINDEX_PATHS = new Set(["/sign-in", "/sign-up"]);
 
+const latestDate = (dates: string[]) => dates.reduce((a, b) => (a > b ? a : b));
+
+/** Last-changed dates that come from content data: each post, and the two index pages that list it. */
+const CONTENT_DATES: Record<string, string> = {
+  ...Object.fromEntries(BLOG_POSTS.map((post) => [`/blog/${post.slug}`, post.dateIso])),
+  "/blog": latestDate(BLOG_POSTS.map((post) => post.dateIso)),
+  "/guides": latestDate(GUIDES.map((guide) => guide.dateIso)),
+};
+
+const lastModifiedOf = (page: SeoPage) => page.lastModified ?? CONTENT_DATES[page.path];
+
 export function getSitemapEntries() {
-  const pages = [
+  const pages: SeoPage[] = [
     ...SEO_PAGES,
     ...PROPOSAL_TOOLS.filter(isIndexableProposalTool).map((tool) => ({
       path: tool.path,
@@ -137,11 +160,12 @@ export function getSitemapEntries() {
       priority: 0.64,
     })),
   ];
-  // lastModified is omitted on purpose: pages have no real modified dates, and stamping every URL
-  // with the generation time teaches search engines to ignore the field.
+  // lastModified is sent only for pages with a real recorded date. Stamping every URL with the
+  // generation time teaches search engines to ignore the field.
   return pages.filter((page) => !NOINDEX_PATHS.has(page.path)).map((page) => ({
     url: `${APP_URL}${page.path === "/" ? "" : page.path}`,
     changeFrequency: page.changeFrequency ?? "monthly",
     priority: page.priority ?? 0.5,
+    ...(lastModifiedOf(page) ? { lastModified: lastModifiedOf(page) } : {}),
   }));
 }

@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
+import { BlockedUrlError, parsePublicUrl, safeFetch } from "@/lib/safe-fetch";
 
 // Simple website analyzer - checks basic metrics
 async function analyzeWebsite(url: string) {
@@ -9,11 +10,11 @@ async function analyzeWebsite(url: string) {
     
     // Fetch the website
     const startTime = Date.now();
-    const response = await fetch(url, {
+    const response = await safeFetch(url, {
       headers: {
         "User-Agent": "SignToShip-Website-Analyzer/1.0",
       },
-      signal: AbortSignal.timeout(10000), // 10 second timeout
+      timeoutMs: 10_000,
     });
     const loadTime = Date.now() - startTime;
     
@@ -21,7 +22,7 @@ async function analyzeWebsite(url: string) {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
     
-    const html = await response.text();
+    const html = response.text;
     const contentSize = Buffer.byteLength(html, "utf8") / 1024; // KB
     
     // Basic HTML analysis
@@ -68,6 +69,7 @@ async function analyzeWebsite(url: string) {
       analyzedAt: new Date().toISOString(),
     };
   } catch (error: any) {
+    if (error instanceof BlockedUrlError) throw error;
     throw new Error(`Failed to analyze website: ${error.message}`);
   }
 }
@@ -99,9 +101,9 @@ function extractHeadings(html: string, tag: string): string[] {
 
 async function checkSitemap(origin: string): Promise<boolean> {
   try {
-    const response = await fetch(`${origin}/sitemap.xml`, {
+    const response = await safeFetch(`${origin}/sitemap.xml`, {
       method: "HEAD",
-      signal: AbortSignal.timeout(5000),
+      timeoutMs: 5_000,
     });
     return response.ok;
   } catch {
@@ -111,9 +113,9 @@ async function checkSitemap(origin: string): Promise<boolean> {
 
 async function checkRobotsTxt(origin: string): Promise<boolean> {
   try {
-    const response = await fetch(`${origin}/robots.txt`, {
+    const response = await safeFetch(`${origin}/robots.txt`, {
       method: "HEAD",
-      signal: AbortSignal.timeout(5000),
+      timeoutMs: 5_000,
     });
     return response.ok;
   } catch {
@@ -338,11 +340,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "URL is required" }, { status: 400 });
     }
     
-    // Validate URL format
+    // Only public http(s) websites; the host's real address is checked again when connecting.
     try {
-      new URL(url);
-    } catch {
-      return NextResponse.json({ error: "Invalid URL format" }, { status: 400 });
+      parsePublicUrl(url);
+    } catch (error: any) {
+      return NextResponse.json({ error: error.message }, { status: 400 });
     }
     
     // Check if analysis already exists
@@ -453,6 +455,9 @@ export async function POST(request: NextRequest) {
         .update({ status: "failed" })
         .eq("id", analysisRecord.id);
       
+      if (analysisError instanceof BlockedUrlError) {
+        return NextResponse.json({ error: analysisError.message }, { status: 400 });
+      }
       return NextResponse.json({
         error: "Analysis failed",
         details: analysisError.message,
