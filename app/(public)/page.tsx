@@ -10,6 +10,7 @@ import Roi from "@/components/home/Roi";
 import LeadMagnet from "@/components/home/LeadMagnet";
 import Pricing from "@/components/home/Pricing";
 import Faq from "@/components/home/Faq";
+import FounderNote from "@/components/home/FounderNote";
 import FinalCta from "@/components/home/FinalCta";
 
 export const metadata: Metadata = getPageMetadata("/");
@@ -27,6 +28,7 @@ export default function HomePage() {
       <LeadMagnet />
       <Pricing />
       <Faq />
+      <FounderNote />
       <FinalCta />
     </main>
   );

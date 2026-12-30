@@ -24,7 +24,7 @@ const STAGES: {
     points: [
       "Paste a job post or answer five questions",
       "Good, Better and Best pricing your client picks from",
-      "Know the moment it is opened, and follow up then",
+      "Your dashboard shows which proposals need a follow-up",
     ],
     stat: "~10 min", statLabel: "to a proposal you are happy to send (our estimate)",
     href: "/ai-proposal-generator", cta: "See how proposals work",
@@ -46,7 +46,7 @@ const STAGES: {
     points: [
       "Stripe deposit link created with the proposal",
       "Invoices, including recurring ones, from the same client record",
-      "One branded portal for files, invoices and messages",
+      "One branded portal for contracts, invoices and messages",
     ],
     stat: "1 link", statLabel: "for your client to see, sign and pay",
     href: "/features/invoicing", cta: "See how invoicing works",
@@ -56,7 +56,7 @@ const STAGES: {
 const CONTROL = [
   { icon: <EditOutlined />, title: "AI writes the draft", body: "You edit any section, or regenerate it, before anything leaves your account." },
   { icon: <SendOutlined />, title: "You press send", body: "Nothing reaches your client until you send it, or an automation you set up does." },
-  { icon: <EyeOutlined />, title: "Reminders come to you", body: "Follow-up nudges go to your inbox and dashboard, not to your client." },
+  { icon: <EyeOutlined />, title: "Reminders come to you", body: "Proposals that go quiet show up on your dashboard. Your client is not nudged behind your back." },
 ];
 
 export default function Stages() {

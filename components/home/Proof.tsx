@@ -8,7 +8,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  FileTextOutlined, EditOutlined, DollarOutlined, FolderOutlined, FormOutlined,
+  FileTextOutlined, EditOutlined, DollarOutlined, FormOutlined,
   ClockCircleOutlined, EyeOutlined, BellOutlined,
 } from "@ant-design/icons";
 import { CountUp, Reveal } from "@/components/site/motion";
@@ -21,17 +21,16 @@ const FACTS = [
 ] as const;
 
 const TOOLS = [
-  { icon: <FileTextOutlined />, name: "Google Docs", job: "Writes the proposal, but never tells you it was read" },
+  { icon: <FileTextOutlined />, name: "Google Docs", job: "Writes the proposal, but not the contract or the invoice" },
   { icon: <EditOutlined />, name: "DocuSign", job: "Collects the signature, in a separate tool from the proposal" },
   { icon: <DollarOutlined />, name: "Wave", job: "Sends the invoice, one more login for you and the client" },
   { icon: <FormOutlined />, name: "Typeform", job: "Gathers the brief, then it waits in your inbox" },
-  { icon: <FolderOutlined />, name: "Dropbox", job: "Holds the files your client emails you to find" },
 ];
 
 type Tone = "amber" | "brand" | "violet" | "rose";
 const AT_RISK: { what: string; who: string; status: string; chip: string; tone: Tone; bar: number }[] = [
-  { what: "Proposal", who: "Acme Corp", status: "Sent 4 days ago · not opened", chip: "gone quiet", tone: "amber", bar: 18 },
-  { what: "Proposal", who: "Northwind Coffee", status: "Viewed 3 times · no reply", chip: "follow up now", tone: "brand", bar: 62 },
+  { what: "Proposal", who: "Acme Corp", status: "Sent 4 days ago · no reply", chip: "gone quiet", tone: "amber", bar: 18 },
+  { what: "Proposal", who: "Northwind Coffee", status: "Sent 9 days ago · no reply", chip: "follow up now", tone: "brand", bar: 62 },
   { what: "Contract", who: "Lumen Health", status: "Waiting on signature · 2 days", chip: "nudge", tone: "violet", bar: 78 },
   { what: "Invoice", who: "Orbit Labs", status: "Deposit unpaid · 6 days", chip: "chase", tone: "rose", bar: 90 },
 ];
@@ -91,7 +90,7 @@ function DealsAtRisk() {
 
         <div className="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-[13px] text-ink-300">
           <BellOutlined className="mt-0.5 text-brand-300" />
-          <span>SignToShip shows each one on your dashboard and reminds you to follow up, so nothing waits on your memory.</span>
+          <span>Your dashboard lists the proposals that need a follow-up. Contracts and invoices live in the same workspace, so you know where to look.</span>
         </div>
       </div>
     </div>
@@ -130,18 +129,18 @@ export default function Proof() {
             Most deals are not lost to a no. <span className="dp-gradient-text">They go quiet.</span>
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-500">
-            The proposal is in one tool, the contract in another and the invoice in a third. Nobody tells you the client read it,
-            so the follow-up never happens.
+            The proposal is in one tool, the contract in another and the invoice in a third. Nothing shows you what is
+            still waiting, so the follow-up never happens.
           </p>
         </Reveal>
 
         <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <Reveal className="rounded-3xl border border-line bg-white p-6 shadow-soft sm:p-8">
             <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-300">What you use today</span>
-            <h3 className="mt-2 text-[24px] font-extrabold leading-tight text-ink sm:text-[28px]">Five tools, five logins</h3>
+            <h3 className="mt-2 text-[24px] font-extrabold leading-tight text-ink sm:text-[28px]">Four tools, four logins</h3>
             <ul className="mt-5 divide-y divide-line">
               {TOOLS.map(t => (
-                <li key={t.name} className="flex items-start gap-3.5 py-3.5">
+                <li key={t.name} className="flex items-start gap-3.5 py-3.5 lg:py-6">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-canvas text-[15px] text-ink-400">{t.icon}</span>
                   <div>
                     <div className="text-[14.5px] font-semibold text-ink">{t.name}</div>
