@@ -576,6 +576,7 @@ export default function ClientPortalPage() {
         {section === "schedule" && schedulingLink && (
           <SchedulingEmbed
             link={schedulingLink}
+            source={{ portalToken: token }}
             clientName={clientName || portal.client_name || ""}
             primaryColor={primary}
           />

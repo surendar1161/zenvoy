@@ -20,7 +20,10 @@ interface Props {
   alreadySigned?: boolean;
   signedAt?: string;
   signerName?: string;
-  onSigned?: () => void;
+  /** Called after signing, with the email if the client typed one. */
+  onSigned?: (details?: { email?: string }) => void;
+  /** Called after "Accept Without Signing". */
+  onAccepted?: () => void;
   primaryColor?: string;
   /** form_fields from the document row (PRD 11). The client must fill required ones before signing. */
   formFields?: unknown;
@@ -37,6 +40,7 @@ export default function SignatureBlock({
   signedAt,
   signerName: existingSignerName,
   onSigned,
+  onAccepted,
   primaryColor = "#0ea5e9",
   formFields,
   formAnswers,
@@ -175,7 +179,7 @@ export default function SignatureBlock({
       setDoneAt(data.signedAt);
       setDoneName(mode === "type" ? typedName.trim() : (typedName.trim() || clientName));
       setOpen(false);
-      onSigned?.();
+      onSigned?.({ email: signerEmail.trim() || undefined });
     } catch (e) {
       msgApi.error("Failed to save signature. Please try again.");
     } finally {
@@ -244,11 +248,11 @@ export default function SignatureBlock({
           >
             Sign This {documentType === "proposal" ? "Proposal" : "Contract"}
           </Button>
-          <AcceptButton documentId={documentId} documentType={documentType} clientName={clientName}
+          {documentType === "proposal" && <AcceptButton documentId={documentId} documentType={documentType} clientName={clientName}
             formAnswers={fields.length > 0 ? answers : undefined}
             beforeAccept={ensureFormComplete}
             onFieldErrors={handleFieldErrorsFromServer}
-            onAccepted={() => { setSavedAnswers(answers); setDone(true); setDoneAt(new Date().toISOString()); setDoneName(clientName); }} />
+            onAccepted={() => { setSavedAnswers(answers); setDone(true); setDoneAt(new Date().toISOString()); setDoneName(clientName); onAccepted?.(); }} />}
         </Space>
         <div style={{ marginTop: 16, display: "flex", justifyContent: "center", gap: 20 }}>
           {["🔒 SSL Encrypted", "⚖️ EU & US Law Compliant", "🕒 Timestamped"].map(tag => (

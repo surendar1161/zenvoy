@@ -1,6 +1,7 @@
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://www.signtoship.com";
 
-function layout(content: string, unsubscribeUrl: string): string {
+/** `footer` replaces the unsubscribe link in one-off emails to clients, who have no notification settings. */
+function layout(content: string, unsubscribeUrl: string, footer?: string): string {
   return `<!DOCTYPE html>
 <html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
 <body style="margin:0;padding:0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
@@ -15,7 +16,7 @@ function layout(content: string, unsubscribeUrl: string): string {
   </td></tr>
   <tr><td style="padding:24px 0;text-align:center;color:#94a3b8;font-size:12px;line-height:1.6">
     <a href="${APP_URL}" style="color:#94a3b8">SignToShip</a> · AI-Powered Proposals for Freelancers<br/>
-    <a href="${unsubscribeUrl}" style="color:#94a3b8">Unsubscribe</a> from these notifications
+    ${footer ?? `<a href="${unsubscribeUrl}" style="color:#94a3b8">Unsubscribe</a> from these notifications`}
   </td></tr>
 </table>
 </td></tr></table>
@@ -235,5 +236,46 @@ export function clientInvoiceSentEmail(data: { freelancerName: string; invoiceTi
       <p style="color:#0f172a;font-size:18px;font-weight:700;margin:8px 0 16px">${data.amount}</p>
       ${btn("View & Pay", `${APP_URL}/portal/${data.portalToken}`)}
     `, data.unsubscribeUrl),
+  };
+}
+
+/** To the freelancer: a client booked a call through their booking link. */
+export function callBookedEmail(data: { clientName: string; when: string | null; platform: string; unsubscribeUrl: string }): { subject: string; html: string } {
+  const detail = data.when
+    ? `They said it is on <strong>${escapeHtml(data.when)}</strong>. Check your ${escapeHtml(data.platform)} page to confirm.`
+    : `Check your ${escapeHtml(data.platform)} page for the time, then add it to the booking.`;
+  return {
+    subject: `${data.clientName} booked a call with you`,
+    html: layout(`
+      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">New call booked</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.clientName)}</strong> booked a call with you. ${detail}</p>
+      ${btn("View Bookings", `${APP_URL}/bookings`)}
+    `, data.unsubscribeUrl),
+  };
+}
+
+/** To the client: a meeting was scheduled, changed or cancelled. */
+export function clientBookingEmail(data: {
+  kind: "invite" | "update" | "cancel"; freelancerName: string; title: string; when: string;
+  durationMinutes: number; meetingLink: string | null;
+}): { subject: string; html: string } {
+  const name = escapeHtml(data.freelancerName);
+  const text = {
+    invite: { subject: "Meeting scheduled", heading: "Your meeting is scheduled", line: `${name} scheduled a meeting with you.` },
+    update: { subject: "Meeting updated", heading: "Your meeting has changed", line: `${name} updated your meeting. Here are the new details.` },
+    cancel: { subject: "Meeting cancelled", heading: "Your meeting is cancelled", line: `${name} cancelled this meeting.` },
+  }[data.kind];
+  const cancelled = data.kind === "cancel";
+  return {
+    subject: `${text.subject}: ${data.title}`,
+    html: layout(`
+      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">${text.heading}</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 16px">${text.line}</p>
+      <div style="padding:16px;border:1px solid #e2e8f0;border-radius:12px;color:#0f172a;font-size:14px;line-height:1.7${cancelled ? ";text-decoration:line-through" : ""}">
+        <strong>${escapeHtml(data.title)}</strong><br/>${escapeHtml(data.when)}<br/>${data.durationMinutes} minutes
+      </div>
+      ${!cancelled && data.meetingLink ? btn("Join meeting", escapeHtml(data.meetingLink)) : ""}
+      <p style="color:#94a3b8;font-size:13px;margin:16px 0 0">Need to change something? Reply to this email.</p>
+    `, "", `You received this because ${name} has a meeting with you.`),
   };
 }

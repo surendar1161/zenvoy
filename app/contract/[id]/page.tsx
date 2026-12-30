@@ -5,15 +5,15 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Button, Result, Spin } from "antd";
 import { PrinterOutlined, DownloadOutlined } from "@ant-design/icons";
-import { createClient } from "@/lib/supabase/client";
+import { loadPublicDocument } from "@/lib/load-public-document";
 import { FormAnswersView } from "@/components/ClientFormFields";
 
 interface Contract {
   id: string;
   contract_type_name: string;
   governing_law: string;
-  party_a_name: string; party_a_role: string | null; party_a_address: string | null;
-  party_b_name: string; party_b_role: string | null; party_b_address: string | null;
+  party_a_name: string; party_a_role: string | null;
+  party_b_name: string; party_b_role: string | null;
   contract_text: string;
   status: string;
   signed_at: string | null; signer_name: string | null;
@@ -89,18 +89,15 @@ export default function ContractViewPage() {
   const { id } = useParams<{ id: string }>();
   const [contract, setContract] = useState<Contract | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     async function load() {
-      const supabase = createClient();
-      const { data } = await supabase
-        .from("contracts")
-        .select("*")
-        .eq("id", id)
-        .single();
-      if (!data) { setNotFound(true); setLoading(false); return; }
-      setContract(data as Contract);
+      const result = await loadPublicDocument("contract", id);
+      if (result.state === "ok") setContract(result.document as unknown as Contract);
+      else if (result.state === "failed") setLoadFailed(true);
+      else setNotFound(true);
       setLoading(false);
     }
     load();
@@ -124,6 +121,16 @@ export default function ContractViewPage() {
       <Spin size="large" />
     </div>
   );
+
+  if (loadFailed) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-canvas p-6">
+        <Result status="warning" title="This contract could not be loaded"
+          subTitle="Something went wrong on our side. Please try again in a moment."
+          extra={<Button onClick={() => window.location.reload()}>Try again</Button>} />
+      </div>
+    );
+  }
 
   if (notFound || !contract) return (
     <div className="flex min-h-screen items-center justify-center bg-canvas">
