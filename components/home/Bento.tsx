@@ -167,7 +167,7 @@ function Compliance() {
         </div>
         <h3 className="font-display text-[22px] font-bold leading-tight">Legally sound. Securely stored.</h3>
         <ul className="mt-4 space-y-2.5">
-          {["eIDAS & ESIGN compliant signatures", "IP, time & device logged on every sign", "Password protection & expiry links", "Payments secured by Stripe"].map(t => (
+          {["eIDAS & ESIGN compliant signatures", "IP, time & device logged on every sign", "Payments secured by Stripe"].map(t => (
             <li key={t} className="flex items-start gap-2.5 text-[14px] text-ink-300"><LockOutlined className="mt-1 text-[12px] text-brand-300" />{t}</li>
           ))}
         </ul>

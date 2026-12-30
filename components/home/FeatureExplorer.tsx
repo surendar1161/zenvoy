@@ -3,8 +3,8 @@
 import { useState, type ReactNode } from "react";
 import {
   ThunderboltFilled, SafetyCertificateOutlined, GlobalOutlined, BarChartOutlined,
-  CheckOutlined, FileTextOutlined, DollarOutlined, MessageOutlined, FolderOpenOutlined,
-  EyeOutlined, ClockCircleOutlined, LockOutlined,
+  CheckOutlined, FileTextOutlined, DollarOutlined, MessageOutlined,
+  ClockCircleOutlined, LockOutlined,
 } from "@ant-design/icons";
 import { Reveal, useAnimatedNumber } from "@/components/site/motion";
 
@@ -139,7 +139,7 @@ function ContractPanel() {
 function PortalPanel() {
   const [tab, setTab] = useState("Overview");
   const [paid, setPaid] = useState(false);
-  const tabs = ["Overview", "Files", "Invoices", "Messages"];
+  const tabs = ["Overview", "Invoices", "Messages"];
 
   return (
     <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-soft">
@@ -164,7 +164,7 @@ function PortalPanel() {
         {tab === "Overview" && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
-              { i: <FolderOpenOutlined />, l: "3 files shared", c: "text-brand-600 bg-brand-50" },
+              { i: <FileTextOutlined />, l: "1 proposal", c: "text-brand-600 bg-brand-50" },
               { i: <DollarOutlined />, l: "2 invoices", c: "text-amber-600 bg-amber-50" },
               { i: <MessageOutlined />, l: "4 messages", c: "text-violet-600 bg-violet-50" },
               { i: <CheckOutlined />, l: "1 contract signed", c: "text-emerald-600 bg-emerald-50" },
@@ -175,16 +175,6 @@ function PortalPanel() {
               </div>
             ))}
             <div className="rounded-xl bg-canvas p-3.5 text-[13px] text-ink-500 sm:col-span-2">One link. No login for your client. Fully branded as <b className="text-ink">your</b> studio.</div>
-          </div>
-        )}
-        {tab === "Files" && (
-          <div className="space-y-2">
-            {["Homepage-v3.fig", "Brand-guidelines.pdf", "Signed-contract.pdf"].map(f => (
-              <div key={f} className="flex items-center justify-between rounded-xl border border-line px-4 py-3 transition hover:border-brand-300 hover:shadow-soft">
-                <span className="flex items-center gap-3 text-[14px] font-medium text-ink-700"><FileTextOutlined className="text-brand-600" />{f}</span>
-                <span className="text-[12px] text-ink-300">Download</span>
-              </div>
-            ))}
           </div>
         )}
         {tab === "Invoices" && (
@@ -206,7 +196,7 @@ function PortalPanel() {
         {tab === "Messages" && (
           <div className="space-y-3">
             <div className="max-w-[80%] rounded-2xl rounded-bl-md bg-canvas px-4 py-2.5 text-[14px] text-ink-700">Love the homepage direction! Can we see a darker variant?</div>
-            <div className="ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-brand-600 px-4 py-2.5 text-[14px] text-white">Absolutely, uploading it to Files now.</div>
+            <div className="ml-auto max-w-[80%] rounded-2xl rounded-br-md bg-brand-600 px-4 py-2.5 text-[14px] text-white">Absolutely, I will share one tomorrow.</div>
             <div className="flex items-center gap-1 pl-2" aria-label="Client is typing">
               {[0, 1, 2].map(i => <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-300" style={{ animationDelay: `${i * 120}ms` }} />)}
             </div>
@@ -217,30 +207,25 @@ function PortalPanel() {
   );
 }
 
-const SECTIONS = [
-  { name: "Investment", pct: 92, time: "2m 41s" },
-  { name: "Scope of work", pct: 68, time: "1m 55s" },
-  { name: "Timeline", pct: 44, time: "1m 02s" },
-  { name: "About you", pct: 22, time: "0m 28s" },
+const STAGES = [
+  { name: "Draft", deals: 2, value: "$3,900", pct: 36 },
+  { name: "Sent", deals: 3, value: "$9,500", pct: 87 },
+  { name: "Won", deals: 3, value: "$10,900", pct: 100 },
 ];
-const FEED = [
-  { icon: <EyeOutlined />, t: "Jordan opened your proposal", s: "4 min ago", c: "text-brand-600 bg-brand-50" },
-  { icon: <ClockCircleOutlined />, t: "Spent 2m 41s on Investment", s: "3 min ago", c: "text-amber-600 bg-amber-50" },
-  { icon: <CheckOutlined />, t: "Proposal accepted & signed", s: "1 min ago", c: "text-emerald-600 bg-emerald-50" },
+const FOLLOW_UPS = [
+  { who: "Northwind Coffee", s: "Sent 5 days ago" },
+  { who: "Orbit Labs", s: "Sent 9 days ago" },
 ];
 
-function InsightsPanel() {
+function PipelinePanel() {
   return (
     <div className="space-y-4">
       <div className="rounded-2xl border border-line bg-white p-5 shadow-soft">
-        <div className="mb-4 flex items-center justify-between">
-          <div className="font-display text-[17px] font-bold text-ink">Where your client spent their time</div>
-          <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11.5px] font-semibold text-brand-700">3 views</span>
-        </div>
+        <div className="mb-4 font-display text-[17px] font-bold text-ink">Your deals by stage</div>
         <div className="space-y-3.5">
-          {SECTIONS.map((s, i) => (
+          {STAGES.map((s, i) => (
             <div key={s.name}>
-              <div className="mb-1 flex justify-between text-[13px]"><span className="font-medium text-ink-700">{s.name}</span><span className="tabular-nums text-ink-400">{s.time}</span></div>
+              <div className="mb-1 flex justify-between text-[13px]"><span className="font-medium text-ink-700">{s.name} · {s.deals}</span><span className="tabular-nums text-ink-400">{s.value}</span></div>
               <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
                 <div className="h-full origin-left animate-[grow_.9s_ease-out_both] rounded-full bg-gradient-to-r from-brand-400 to-violet-500" style={{ width: `${s.pct}%`, animationDelay: `${i * 120}ms` }} />
               </div>
@@ -249,11 +234,12 @@ function InsightsPanel() {
         </div>
       </div>
       <div className="rounded-2xl border border-line bg-white p-3 shadow-soft">
-        {FEED.map(f => (
-          <div key={f.t} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-canvas">
-            <span className={`grid h-9 w-9 place-items-center rounded-lg ${f.c}`}>{f.icon}</span>
-            <div className="flex-1 text-[13.5px] font-medium text-ink-700">{f.t}</div>
-            <span className="text-[12px] text-ink-300">{f.s}</span>
+        <div className="px-3 pb-1 pt-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-400">Today&rsquo;s focus</div>
+        {FOLLOW_UPS.map(f => (
+          <div key={f.who} className="flex items-center gap-3 rounded-xl px-3 py-2.5 transition hover:bg-canvas">
+            <span className="grid h-9 w-9 place-items-center rounded-lg bg-amber-50 text-amber-600"><ClockCircleOutlined /></span>
+            <div className="flex-1 text-[13.5px] font-medium text-ink-700">{f.who}<div className="text-[12px] font-normal text-ink-400">{f.s}</div></div>
+            <span className="rounded-lg bg-ink px-3 py-1.5 text-[12px] font-semibold text-white">Follow up</span>
           </div>
         ))}
       </div>
@@ -270,9 +256,9 @@ const TABS: { key: string; icon: ReactNode; title: string; blurb: string; tone: 
   { key: "contracts", icon: <SafetyCertificateOutlined />, title: "Contracts & e-sign", tone: "from-violet-500 to-violet-700",
     blurb: "15 contract types, jurisdiction-aware for 249 countries. Clients sign by typing or drawing, with no account needed.", panel: <ContractPanel /> },
   { key: "portal", icon: <GlobalOutlined />, title: "Client portal", tone: "from-emerald-500 to-emerald-700",
-    blurb: "One branded link for files, invoices, signed contracts and chat. Your clients stop emailing you for everything.", panel: <PortalPanel /> },
-  { key: "insights", icon: <BarChartOutlined />, title: "Deal insights", tone: "from-amber-500 to-orange-600",
-    blurb: "Know the moment a proposal is opened, what they read, and when to follow up. Never chase blind again.", panel: <InsightsPanel /> },
+    blurb: "One branded link for proposals, contracts, invoices and chat. Your clients stop emailing you for everything.", panel: <PortalPanel /> },
+  { key: "insights", icon: <BarChartOutlined />, title: "Deal pipeline", tone: "from-amber-500 to-orange-600",
+    blurb: "See every deal by stage and value, and which proposals have waited too long for a reply.", panel: <PipelinePanel /> },
 ];
 
 export default function FeatureExplorer() {
@@ -285,7 +271,7 @@ export default function FeatureExplorer() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <span className="text-[13px] font-semibold uppercase tracking-[0.16em] text-brand-600">One calm workspace</span>
           <h2 className="mt-3 text-[34px] font-extrabold leading-tight text-ink sm:text-[46px]">From first pitch to final payment.</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-ink-500">Replace Google Drive, DocuSign, Wave and half your inbox. Try the real thing below. Every card is clickable.</p>
+          <p className="mt-4 text-[17px] leading-relaxed text-ink-500">Replace Google Docs, DocuSign and Wave. Try the real thing below. Every card is clickable.</p>
         </Reveal>
 
         <Reveal delay={100} className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">

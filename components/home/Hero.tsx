@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRightOutlined, CheckOutlined, EyeOutlined, EditOutlined,
+  ArrowRightOutlined, CheckOutlined, EditOutlined,
   DollarOutlined, SendOutlined, ThunderboltFilled, PlayCircleOutlined,
 } from "@ant-design/icons";
 import { useAnimatedNumber } from "@/components/site/motion";
@@ -32,8 +32,8 @@ const PROJECTS = [
 ] as const;
 
 const STEPS = [
+  { label: "Drafted", icon: <ThunderboltFilled /> },
   { label: "Sent", icon: <SendOutlined /> },
-  { label: "Viewed", icon: <EyeOutlined /> },
   { label: "Signed", icon: <EditOutlined /> },
   { label: "Paid", icon: <DollarOutlined /> },
 ];
@@ -76,7 +76,7 @@ function ProposalDemo() {
 
   const ready = phase === "ready";
   const notice =
-    step === 1 ? { icon: <EyeOutlined />, tone: "bg-brand-50 text-brand-600", title: `${p.client} opened your proposal`, sub: "Just now · 2nd view" } :
+    step === 1 ? { icon: <SendOutlined />, tone: "bg-brand-50 text-brand-600", title: `Proposal sent to ${p.client}`, sub: "They open a link, no login" } :
     step === 2 ? { icon: <EditOutlined />, tone: "bg-emerald-50 text-emerald-600", title: `${p.contact} signed it`, sub: "Timestamp & IP recorded" } :
     step === 3 ? { icon: <DollarOutlined />, tone: "bg-violet-50 text-violet-600", title: `$${Math.round(p.price * 0.5).toLocaleString()} deposit received`, sub: "Stripe · paid in full" } : null;
 
@@ -205,11 +205,9 @@ function ProposalDemo() {
   );
 }
 
-const AVATARS = ["from-brand-400 to-brand-600", "from-violet-400 to-violet-600", "from-emerald-400 to-emerald-600", "from-amber-400 to-orange-500"];
-
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pt-32 sm:pt-36" aria-label="Hero">
+    <section className="relative isolate overflow-hidden pt-44 sm:pt-36" aria-label="Hero">
       {/* background */}
       <div className="dp-grid absolute inset-0 -z-10" aria-hidden />
       <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[520px] w-[520px] animate-aurora rounded-full bg-brand-300/40 blur-[120px]" aria-hidden />
@@ -217,14 +215,12 @@ export default function Hero() {
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-5 pb-24 sm:px-6 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:pb-32">
         <div>
-          <a href="/#product" className="group inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 py-1.5 pl-2 pr-4 text-[13px] font-medium text-ink-700 shadow-soft backdrop-blur transition hover:border-brand-400">
-            <span className="rounded-full bg-brand-600 px-2 py-0.5 text-[11px] font-bold text-white">New</span>
-            Paste a job post, get a finished proposal
-            <ArrowRightOutlined className="text-[10px] text-brand-600 transition-transform group-hover:translate-x-0.5" />
-          </a>
+          <span className="inline-flex items-center rounded-full border border-brand-200 bg-white/80 px-4 py-1.5 text-[13px] font-medium text-ink-700 shadow-soft backdrop-blur">
+            For freelancers, agencies and consultants
+          </span>
 
-          <h1 className="mt-6 text-[44px] font-extrabold leading-[1.04] text-ink sm:text-[58px] lg:text-[64px]">
-            Your AI envoy for <span className="dp-gradient-text">every client, every deal.</span>
+          <h1 className="mt-6 text-[44px] font-extrabold leading-[1.04] text-ink sm:text-[58px] lg:text-[60px]">
+            Paste a job post. <span className="dp-gradient-text">Send a proposal your client can sign today.</span>
           </h1>
 
           <p className="mt-6 max-w-[520px] text-[17px] leading-relaxed text-ink-500 sm:text-[18px]">
@@ -239,13 +235,6 @@ export default function Hero() {
           </div>
           <p className="mt-4 text-[13px] text-ink-400">Free plan · No credit card · Nothing to install</p>
 
-          <div className="mt-10 flex items-center gap-4">
-            <div className="flex -space-x-2.5">
-              {AVATARS.map((g, i) => (
-                <span key={i} className={`grid h-9 w-9 place-items-center rounded-full border-2 border-white bg-gradient-to-br ${g} text-[12px] font-bold text-white shadow-soft`}>{"MPJA"[i]}</span>
-              ))}
-            </div>
-          </div>
         </div>
 
         <ProposalDemo />
