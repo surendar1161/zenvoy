@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "how-to-prevent-scope-creep-freelancer",
+    tag: "Guide",
+    title: "How to Prevent Scope Creep as a Freelancer",
+    excerpt: "Revision limits you can copy, a five-minute change order, and four tools compared: SignToShip, FreshBooks, Toggl Track and Ziflow.",
+    date: "January 1, 2027",
+    dateIso: "2027-01-01",
+    readTime: "8 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
