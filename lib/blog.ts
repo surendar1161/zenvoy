@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "better-proposals-vs-signtoship-web-agencies",
+    tag: "Comparison",
+    title: "Better Proposals vs SignToShip for Small Web Agencies",
+    excerpt: "Pricing, AI drafting, deposits, care plans and tracking compared for a small web agency, including where Better Proposals is the better choice.",
+    date: "December 31, 2026",
+    dateIso: "2026-12-31",
+    readTime: "7 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
