@@ -6,7 +6,7 @@ Kept up to date by the daily blog agent. Newest entries first.
 
 | Date | Title | Slug | Pull request | Main competitor | Primary keyword |
 |---|---|---|---|---|---|
-| 2027-01-01 | How to Prevent Scope Creep as a Freelancer | `how-to-prevent-scope-creep-freelancer` | PR_LINK | None (FreshBooks, Toggl Track and Ziflow compared) | how to prevent scope creep |
+| 2027-01-01 | How to Prevent Scope Creep as a Freelancer | `how-to-prevent-scope-creep-freelancer` | [#23](https://github.com/surendar1161/zenvoy/pull/23) | None (FreshBooks, Toggl Track and Ziflow compared) | how to prevent scope creep |
 | 2026-12-25 | Dubsado vs SignToShip for Solo Designers | `dubsado-vs-signtoship-solo-designers` | [#6](https://github.com/surendar1161/zenvoy/pull/6) | Dubsado | Dubsado vs SignToShip |
 
 ## Competitors covered
