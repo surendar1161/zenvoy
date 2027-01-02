@@ -6,7 +6,7 @@ Kept up to date by the daily blog agent. Newest entries first.
 
 | Date | Title | Slug | Pull request | Main competitor | Primary keyword |
 |---|---|---|---|---|---|
-| 2027-01-02 | Qwilr vs SignToShip for Independent Consultants | `qwilr-vs-signtoship-consultants` | PRLINK | Qwilr | Qwilr vs SignToShip |
+| 2027-01-02 | Qwilr vs SignToShip for Independent Consultants | `qwilr-vs-signtoship-consultants` | [#24](https://github.com/surendar1161/zenvoy/pull/24) | Qwilr | Qwilr vs SignToShip |
 | 2026-12-25 | Dubsado vs SignToShip for Solo Designers | `dubsado-vs-signtoship-solo-designers` | [#6](https://github.com/surendar1161/zenvoy/pull/6) | Dubsado | Dubsado vs SignToShip |
 
 ## Competitors covered
