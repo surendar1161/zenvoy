@@ -12,6 +12,7 @@ const CRUMB_LABELS: Record<string, string> = {
   "proposal-software-for-freelancers": "Proposal software",
   "freelance-crm": "Freelance CRM",
   "best-ai-proposal-writers": "Best AI proposal writers",
+  "how-to-prevent-scope-creep-freelancer": "How to prevent scope creep",
   "dubsado-vs-signtoship-solo-designers": "Dubsado vs SignToShip",
   "how-to-write-a-freelance-proposal": "How to write a freelance proposal",
   "how-to-price-freelance-projects": "How to price freelance projects",
