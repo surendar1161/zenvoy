@@ -10,6 +10,15 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "qwilr-vs-signtoship-consultants",
+    tag: "Comparison",
+    title: "Qwilr vs SignToShip for Independent Consultants",
+    excerpt: "Qwilr's new Starter, Growth and Scale plans explained, what one consultant pays in a year, and where Qwilr is the better choice.",
+    date: "January 2, 2027",
+    dateIso: "2027-01-02",
+    readTime: "8 min read",
+  },
+  {
     slug: "dubsado-vs-signtoship-solo-designers",
     tag: "Comparison",
     title: "Dubsado vs SignToShip for Solo Designers",
