@@ -30,6 +30,7 @@ export async function GET() {
 - Proposal Software Comparison: ${APP_URL}/compare/proposal-software
 - Best AI proposal writers (2026): ${APP_URL}/blog/best-ai-proposal-writers
 - Dubsado vs SignToShip for solo designers: ${APP_URL}/blog/dubsado-vs-signtoship-solo-designers
+- How to collect a deposit from a client: ${APP_URL}/blog/how-to-collect-a-deposit-from-a-client
 - Guides: ${APP_URL}/guides
 - Blog: ${APP_URL}/blog
 - Blog RSS feed: ${APP_URL}/blog/feed.xml
