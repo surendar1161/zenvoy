@@ -1,5 +1,6 @@
 "use client";
 
+import { generationError } from "@/lib/generation-error";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -197,7 +198,7 @@ export default function GenerateClient() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, sections: sections.filter(s => s.included) }),
       });
-      if (!res.ok || !res.body) throw new Error("Generation failed");
+      if (!res.ok || !res.body) throw await generationError(res);
       setStep("result");
       const reader = res.body.getReader();
       const decoder = new TextDecoder();

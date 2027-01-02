@@ -1,7 +1,8 @@
 "use client";
 
+import { generationError } from "@/lib/generation-error";
 import { Suspense, useState } from "react";
-import { Button, Card, Space, Typography, Segmented } from "antd";
+import { Button, Card, Space, Typography, Segmented, message } from "antd";
 import GenerateClient from "@/components/GenerateClient";
 import { Page, PageHeader } from "@/components/app/ui";
 import { sanitizeHtml } from "@/lib/sanitize";
@@ -30,7 +31,7 @@ function GeneratePageClient() {
         }),
       });
 
-      if (!res.ok || !res.body) throw new Error("Generation failed");
+      if (!res.ok || !res.body) throw await generationError(res);
       
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -77,6 +78,7 @@ function GeneratePageClient() {
       }
     } catch (error) {
       console.error("Generation failed:", error);
+      message.error(error instanceof Error ? error.message : "Generation failed. Please try again.", 6);
     } finally {
       setLoading(false);
     }

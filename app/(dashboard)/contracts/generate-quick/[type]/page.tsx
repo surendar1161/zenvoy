@@ -1,8 +1,9 @@
 "use client";
 
+import { generationError } from "@/lib/generation-error";
 import { useState, useEffect } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Button, Card, Space, Typography, Segmented, List, Avatar, Spin } from "antd";
+import { Button, Card, Space, Typography, Segmented, List, Avatar, Spin, message } from "antd";
 import {
   ThunderboltOutlined, SafetyCertificateOutlined, RocketOutlined,
   ArrowLeftOutlined, UserOutlined,
@@ -119,7 +120,7 @@ function ContractGenerateQuickClient() {
         }),
       });
 
-      if (!res.ok || !res.body) throw new Error("Generation failed");
+      if (!res.ok || !res.body) throw await generationError(res);
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -153,6 +154,7 @@ function ContractGenerateQuickClient() {
       }
     } catch (error) {
       console.error("Generation failed:", error);
+      message.error(error instanceof Error ? error.message : "Generation failed. Please try again.", 6);
     } finally {
       setGenerating(false);
     }
@@ -167,7 +169,7 @@ function ContractGenerateQuickClient() {
         body: JSON.stringify(data),
       });
 
-      if (!res.ok || !res.body) throw new Error("Generation failed");
+      if (!res.ok || !res.body) throw await generationError(res);
 
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
@@ -209,6 +211,7 @@ function ContractGenerateQuickClient() {
       }
     } catch (error) {
       console.error("Generation failed:", error);
+      message.error(error instanceof Error ? error.message : "Generation failed. Please try again.", 6);
     } finally {
       setGenerating(false);
     }

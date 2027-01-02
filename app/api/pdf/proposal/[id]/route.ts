@@ -1,13 +1,11 @@
 import { requireAuth } from "@/lib/api-auth";
-import { createClient } from "@/lib/supabase/server";
 import { renderProposalPdf } from "@/lib/pdf/render";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-  const { user, error } = await requireAuth(req);
+  const { user, db, error } = await requireAuth(req);
   if (error) return error;
 
-  const db = await createClient();
   const { data: proposal } = await db
     .from("proposals")
     .select("*")
