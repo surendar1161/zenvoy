@@ -48,7 +48,7 @@ export async function executeAction(
           user_id: userId,
           type: "automation",
           title,
-          body,
+          message: body,
           document_id: triggerData.documentId as string ?? null,
           document_type: triggerData.documentType as string ?? null,
         });

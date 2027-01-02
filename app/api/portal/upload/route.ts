@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
+import { sendNotificationEmail } from "@/lib/email";
 
 function getClient() {
   return createClient(
@@ -83,16 +84,9 @@ export async function POST(req: NextRequest) {
     meta: { fileId: record.id, fileName: file.name, category },
   });
 
-  // Fire notification to freelancer (non-blocking)
-  fetch(new URL("/api/portal/notify", req.url).toString(), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      token,
-      event: "client_file_uploaded",
-      data: { fileName: file.name, clientName },
-    }),
-  }).catch(() => {});
+  await sendNotificationEmail(portal.user_id, "portal_file_uploaded", {
+    clientName, fileName: file.name, portalTitle: portal.title ?? "Portal", portalId: portal.id,
+  });
 
   return NextResponse.json(record, { status: 201 });
 }

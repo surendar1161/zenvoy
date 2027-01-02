@@ -882,6 +882,8 @@ function SettingsPage() {
             { key: "invoice_sent", label: "Invoice sent", desc: "Confirmation when an invoice is sent" },
             { key: "invoice_paid", label: "Invoice paid", desc: "When a client pays your invoice" },
             { key: "invoice_overdue", label: "Invoice overdue", desc: "When an invoice passes its due date" },
+            { key: "portal_message_received", label: "Portal message", desc: "When a client sends you a message in their portal" },
+            { key: "portal_file_uploaded", label: "Portal file", desc: "When a client uploads a file to their portal" },
             { key: "payment_received", label: "Payment received", desc: "When a subscription payment is processed" },
             { key: "payment_failed", label: "Payment failed", desc: "When a subscription payment fails" },
           ].map(item => (

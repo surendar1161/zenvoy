@@ -67,10 +67,10 @@ export async function POST(req: NextRequest) {
       const sub = await stripe.subscriptions.retrieve(subId);
       const periodEnd = (sub as unknown as { current_period_end: number }).current_period_end;
       await upsertSubscription(userId, session.customer as string, subId, plan ?? "pro", period ?? "monthly", sub.status, periodEnd, sub.cancel_at_period_end);
-      sendNotificationEmail(userId, "payment_received", {
+      await sendNotificationEmail(userId, "payment_received", {
         amount: session.amount_total ? `$${(session.amount_total / 100).toFixed(2)}` : undefined,
       }).catch(console.error);
-      executeAutomations(userId, "payment_received", {
+      await executeAutomations(userId, "payment_received", {
         amount: session.amount_total ? `$${(session.amount_total / 100).toFixed(2)}` : undefined,
       }).catch(console.error);
       break;
@@ -92,8 +92,8 @@ export async function POST(req: NextRequest) {
         await getAdmin().from("subscriptions").update({ status: "past_due" }).eq("stripe_subscription_id", subId);
         const { data: subRow } = await getAdmin().from("subscriptions").select("user_id").eq("stripe_subscription_id", subId).maybeSingle();
         if (subRow?.user_id) {
-          sendNotificationEmail(subRow.user_id, "payment_failed", {}).catch(console.error);
-          executeAutomations(subRow.user_id, "payment_failed", {}).catch(console.error);
+          await sendNotificationEmail(subRow.user_id, "payment_failed", {}).catch(console.error);
+          await executeAutomations(subRow.user_id, "payment_failed", {}).catch(console.error);
         }
       }
       break;

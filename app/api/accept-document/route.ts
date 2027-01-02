@@ -52,13 +52,13 @@ export async function POST(req: NextRequest) {
       message: `Accepted at ${new Date(now).toLocaleString()}`,
     });
 
-    sendNotificationEmail(doc.user_id, "proposal_accepted", {
+    await sendNotificationEmail(doc.user_id, "proposal_accepted", {
       acceptorName: acceptorName ?? doc.client_name ?? "Client",
       documentId, documentType,
       ...(formCheck.answers ? { formAnswerRows: answerRows(doc.form_fields, formCheck.answers) } : {}),
     }).catch(console.error);
 
-    executeAutomations(doc.user_id, "proposal_accepted", {
+    await executeAutomations(doc.user_id, "proposal_accepted", {
       acceptorName: acceptorName ?? doc.client_name ?? "Client",
       clientName: doc.client_name ?? "Client",
       documentId, documentType,

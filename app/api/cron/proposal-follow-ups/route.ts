@@ -28,9 +28,9 @@ export async function GET(req: NextRequest) {
 
   // Find proposals that are sent, never viewed, sent > 2 days ago,
   // and either never nudged or last nudged > 2 days ago, with < 3 nudges
-  const { data: proposals } = await db
+  const { data: proposals, error: queryError } = await db
     .from("proposals")
-    .select("id, user_id, title, client_name, client_id, sent_at, follow_up_sent_at, follow_up_count, clients(name)")
+    .select("id, user_id, client_name, project_type, sent_at, follow_up_sent_at, follow_up_count")
     .eq("status", "sent")
     .eq("view_count", 0)
     .lt("sent_at", twoDaysAgo)
@@ -38,6 +38,10 @@ export async function GET(req: NextRequest) {
     .order("sent_at", { ascending: true })
     .limit(200);
 
+  if (queryError) {
+    console.error("[cron] proposal follow-ups query failed:", queryError.message);
+    return NextResponse.json({ error: "Could not load proposals" }, { status: 500 });
+  }
   if (!proposals?.length) {
     return NextResponse.json({ ok: true, processed: 0, emailed: 0, errors: 0 });
   }
@@ -51,13 +55,10 @@ export async function GET(req: NextRequest) {
   for (const p of eligible) {
     try {
       // Resolve client name
-      const clients = p.clients as { name: string }[] | { name: string } | null;
-      const clientName = p.client_name
-        ?? (Array.isArray(clients) ? clients[0]?.name : clients?.name)
-        ?? "your client";
+      const clientName = p.client_name || "your client";
 
       const daysSinceSent = Math.floor((now - new Date(p.sent_at).getTime()) / 86400000);
-      const proposalTitle = p.title ?? "Untitled Proposal";
+      const proposalTitle = p.project_type || "Untitled Proposal";
 
       // Check user preferences before sending
       const { data: prefs } = await db
@@ -70,22 +71,22 @@ export async function GET(req: NextRequest) {
         continue;
       }
 
+      // Create the in-app notification first: sending the email marks it as emailed
+      await db.from("notifications").insert({
+        user_id: p.user_id,
+        type: "proposal_follow_up",
+        title: `${clientName} hasn't viewed your proposal`,
+        message: `Your proposal "${proposalTitle}" has been waiting for ${daysSinceSent} days. Consider sending a follow-up.`,
+        document_id: p.id,
+        document_type: "proposal",
+      });
+
       // Send nudge email
       await sendNotificationEmail(p.user_id, "proposal_follow_up", {
         clientName,
         proposalTitle,
         daysSinceSent,
         documentId: p.id,
-      });
-
-      // Create in-app notification
-      await db.from("notifications").insert({
-        user_id: p.user_id,
-        type: "proposal_follow_up",
-        title: `${clientName} hasn't viewed your proposal`,
-        body: `Your proposal "${proposalTitle}" has been waiting for ${daysSinceSent} days. Consider sending a follow-up.`,
-        document_id: p.id,
-        document_type: "proposal",
       });
 
       // Update tracking columns
@@ -98,7 +99,7 @@ export async function GET(req: NextRequest) {
         .eq("id", p.id);
 
       // Fire workflow automations
-      executeAutomations(p.user_id, "proposal_follow_up", {
+      await executeAutomations(p.user_id, "proposal_follow_up", {
         clientName,
         proposalTitle,
         daysSinceSent,

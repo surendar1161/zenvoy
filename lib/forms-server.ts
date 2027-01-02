@@ -248,11 +248,11 @@ export async function submitFormResponse(db: SupabaseClient, input: SubmitInput)
     user_id: form.user_id, type: "form_submitted", document_id: form.id, document_type: "form",
     title: `📝 ${who} filled in "${form.title}"`, message: `${rows.length} answers`,
   });
-  sendNotificationEmail(form.user_id, "form_submitted", {
+  await sendNotificationEmail(form.user_id, "form_submitted", {
     formId: form.id, formTitle: form.title, respondentName: who, respondentEmail: contact.email ?? "",
     formAnswerRows: rows,
   }).catch(console.error);
-  executeAutomations(form.user_id, "form_submitted", {
+  await executeAutomations(form.user_id, "form_submitted", {
     formId: form.id, formTitle: form.title, responseId, respondentName: who,
     respondentEmail: contact.email ?? "", clientName: who, clientId, projectId: form.project_id,
   }).catch(console.error);

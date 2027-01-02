@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { sendNotificationEmail } from "@/lib/email";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { markReferralConverted } from "@/lib/referrals";
 import { parseMoneyEvent, recordAffiliateCommission } from "@/lib/affiliates";
@@ -167,6 +168,16 @@ export async function POST(req: NextRequest) {
       title: "Payment failed",
       message: "We couldn't process your subscription payment. Please update your billing details.",
     });
+    await sendNotificationEmail(userId, "payment_failed", {});
+  }
+
+  if (eventType === "payment_succeeded") {
+    const payment = content.transaction as { amount?: number; currency_code?: string } | undefined;
+    if (payment?.amount) {
+      await sendNotificationEmail(userId, "payment_received", {
+        amount: `${payment.currency_code ?? "USD"} ${(payment.amount / 100).toFixed(2)}`,
+      });
+    }
   }
 
   return NextResponse.json({ received: true });
