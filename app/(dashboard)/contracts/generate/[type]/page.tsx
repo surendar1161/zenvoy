@@ -1,4 +1,5 @@
 "use client";
+import { generationError } from "@/lib/generation-error";
 import { sanitizeHtml } from "@/lib/sanitize";
 
 import { useEffect, useRef, useState } from "react";
@@ -112,7 +113,7 @@ export default function ContractGeneratePage() {
         }),
       });
 
-      if (!res.ok || !res.body) throw new Error("Generation failed");
+      if (!res.ok || !res.body) throw await generationError(res);
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let text = "";
@@ -141,8 +142,8 @@ export default function ContractGeneratePage() {
         contractText: text,
       });
       if (id) setSavedContractId(id);
-    } catch {
-      msgApi.error("Contract generation failed. Please try again.");
+    } catch (err) {
+      msgApi.error(err instanceof Error ? err.message : "Contract generation failed. Please try again.", 6);
       setCurrentStep(2);
     } finally {
       setLoading(false);

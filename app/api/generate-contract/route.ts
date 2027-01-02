@@ -1,12 +1,14 @@
 import { streamWithFallback } from "@/lib/ai-client";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { getContractType } from "@/lib/contract-types";
-import { createClient } from "@/lib/supabase/server";
+import { requireAuth } from "@/lib/api-auth";
+import { planLimitResponse } from "@/lib/plan-limit";
 
 export async function POST(req: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
+  const { user, db, error } = await requireAuth(req);
+  if (error) return error;
+  const limited = await planLimitResponse(db, user.id, "contracts");
+  if (limited) return limited;
 
   const { contractTypeId, state, partyA, partyB, fields } = await req.json();
 

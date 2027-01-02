@@ -1,12 +1,10 @@
 import { requireAuth } from "@/lib/api-auth";
-import { createClient } from "@/lib/supabase/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
-  const { user, error } = await requireAuth(req);
+  const { user, db, error } = await requireAuth(req);
   if (error) return error;
 
-  const db = await createClient();
   let { data } = await db.from("notification_preferences")
     .select("*")
     .eq("user_id", user.id)
@@ -31,7 +29,7 @@ const ALLOWED_FIELDS = [
 ];
 
 export async function PUT(req: NextRequest) {
-  const { user, error } = await requireAuth(req);
+  const { user, db, error } = await requireAuth(req);
   if (error) return error;
 
   const body = await req.json();
@@ -46,7 +44,6 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ error: "No valid fields to update" }, { status: 400 });
   }
 
-  const db = await createClient();
 
   const { data: existing } = await db.from("notification_preferences")
     .select("id")

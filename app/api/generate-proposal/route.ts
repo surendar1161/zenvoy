@@ -1,11 +1,14 @@
 import { requireAuth } from "@/lib/api-auth";
+import { planLimitResponse } from "@/lib/plan-limit";
 import { streamWithFallback } from "@/lib/ai-client";
 import { NextRequest } from "next/server";
 import type { ProposalFormData } from "@/lib/types";
 
 export async function POST(req: NextRequest) {
-  const { user, error } = await requireAuth(req);
+  const { user, db, error } = await requireAuth(req);
   if (error) return error;
+  const limited = await planLimitResponse(db, user.id, "proposals");
+  if (limited) return limited;
 
   const data: ProposalFormData = await req.json();
 
