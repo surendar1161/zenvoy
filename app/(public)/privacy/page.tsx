@@ -8,7 +8,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="1 December 2026"
+      updated="2 January 2027"
       intro="SignToShip (“we”, “us”) provides AI proposal, contract and client-work software at dealpilot.co.in and in our Android and iOS apps. This policy explains what personal data we collect, why, who we share it with, and the choices you have."
     >
       <section>
@@ -35,6 +35,12 @@ export default function PrivacyPage() {
       <section>
         <h2>AI processing</h2>
         <p>When you use an AI feature, the text you submit (for example a client brief or a section to rewrite) is sent to our AI providers, OpenAI and Anthropic, to produce the result. Do not enter information you are not allowed to share with them. We do not sell your content.</p>
+      </section>
+      <section id="chrome-extension">
+        <h2>Chrome extension</h2>
+        <p>The SignToShip Chrome extension turns text you select on a web page into a proposal draft. It reads the text you selected only when you click its menu item or its toolbar button. It does not run in the background on the pages you visit, does not record your browsing, and stores nothing in the extension.</p>
+        <p>When you choose to create a proposal, the selected text and any client name, company or budget you typed are passed to SignToShip in your browser tab to fill in the proposal form. They reach our servers and our AI providers only when you generate the proposal, and are then handled like any other content you create.</p>
+        <p>Our use of information received from the extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. We use it only to create your proposal. We do not sell it, use it for advertising or credit decisions, or let people read it, except with your consent, for security, or where the law requires it.</p>
       </section>
       <section>
         <h2>Who we share data with</h2>

@@ -19,6 +19,7 @@ import type { ClientOption } from "@/components/ClientSelect";
 import dayjs, { Dayjs } from "dayjs";
 import { FORM_RESPONSE_SLUG, clearHandoff, loadHandoff, matchProjectType } from "@/lib/preview-handoff";
 import { parseDuration, readGeneratePrefill } from "@/lib/generate-prefill";
+import { takeExtensionBrief } from "@/lib/extension-handoff";
 import relativeTime from "dayjs/plugin/relativeTime";
 
 dayjs.extend(relativeTime);
@@ -77,6 +78,7 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
   // True while an older draft waits for the user's choice. Auto-save pauses so it is not overwritten.
   const [draftWaiting, setDraftWaiting] = useState(false);
   const loadedRef = useRef(false);
+  const prefilledRef = useRef(false);
 
   // Total required fields
   const REQUIRED_FIELDS = 5;
@@ -111,13 +113,15 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
     }
   }
 
-  // Fill the form once: from the link that was clicked, otherwise from the saved draft.
+  // Fill the form once: from the link that was clicked, then a brief sent by the browser
+  // extension, otherwise from the saved draft.
   // The two are never mixed, so one client's brief cannot end up under another client's name.
   useEffect(() => {
     if (loadedRef.current) return;
     loadedRef.current = true;
-    const prefill = readGeneratePrefill(searchParams, PROJECT_TYPES);
+    const prefill = readGeneratePrefill(searchParams, PROJECT_TYPES) ?? takeExtensionBrief(PROJECT_TYPES);
     if (!prefill) { restoreDraft(); return; }
+    prefilledRef.current = true;
 
     const duration = parseDuration(prefill.timeline);
     form.setFieldsValue({
@@ -143,8 +147,8 @@ export default function ProposalFormSimple({ onGenerate, loading }: ProposalForm
   // Brief typed into the public generator preview before sign-up. Fills only
   // empty fields, so a restored draft or anything already typed is never overwritten.
   useEffect(() => {
-    // Details from the clicked link win; the brief stays saved for the next plain visit.
-    if (readGeneratePrefill(searchParams, PROJECT_TYPES)) return;
+    // Details from the clicked link or the extension win; the brief stays saved for the next plain visit.
+    if (prefilledRef.current) return;
     const handoff = loadHandoff();
     if (!handoff) return;
     const patch: Partial<SimpleFormData> = {};
