@@ -75,13 +75,13 @@ export async function POST(req: NextRequest) {
     });
 
     const emailType = documentType === "contract" ? "contract_signed" : "proposal_signed";
-    sendNotificationEmail(doc.user_id, emailType, {
+    await sendNotificationEmail(doc.user_id, emailType, {
       signerName, documentId, documentType, signedAt: now,
       ...(formCheck.answers ? { formAnswerRows: answerRows(doc.form_fields, formCheck.answers) } : {}),
     }).catch(console.error);
 
     const triggerType = documentType === "contract" ? "contract_signed" : "proposal_signed";
-    executeAutomations(doc.user_id, triggerType, {
+    await executeAutomations(doc.user_id, triggerType, {
       signerName, documentId, documentType, signedAt: now, clientName: doc.client_name,
     }).catch(console.error);
   }

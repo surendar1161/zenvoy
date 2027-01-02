@@ -15,7 +15,7 @@ function layout(content: string, unsubscribeUrl: string, footer?: string): strin
     ${content}
   </td></tr>
   <tr><td style="padding:24px 0;text-align:center;color:#94a3b8;font-size:12px;line-height:1.6">
-    <a href="${APP_URL}" style="color:#94a3b8">SignToShip</a> · AI-Powered Proposals for Freelancers<br/>
+    <a href="${APP_URL}" style="color:#94a3b8">SignToShip</a> · Proposals, contracts and invoices in one place<br/>
     ${footer ?? `<a href="${unsubscribeUrl}" style="color:#94a3b8">Unsubscribe</a> from these notifications`}
   </td></tr>
 </table>
@@ -28,6 +28,11 @@ export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+/** Emails are built on the server, which has no idea of the reader's time zone, so say which one this is. */
+function formatUtc(iso: string): string {
+  return `${new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" })} UTC`;
 }
 
 export interface EmailAnswerRow { label: string; value: string }
@@ -55,8 +60,8 @@ export function proposalViewedEmail(data: { clientName: string; documentId: stri
   return {
     subject: `${data.clientName} viewed your ${data.documentType}`,
     html: layout(`
-      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Your ${data.documentType} was viewed</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.clientName}</strong> just opened your ${data.documentType}.</p>
+      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Your ${escapeHtml(data.documentType)} was viewed</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.clientName)}</strong> just opened your ${escapeHtml(data.documentType)}.</p>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">This is a great sign — they're reviewing your work. Consider following up if you don't hear back within 48 hours.</p>
       ${btn("View in Dashboard", `${APP_URL}/proposals`)}
     `, data.unsubscribeUrl),
@@ -67,9 +72,9 @@ export function proposalSignedEmail(data: { signerName: string; documentId: stri
   return {
     subject: `${data.signerName} signed your ${data.documentType}!`,
     html: layout(`
-      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Your ${data.documentType} was signed</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.signerName}</strong> signed your ${data.documentType}.</p>
-      <p style="color:#94a3b8;font-size:13px;margin:0">Signed at ${new Date(data.signedAt).toLocaleString()}</p>
+      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Your ${escapeHtml(data.documentType)} was signed</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.signerName)}</strong> signed your ${escapeHtml(data.documentType)}.</p>
+      <p style="color:#94a3b8;font-size:13px;margin:0">Signed at ${formatUtc(data.signedAt)}</p>
       ${formAnswersBlock(data.formAnswerRows)}
       ${btn("View Document", `${APP_URL}/${data.documentType}/${data.documentId}`)}
     `, data.unsubscribeUrl),
@@ -81,7 +86,7 @@ export function proposalAcceptedEmail(data: { acceptorName: string; documentId: 
     subject: `${data.acceptorName} accepted your ${data.documentType}!`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#10b981">Deal Accepted!</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.acceptorName}</strong> accepted your ${data.documentType}. Congratulations!</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.acceptorName)}</strong> accepted your ${escapeHtml(data.documentType)}. Congratulations!</p>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">Time to send a contract and get the project started.</p>
       ${formAnswersBlock(data.formAnswerRows)}
       ${btn("View Details", `${APP_URL}/${data.documentType}/${data.documentId}`)}
@@ -94,8 +99,8 @@ export function contractSignedEmail(data: { signerName: string; documentId: stri
     subject: `${data.signerName} signed your contract!`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Contract Signed</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.signerName}</strong> signed your contract.</p>
-      <p style="color:#94a3b8;font-size:13px;margin:0">Signed at ${new Date(data.signedAt).toLocaleString()}</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.signerName)}</strong> signed your contract.</p>
+      <p style="color:#94a3b8;font-size:13px;margin:0">Signed at ${formatUtc(data.signedAt)}</p>
       ${formAnswersBlock(data.formAnswerRows)}
       ${btn("View Contract", `${APP_URL}/contract/${data.documentId}`)}
     `, data.unsubscribeUrl),
@@ -134,7 +139,7 @@ export function paymentReceivedEmail(data: { amount?: string; unsubscribeUrl: st
     subject: "Payment received — thank you!",
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#10b981">Payment Received</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 16px">Thank you! Your payment${data.amount ? ` of ${data.amount}` : ""} has been processed successfully.</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 16px">Thank you! Your payment${data.amount ? ` of ${escapeHtml(data.amount)}` : ""} has been processed successfully.</p>
       ${btn("Go to Dashboard", `${APP_URL}/dashboard`)}
     `, data.unsubscribeUrl),
   };
@@ -145,8 +150,8 @@ export function proposalFollowUpEmail(data: { clientName: string; proposalTitle:
     subject: `Reminder: ${data.clientName} hasn't opened your proposal yet`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#f59e0b">Proposal Still Unopened</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">Your proposal <strong>"${data.proposalTitle}"</strong> sent to <strong>${data.clientName}</strong> hasn't been opened yet.</p>
-      <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">It's been ${data.daysSinceSent} day${data.daysSinceSent !== 1 ? "s" : ""} since you sent it. A quick follow-up email to your client often helps — proposals that receive a nudge are 2x more likely to close.</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">Your proposal <strong>"${escapeHtml(data.proposalTitle)}"</strong> sent to <strong>${escapeHtml(data.clientName)}</strong> hasn't been opened yet.</p>
+      <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">It's been ${data.daysSinceSent} day${data.daysSinceSent !== 1 ? "s" : ""} since you sent it. A quick follow-up email to your client often helps.</p>
       ${btn("View Proposal", `${APP_URL}/proposals`)}
       <p style="color:#94a3b8;font-size:12px;margin:16px 0 0">💡 <strong>Tip:</strong> Resend the proposal with a brief personal message — "Just checking in" works well.</p>
     `, data.unsubscribeUrl),
@@ -158,9 +163,22 @@ export function invoiceOverdueEmail(data: { clientName: string; invoiceNumber: s
     subject: `Invoice ${data.invoiceNumber} is overdue (${data.daysPastDue} days)`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#f59e0b">Invoice Overdue</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">Invoice <strong>${data.invoiceNumber}</strong> for <strong>${data.clientName}</strong> is ${data.daysPastDue} days past due.</p>
-      <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">Amount: ${data.amount}</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">Invoice <strong>${escapeHtml(data.invoiceNumber)}</strong> for <strong>${escapeHtml(data.clientName)}</strong> is ${data.daysPastDue} days past due.</p>
+      <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">Amount: ${escapeHtml(data.amount)}</p>
       ${btn("View Invoice", `${APP_URL}/invoices`)}
+    `, data.unsubscribeUrl),
+  };
+}
+
+/** To the owner: the daily job created the next invoice in a recurring series. The client is not emailed. */
+export function recurringInvoiceEmail(data: { invoiceNumber: string; amount: string; unsubscribeUrl: string }): { subject: string; html: string } {
+  return {
+    subject: `Recurring invoice ${data.invoiceNumber} is ready`,
+    html: layout(`
+      <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">Recurring invoice created</h2>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px">Invoice <strong>${escapeHtml(data.invoiceNumber)}</strong> for <strong>${escapeHtml(data.amount)}</strong> was created from your recurring invoice.</p>
+      <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">We haven't emailed it to your client. Check it, then share it with them.</p>
+      ${btn("View Invoices", `${APP_URL}/invoices`)}
     `, data.unsubscribeUrl),
   };
 }
@@ -172,7 +190,7 @@ export function portalFileUploadedEmail(data: { clientName: string; fileName: st
     subject: `${data.clientName} uploaded a file to "${data.portalTitle}"`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">New File from Client</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.clientName}</strong> uploaded <strong>${data.fileName}</strong> to the portal <strong>${data.portalTitle}</strong>.</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.clientName)}</strong> uploaded <strong>${escapeHtml(data.fileName)}</strong> to the portal <strong>${escapeHtml(data.portalTitle)}</strong>.</p>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">Review the file and approve or request revisions.</p>
       ${btn("View Portal", `${APP_URL}/portals/${data.portalId}`)}
     `, data.unsubscribeUrl),
@@ -184,8 +202,8 @@ export function portalMessageReceivedEmail(data: { clientName: string; messagePr
     subject: `New message from ${data.clientName}`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">New Portal Message</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.clientName}</strong> sent a message in <strong>${data.portalTitle}</strong>:</p>
-      <div style="background:#f1f5f9;border-radius:10px;padding:12px 16px;margin:12px 0;color:#334155;font-size:14px;line-height:1.5">${data.messagePreview}</div>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.clientName)}</strong> sent a message in <strong>${escapeHtml(data.portalTitle)}</strong>:</p>
+      <div style="background:#f1f5f9;border-radius:10px;padding:12px 16px;margin:12px 0;color:#334155;font-size:14px;line-height:1.5">${escapeHtml(data.messagePreview)}</div>
       ${btn("Reply in Portal", `${APP_URL}/portals/${data.portalId}`)}
     `, data.unsubscribeUrl),
   };
@@ -196,7 +214,7 @@ export function clientFileSharedEmail(data: { freelancerName: string; fileName: 
     subject: `${data.freelancerName} shared a file with you`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">New File Shared</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.freelancerName}</strong> shared <strong>${data.fileName}</strong> with you.</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.freelancerName)}</strong> shared <strong>${escapeHtml(data.fileName)}</strong> with you.</p>
       <p style="color:#94a3b8;font-size:13px;margin:0 0 16px">View and download the file in your portal.</p>
       ${btn("View in Portal", `${APP_URL}/portal/${data.portalToken}`)}
     `, data.unsubscribeUrl),
@@ -208,8 +226,8 @@ export function clientMessageReceivedEmail(data: { freelancerName: string; messa
     subject: `New message from ${data.freelancerName}`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">You Have a New Message</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.freelancerName}</strong> sent you a message:</p>
-      <div style="background:#f1f5f9;border-radius:10px;padding:12px 16px;margin:12px 0;color:#334155;font-size:14px;line-height:1.5">${data.messagePreview}</div>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.freelancerName)}</strong> sent you a message:</p>
+      <div style="background:#f1f5f9;border-radius:10px;padding:12px 16px;margin:12px 0;color:#334155;font-size:14px;line-height:1.5">${escapeHtml(data.messagePreview)}</div>
       ${btn("Reply in Portal", `${APP_URL}/portal/${data.portalToken}`)}
     `, data.unsubscribeUrl),
   };
@@ -232,8 +250,8 @@ export function clientInvoiceSentEmail(data: { freelancerName: string; invoiceTi
     subject: `New invoice from ${data.freelancerName}`,
     html: layout(`
       <h2 style="margin:0 0 12px;font-size:20px;font-weight:800;color:#0f172a">New Invoice</h2>
-      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${data.freelancerName}</strong> sent you a new invoice: <strong>${data.invoiceTitle}</strong></p>
-      <p style="color:#0f172a;font-size:18px;font-weight:700;margin:8px 0 16px">${data.amount}</p>
+      <p style="color:#475569;font-size:14px;line-height:1.6;margin:0 0 8px"><strong>${escapeHtml(data.freelancerName)}</strong> sent you a new invoice: <strong>${escapeHtml(data.invoiceTitle)}</strong></p>
+      <p style="color:#0f172a;font-size:18px;font-weight:700;margin:8px 0 16px">${escapeHtml(data.amount)}</p>
       ${btn("View & Pay", `${APP_URL}/portal/${data.portalToken}`)}
     `, data.unsubscribeUrl),
   };

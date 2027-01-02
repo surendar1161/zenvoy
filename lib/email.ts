@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import * as templates from "./email-templates";
 import { buildIcs, type BookingEmail } from "./booking-invite";
 import { formatMeetingTime } from "./scheduling";
+import { UNSUBSCRIBE_TYPES } from "./unsubscribe-types";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://www.signtoship.com";
 
@@ -20,7 +21,8 @@ async function sendViaResend(to: string, from: string, subject: string, html: st
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], subject, html, ...extras }),
+    // Names typed by clients end up in subjects; a line break there is rejected or could add headers.
+    body: JSON.stringify({ from, to: [to], subject: subject.replace(/[\r\n]+/g, " ").slice(0, 200), html, ...extras }),
   });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
@@ -45,6 +47,9 @@ type NotificationType =
   | "payment_received" | "payment_failed"
   | "portal_file_uploaded" | "portal_message_received"
   | "form_submitted" | "call_booked";
+
+/** Wait this long before emailing again about the same document. */
+const QUIET_MINUTES: Partial<Record<NotificationType, number>> = { proposal_viewed: 60, portal_message_received: 10 };
 
 async function getOrCreatePreferences(userId: string) {
   const db = getAdmin();
@@ -72,21 +77,24 @@ export async function sendNotificationEmail(
   if (!process.env.RESEND_API_KEY) return;
 
   const db = getAdmin();
+  // Document pages store "contract_viewed"; the email type is shared with proposals.
+  const notificationType = type === "proposal_viewed" && data.documentType === "contract" ? "contract_viewed" : type;
 
   try {
     const prefs = await getOrCreatePreferences(userId);
     if (!prefs || !isTypeEnabled(prefs, type)) return;
 
-    // Debounce "viewed" emails: skip if one was sent for this document < 1 hour ago
-    if (type === "proposal_viewed" && data.documentId) {
-      const oneHourAgo = new Date(Date.now() - 3600000).toISOString();
+    // Skip if one was just sent for this document, so refreshes or a burst of messages are one email.
+    const quietMinutes = QUIET_MINUTES[type];
+    if (quietMinutes && data.documentId) {
+      const since = new Date(Date.now() - quietMinutes * 60_000).toISOString();
       const { count } = await db.from("notifications")
         .select("id", { count: "exact", head: true })
         .eq("user_id", userId)
-        .eq("type", "proposal_viewed")
+        .eq("type", notificationType)
         .eq("document_id", data.documentId as string)
         .eq("email_sent", true)
-        .gte("created_at", oneHourAgo);
+        .gte("created_at", since);
       if ((count ?? 0) > 0) return;
     }
 
@@ -95,8 +103,9 @@ export async function sendNotificationEmail(
     const email = userData?.user?.email;
     if (!email) return;
 
-    const unsubscribeUrl = `${APP_URL}/api/unsubscribe?token=${prefs.unsubscribe_token}&type=${type}`;
-    const enrichedData = { ...data, unsubscribeUrl } as Record<string, string>;
+    // Types without their own setting can only be turned off with all emails.
+    const unsubscribeType = (UNSUBSCRIBE_TYPES as readonly string[]).includes(type) ? type : "all";
+    const unsubscribeUrl = `${APP_URL}/api/unsubscribe?token=${prefs.unsubscribe_token}&type=${unsubscribeType}`;
 
     let emailContent: { subject: string; html: string } | null = null;
 
@@ -155,6 +164,13 @@ export async function sendNotificationEmail(
           unsubscribeUrl,
         });
         break;
+      case "invoice_sent":
+        emailContent = templates.recurringInvoiceEmail({
+          invoiceNumber: (data.invoiceNumber as string) ?? "",
+          amount: (data.amount as string) ?? "",
+          unsubscribeUrl,
+        });
+        break;
       case "invoice_overdue":
         emailContent = templates.invoiceOverdueEmail({
           clientName: (data.clientName as string) ?? "Client",
@@ -188,8 +204,7 @@ export async function sendNotificationEmail(
           clientName: (data.clientName as string) ?? "A client",
           when: (data.when as string | null) ?? null,
           platform: (data.platform as string) ?? "booking page",
-          // There is no separate setting for this type, so the link turns off all emails.
-          unsubscribeUrl: `${APP_URL}/api/unsubscribe?token=${prefs.unsubscribe_token}&type=all`,
+          unsubscribeUrl,
         });
         break;
       case "portal_message_received":
@@ -217,13 +232,15 @@ export async function sendNotificationEmail(
 
     // Mark the most recent notification as emailed
     if (data.documentId) {
-      await db.from("notifications")
-        .update({ email_sent: true })
+      const { data: latest } = await db.from("notifications")
+        .select("id")
         .eq("user_id", userId)
-        .eq("type", type)
+        .eq("type", notificationType)
         .eq("document_id", data.documentId as string)
         .order("created_at", { ascending: false })
-        .limit(1);
+        .limit(1)
+        .maybeSingle();
+      if (latest) await db.from("notifications").update({ email_sent: true }).eq("id", latest.id);
     }
   } catch (err) {
     console.error(`[email] Failed to send ${type} notification to user ${userId}:`, err);
@@ -238,7 +255,8 @@ export async function sendPortalClientEmail(
   if (!process.env.RESEND_API_KEY || !clientEmail) return;
 
   try {
-    const unsubscribeUrl = `${APP_URL}/api/unsubscribe?email=${encodeURIComponent(clientEmail)}&type=portal`;
+    // Clients have no account. Their portal token, which this email already links to, identifies them.
+    const unsubscribeUrl = `${APP_URL}/api/unsubscribe?portal=${encodeURIComponent(data.portalToken ?? "")}`;
 
     let emailContent: { subject: string; html: string } | null = null;
 
@@ -327,7 +345,7 @@ export async function sendTestNotificationEmail(
 
   try {
     const prefs = await getOrCreatePreferences(userId);
-    const unsubscribeUrl = `${APP_URL}/api/unsubscribe?token=${prefs?.unsubscribe_token ?? ""}&type=test`;
+    const unsubscribeUrl = `${APP_URL}/api/unsubscribe?token=${prefs?.unsubscribe_token ?? ""}&type=all`;
     const emailContent = templates.testEmail({ unsubscribeUrl });
     const fromEmail = getEmailFromAddress();
     return await sendViaResend(email, `SignToShip <${fromEmail}>`, emailContent.subject, emailContent.html);

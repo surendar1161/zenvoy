@@ -74,7 +74,7 @@ export async function GET(req: NextRequest) {
         .eq("id", inv.id);
 
       // Notify the user
-      sendNotificationEmail(inv.user_id, "invoice_sent", {
+      await sendNotificationEmail(inv.user_id, "invoice_sent", {
         invoiceNumber: invNum,
         amount: `${inv.currency} ${inv.total}`,
       }).catch(console.error);
@@ -102,14 +102,14 @@ export async function GET(req: NextRequest) {
       const clients = inv.clients as { name: string }[] | { name: string } | null;
       const clientName = Array.isArray(clients) ? clients[0]?.name ?? "Client" : clients?.name ?? "Client";
 
-      sendNotificationEmail(inv.user_id, "invoice_overdue", {
+      await sendNotificationEmail(inv.user_id, "invoice_overdue", {
         clientName,
         invoiceNumber: inv.invoice_number ?? "",
         amount: `${inv.currency} ${balanceDue(inv)}`,
         daysPastDue,
       }).catch(console.error);
 
-      executeAutomations(inv.user_id, "invoice_overdue", {
+      await executeAutomations(inv.user_id, "invoice_overdue", {
         clientName,
         invoiceNumber: inv.invoice_number ?? "",
         amount: `${inv.currency} ${balanceDue(inv)}`,

@@ -113,7 +113,7 @@ export default function ProposalsPage() {
   async function updateStatus(id: string, status: string) {
     const { createClient } = await import("@/lib/supabase/client");
     const supabase = createClient();
-    await supabase.from("proposals").update({ status }).eq("id", id);
+    await supabase.from("proposals").update({ status, ...(status === "sent" ? { sent_at: new Date().toISOString() } : {}) }).eq("id", id);
     setProposals(prev => prev.map(p => p.id === id ? { ...p, status } : p));
     msgApi.success(`Status updated to ${status}`);
   }
